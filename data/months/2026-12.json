@@ -15,44 +15,44 @@
       "style": "calendar",
       "color": "#FFF740",
       "content": {
-        "title": "Calendar",
+        "title": "[カレンダー|Calendar]",
         "month": "2026-12",
         "events": {
           "10": {
-            "title": "Nobel Prize Day",
-            "description": "Nobel Prize Day is on December 10th. It celebrates[称える] the Nobel Prizes[賞] given to people who help the world in important[重要] ways[方法].\n\nAlfred Nobel was a scientist[科学者] from Sweden. He used his money for the prizes. The prizes are for:\n\nPeace[平和]\n\nScience[科学]\n\nMedicine[医学]\n\nLiterature[文学]\n\nEconomics[経済学]\n\nIt is a day to think about people who help the world.",
+            "title": "[ノーベル賞《しょう》の 日|Nobel Prize Day]",
+            "description": "12月10日は [ノーベル賞《しょう》|the Nobel Prize]が わたされる 日です。\n\n[アルフレッド・ノーベル|Alfred Nobel]は [スウェーデン|Sweden]の [科学者《かがくしゃ》|scientist]でした。自分の お金で、世界《せかい》の ために がんばった 人に おくる 賞を つくりました。\n\n賞の しゅるい：\n[平和《へいわ》|Peace]\n[物理学《ぶつりがく》|Physics]\n[化学《かがく》|Chemistry]\n[医学《いがく》|Medicine]\n[文学《ぶんがく》|Literature]\n[経済学《けいざいがく》|Economics]\n\n日本人も たくさん もらっています！",
             "images": [
               "assets/images/extracted/img_1765233473209_2687.jpg"
             ],
             "image": "assets/images/extracted/img_1765233473211_6656.jpg"
           },
           "16": {
-            "title": "Las Posadas",
-            "description": "Las Posadas is a celebration that starts on December 16th. It is celebrated in Mexico[メキシコ].\n\nIt remembers the story[物語] of Mary[マリア] and Joseph[ヨセフ] looking for a place to stay before Jesus was born.\n\nFamilies and friends walk together and sing special[特別な] songs. Children often hit a piñata[ピニャータ], which is a colorful shape filled with candy[お菓子].\n\nLas Posadas is a time for friends[友だち], family[家族], and fun[楽しい時間].",
+            "title": "[ラス・ポサダス|Las Posadas]",
+            "description": "[ラス・ポサダス|Las Posadas]は [メキシコ|Mexico]の おまつりです。12月16日から 9日間 つづきます。\n\n[マリア|Mary]と [ヨセフ|Joseph]が、[イエス|Jesus]が 生まれる 前に、とまる ところを さがした お話を おぼえる おまつりです。\n\nみんなで 歌を 歌いながら 歩きます。子どもたちは おかしが 入った [ピニャータ|piñata]を ぼうで たたいて わります！",
             "images": [
               "assets/images/extracted/img_1765233473217_7791.jpg"
             ],
             "image": "assets/images/extracted/img_1765233473219_8458.jpg"
           },
           "22": {
-            "title": "Dongzhi Festival",
-            "description": "The Dongzhi Festival is on December 22nd. It is a celebration from China[中国].\n\nDongzhi is the day with the shortest[一番短い] daylight of the year. After this day, the sunlight[日光] becomes longer again.\n\nFamilies come together and eat special[特別な] foods. In China, many people eat tangyuan[湯円], which are sweet rice balls. In Taiwan, people also eat dumplings[餃子].\n\nThe Dongzhi Festival is a time for family[家族], warmth[あたたかさ], and good health[健康].",
+            "title": "[冬至《とうじ》|Winter solstice / Dongzhi Festival]",
+            "description": "12月22日は [冬至《とうじ》|winter solstice]。1年で いちばん [昼《ひる》が みじかい|the shortest day]日です。この日から また 昼が 長く なっていきます。\n\n[中国《ちゅうごく》|China]では [冬至節《とうじせつ》|Dongzhi Festival]といって、家族《かぞく》で [タンユエン|tangyuan]という あまい おだんごを 食べます。[台湾《たいわん》|Taiwan]では [ぎょうざ|dumplings]も 食べます。\n\n日本では [ゆず湯《ゆ》|yuzu bath]に 入ったり、[かぼちゃ|pumpkin]を 食べたり しますね！",
             "images": [
               "assets/images/extracted/img_1765233473221_6625.webp"
             ],
             "image": "assets/images/extracted/img_1765233473222_444.webp"
           },
           "24": {
-            "title": "Christmas Eve",
-            "description": "Christmas Eve is on December 24th. It is the night before Christmas[クリスマス].\n\nMany families spend time together and eat a special[特別な] dinner. Some people go to church[教会]. Children often get excited because Santa Claus[サンタクロース] may bring presents[プレゼント].\n\nPeople enjoy lights, music[音楽], and a warm holiday feeling[休日の気分].\n\nChristmas Eve is a time for relaxing[リラックス] with family[家族].",
+            "title": "[クリスマスイブ|Christmas Eve]",
+            "description": "12月24日は [クリスマスイブ|Christmas Eve]。クリスマスの 前の 夜《よる》です。\n\n家族《かぞく》で とくべつな 夕ごはんを 食べたり、[教会《きょうかい》|church]に 行ったりします。子どもたちは、[サンタクロース|Santa Claus]が [プレゼント|presents]を もってきて くれるので わくわく！\n\nWhat do you want for Christmas?",
             "images": [
               "assets/images/extracted/img_1765233473223_6396.jpg"
             ],
             "image": "assets/images/extracted/img_1765233473225_3645.jpg"
           },
           "25": {
-            "title": "Christmas Day",
-            "description": "Christmas Day is on December 25th. It celebrates the birth[誕生] of Jesus[イエス] for many Christians[キリスト教徒].\n\nChildren often open presents[プレゼント] in the morning. Families eat a special[特別な] meal together. Many people enjoy relaxing[リラックス], watching movies[映画], or spending time with family[家族] and friends[友だち].\n\nChristmas Day is a time of joy[喜び], sharing[分け合い], and warm feelings[あたたかい気持ち].",
+            "title": "[クリスマス|Christmas Day]",
+            "description": "12月25日は [クリスマス|Christmas Day]。[キリスト教《きょう》|Christianity]では、[イエス|Jesus]の [たんじょう日|birthday]を おいわいする 日です。\n\n[イギリス|the UK]や [アメリカ|the USA]では、朝 おきたら プレゼントを あけます。家族《かぞく》で [ごちそう|a special meal]を 食べて、ゆっくり すごします。\n\nMerry Christmas!",
             "images": [
               "assets/images/extracted/img_1765233473227_1953.jpg",
               "assets/images/extracted/img_1765233473229_536.jpg",
@@ -62,16 +62,16 @@
             "image": "assets/images/extracted/img_1765233473233_3359.jpg"
           },
           "26": {
-            "title": "Boxing Day",
-            "description": "Boxing Day is on December 26th. It is celebrated in the UK[イギリス], Canada[カナダ], Australia[オーストラリア], and other countries.\n\nA long time ago, rich[金持ち] people gave boxes[箱] of food or money to people who needed help.\n\nToday, Boxing Day is a relaxing day[休む日]. Many people visit family[家族] or friends[友だち], eat leftover[残り物] Christmas food, or go shopping[買い物] because stores have big sales[セール].\n\nBoxing Day is a day to rest[休む] or have fun[楽しむ].",
+            "title": "[ボクシング・デー|Boxing Day]",
+            "description": "12月26日は [ボクシング・デー|Boxing Day]。[イギリス|the UK]、[カナダ|Canada]、[オーストラリア|Australia]などの お休みの日です。\n\nむかし、お金もちの 人が、こまっている 人に 食べものや お金を [はこ|boxes]に 入れて おくったことから、この 名前に なりました。スポーツの ボクシングとは かんけい ありません！\n\n今は 家族《かぞく》や 友だちと すごしたり、クリスマスの [のこりもの|leftovers]を 食べたり、[セール|sales]で 買いものを したりします。",
             "images": [
               "assets/images/extracted/img_1765233473235_2385.jpg"
             ],
             "image": "assets/images/extracted/img_1765233473235_5149.jpg"
           },
           "31": {
-            "title": "New Year's Eve",
-            "description": "New Year’s Eve is on December 31st. It is the last day of the year. Many people have parties[パーティー], eat a special[特別な] dinner, and watch fireworks[花火]. Some families wait together until midnight[真夜中].\n\nIn many countries, New Year’s Eve is a fun night with friends[友だち], music[音楽], and celebration[お祝い].",
+            "title": "[大《おお》みそか|New Year’s Eve]",
+            "description": "12月31日は [大《おお》みそか|New Year’s Eve]。1年の さいごの 日です。\n\n世界《せかい》では [パーティー|parties]を したり、[花火《はなび》|fireworks]を 見たりして、[まよなか|midnight]を まちます。3, 2, 1… Happy New Year!\n\n日本では [年《とし》こしそば|New Year’s Eve soba]を 食べたり、[じょやの かね|temple bells]を 聞いたり しますね。",
             "images": [
               "assets/images/extracted/img_1765233473237_5626.webp",
               "assets/images/extracted/img_1765233473239_9590.jpg",
@@ -81,48 +81,48 @@
             "image": "assets/images/extracted/img_1765233473251_2933.webp"
           },
           "01": {
-            "title": "World AIDS Day",
-            "description": "World AIDS Day is a day to learn about HIV/AIDS[エイズウイルス／エイズ] and to support people who live with it. Many people wear a red ribbon[赤いリボン] to show care[思いやり] and understanding[理解].",
+            "title": "[世界《せかい》エイズデー|World AIDS Day]",
+            "description": "12月1日は「世界エイズデー」です。\n\n[HIV／エイズ|HIV/AIDS]について 学《まな》んで、[病気《びょうき》|illness]と いっしょに 生きている 人たちを ささえる日です。\n\nたくさんの 人が [赤《あか》い リボン|a red ribbon]を つけて、[思《おも》いやり|kindness]の 気もちを あらわします。",
             "images": [
               "assets/images/extracted/img_1765233473252_4215.png"
             ],
             "image": "assets/images/extracted/img_1765233473253_6083.png"
           },
           "02": {
-            "title": "International Day for the Abolition of Slavery",
-            "description": "This day teaches about the history[歴史] of slavery[奴隷制度] and reminds[思い出させる] us that some people around the world are still treated unfairly[不公平に] or forced to work. It teaches us to respect freedom[自由] and human rights[人権].",
+            "title": "[どれいせいどを なくす 日|International Day for the Abolition of Slavery]",
+            "description": "むかし、むりやり はたらかされた 人たちが いました。\n\nこの日は その [歴史《れきし》|history]を 学《まな》んで、今も 世界《せかい》の どこかで [ふこうへい|unfair]な あつかいを うけている 人が いることを 考《かんが》える日です。\n\nみんなの [自由《じゆう》|freedom]と [人権《じんけん》|human rights]を 大切《たいせつ》にしよう。",
             "images": [
               "assets/images/extracted/img_1765233473254_7111.webp"
             ],
             "image": "assets/images/extracted/img_1765233473255_9017.webp"
           },
           "03": {
-            "title": "International Day of Persons with Disabilities",
-            "description": "This day helps people learn about disabilities[障害] and how to make the world more accessible[利用しやすい]. It reminds us to treat everyone with kindness[優しさ] and respect[尊重].\n\n\n下の画像に、ユニバーサルデザインがいくつ見つかりますか？",
+            "title": "[国際《こくさい》障害者《しょうがいしゃ》デー|International Day of Persons with Disabilities]",
+            "description": "[しょうがい|disability]について 学《まな》んで、だれもが くらしやすい 世界《せかい》を 考《かんが》える日です。\n\nみんなに [やさしく|be kind]して、[大切《たいせつ》に|respect]しよう。\n\n下の 画像《がぞう》に、[ユニバーサルデザイン|universal design]が いくつ 見つかるかな？",
             "images": [
               "assets/images/extracted/img_1765233473256_3623.webp"
             ],
             "image": "assets/images/extracted/img_1765233473257_8568.webp"
           },
           "05": {
-            "title": "Krampusnacht / Krampus Night",
-            "description": "Krampus Night is celebrated in Austria[オーストリア] and some other European countries. Krampus[クランプス] is a scary creature[怖い生き物] from old stories. People wear costumes and walk in the streets. It is part of traditional[伝統的] winter celebrations before Christmas.",
+            "title": "[クランプスの 夜《よる》|Krampus Night]",
+            "description": "[クランプスの 夜|Krampus Night]は [オーストリア|Austria]などの ヨーロッパの おまつりです。\n\n[クランプス|Krampus]は むかし話に 出てくる、おにのような [こわい いきもの|a scary creature]です。\n\n12月5日の 夜、クランプスの [かっこう|costume]を した 人たちが まちを 歩きます。クリスマスの 前の、むかしからの [でんとう|tradition]です。",
             "images": [
               "assets/images/extracted/img_1765233473258_9739.jpg"
             ],
             "image": "assets/images/extracted/img_1765233473259_9514.jpg"
           },
           "08": {
-            "title": "Bodhi Day",
-            "description": "Bodhi Day is the day Buddhists remember when the Buddha became very wise.\nHe sat under a big tree called the Bodhi Tree, thought deeply about the world, and learned how to live a peaceful and kind life.\n\n菩提日は、仏教徒が仏陀が深い悟りを得た日を記念する日です。\n仏陀は菩提樹と呼ばれる大きな木の根元に座り、世界の真理について深く思索を重ね、平和で慈愛に満ちた生き方を悟りました。",
+            "title": "[成道会《じょうどうえ》|Bodhi Day]",
+            "description": "[成道会《じょうどうえ》|Bodhi Day]は、[お釈迦《しゃか》さま|the Buddha]が [さとり|enlightenment]を ひらいた日を おぼえる、[仏教《ぶっきょう》|Buddhism]の 日です。\n\nお釈迦さまは [菩提樹《ぼだいじゅ》|the Bodhi Tree]という 大きな 木の 下に すわって、世界《せかい》について ふかく 考《かんが》え、おだやかで やさしい 生き方を 見つけました。\n\n日本でも 12月8日に、お寺《てら》で 行事《ぎょうじ》が あります。",
             "images": [
               "assets/images/extracted/img_1765233473261_6283.jpg"
             ],
             "image": "assets/images/extracted/img_1765233473262_7047.jpg"
           },
-          "4": {
-            "title": "Hanukkah",
-            "description": "Hanukkah is a Jewish[ユダヤ人の] celebration that begins on the evening of December 4th. It lasts for eight days[8日間].\n\nIt remembers a miracle[奇跡] from a long time ago. There was only a little oil[油], but the light stayed on for eight days.\n\nFamilies light a special candle holder[ろうそく立て] called a menorah[メノーラー]. Each night, they light one more candle.\n\nPeople eat special foods, play a small spinning toy[回るおもちゃ] called a dreidel[ドレイドル], and spend time with family[家族].\n\nHanukkah is a time of light[光], hope[希望], and joy[喜び].",
+          "04": {
+            "title": "[ハヌカー|Hanukkah]",
+            "description": "[ハヌカー|Hanukkah]は [ユダヤ教《きょう》|Judaism]の おまつりです。今年《ことし》は 12月4日の 夜《よる》に はじまって、[八日間《ようかかん》|eight days] つづきます。\n\nむかし、[油《あぶら》|oil]が 少ししか なかったのに、明《あ》かりが 8日間も きえなかった [きせき|miracle]を おぼえておく おまつりです。\n\n家族《かぞく》で [メノーラー|menorah]という とくべつな [ろうそく立《た》て|candle holder]に、まいばん ろうそくを 1本ずつ ふやして 火を つけます。[ドレイドル|dreidel]という こまで あそんだり、とくべつな りょうりを 食べたりします。\n\nHappy Hanukkah!",
             "images": [
               "assets/images/extracted/img_1765233473212_7064.jpg",
               "assets/images/extracted/img_1765233473214_5692.jpg"
@@ -148,10 +148,10 @@
       "style": "quiz",
       "color": "#FFF740",
       "content": {
-        "title": "Christmas Quiz",
+        "title": "[クリスマス クイズ|Christmas Quiz]",
         "questions": [
           {
-            "question": "What color is Santa's suit?",
+            "question": "What color is Santa’s suit?",
             "options": [
               "Blue",
               "Purple",
@@ -161,7 +161,7 @@
             "correctAnswer": 2
           },
           {
-            "question": "What is put on top of a Christmas tree?",
+            "question": "[クリスマスツリーの いちばん 上に かざるのは？|What goes on top of a Christmas tree?]",
             "options": [
               "Present",
               "Santa",
@@ -171,7 +171,7 @@
             "correctAnswer": 3
           },
           {
-            "question": "What animal pulls Santa's Sleigh?",
+            "question": "[サンタの そりを ひく どうぶつは？|What animal pulls Santa’s sleigh?]",
             "options": [
               "Horse",
               "Reindeer",
@@ -191,7 +191,7 @@
             "correctAnswer": 1
           },
           {
-            "question": "What is the night before Christmas called?",
+            "question": "[クリスマスの 前の 夜は 何という？|What is the night before Christmas called?]",
             "options": [
               "Christmas Eve",
               "Christmas First",
@@ -201,7 +201,7 @@
             "correctAnswer": 0
           },
           {
-            "question": "What drink do people leave for Santa?",
+            "question": "[サンタの ために おいておく のみものは？|What drink do people leave for Santa?]",
             "options": [
               "Starbucks Latte",
               "Hot Chocolate",
@@ -211,7 +211,7 @@
             "correctAnswer": 2
           },
           {
-            "question": "What is a famous Christmas ballet (バレエ)?",
+            "question": "[クリスマスの ゆうめいな バレエは？|What is a famous Christmas ballet?]",
             "options": [
               "Swan Lake",
               "The Nutcracker",
@@ -239,7 +239,7 @@
       "style": "countdown",
       "color": "#FFF740",
       "content": {
-        "title": "Christmas Countdown!",
+        "title": "[クリスマスまで あと…|Christmas Countdown]",
         "targetDate": "2026-12-24T15:00:00.000Z",
         "description": ""
       },
@@ -281,7 +281,7 @@
       "style": "weather",
       "color": "#FFF740",
       "content": {
-        "title": "Weather Update",
+        "title": "[今日の 天気《てんき》|Today’s weather]",
         "condition": "sunny",
         "temperature": 6,
         "temperatureValue": 6,
@@ -305,7 +305,7 @@
       "style": "local-video",
       "color": "#FFF740",
       "content": {
-        "title": "Christmas in London",
+        "title": "[ロンドンの クリスマス|Christmas in London]",
         "filename": "london.mp4",
         "description": "",
         "poster": "assets/videos/london.jpg"
@@ -328,9 +328,9 @@
       "style": "local-video",
       "color": "#FFF740",
       "content": {
-        "title": "Christmas Formal Dinner",
+        "title": "[クリスマスの フォーマル・ディナー|Christmas Formal Dinner]",
         "filename": "christmasdinner.mp4",
-        "description": "イギリスの大学で、私は日本からの交換留学生をサポートしていました。これは私たちが一緒に参加したクリスマス・フォーマルディナーの様子を収めた動画です。いつか留学してみませんか？",
+        "description": "[イギリス|the UK]の 大学《だいがく》で、わたしは 日本から 来た [留学生《りゅうがくせい》|exchange students]を サポートしていました。これは みんなで 行った クリスマスの [フォーマル・ディナー|formal dinner]の どうがです。いつか [留学《りゅうがく》|study abroad]してみませんか？",
         "poster": "assets/videos/christmasdinner.jpg"
       },
       "createdAt": "2025-12-07T06:27:05.274Z"
@@ -350,8 +350,8 @@
       "style": "image",
       "color": "#FFF740",
       "content": {
-        "title": "My hometown[故郷] in the snow.",
-        "text": "Click to edit...",
+        "title": "This is my hometown! [雪《ゆき》の日の わたしの ふるさと|My hometown in the snow]",
+        "text": "",
         "imageUrl": "assets/images/extracted-1765113074792-0.jpeg"
       },
       "createdAt": "2025-12-07T06:50:12.494Z",
@@ -372,7 +372,7 @@
       "style": "youtube-playlist",
       "color": "#FFF740",
       "content": {
-        "title": "Christmas Pop",
+        "title": "[クリスマス ソング|Christmas songs]",
         "playlist": [
           "https://www.youtube.com/watch?v=yXQViqx6GMY",
           "https://www.youtube.com/watch?v=nlR0MkrRklg",
@@ -398,8 +398,8 @@
       "style": "image",
       "color": "#FFF740",
       "content": {
-        "title": "Christmas present spending[支出]",
-        "text": "Click to edit...",
+        "title": "[クリスマス プレゼントに つかう お金《かね》|How much people spend on Christmas presents]",
+        "text": "",
         "imageUrl": "assets/images/extracted-1765113074793-1.png"
       },
       "createdAt": "2025-12-07T09:26:59.589Z",
@@ -420,7 +420,7 @@
       "style": "local-video",
       "color": "#FFF740",
       "content": {
-        "title": "Things to do in London",
+        "title": "[ロンドンで やりたいこと|Things to do in London]",
         "filename": "london2.mp4",
         "description": "",
         "poster": "assets/videos/london2.jpg"
@@ -443,7 +443,7 @@
       "style": "local-video",
       "color": "#FFF740",
       "content": {
-        "title": "Scotland Christmas VLOG",
+        "title": "[スコットランドの クリスマス|Scotland Christmas] VLOG",
         "filename": "edinburgh.mp4",
         "description": "",
         "poster": "assets/videos/edinburgh.jpg"
@@ -466,7 +466,7 @@
       "style": "local-video",
       "color": "#FFF740",
       "content": {
-        "title": "Scotland Christmas vibes[ 雰囲気(スラング)]",
+        "title": "[スコットランドの クリスマスの ふんいき|Scotland Christmas vibes]",
         "filename": "edinburgh2.mp4",
         "description": "",
         "poster": "assets/videos/edinburgh2.jpg"
@@ -510,7 +510,7 @@
       "style": "local-video",
       "color": "#FFF740",
       "content": {
-        "title": "Grinch",
+        "title": "[グリンチ|The Grinch]",
         "filename": "grinchmog.mp4",
         "description": "",
         "poster": "assets/videos/grinchmog.jpg"
@@ -554,9 +554,9 @@
       "style": "local-video",
       "color": "#FFF740",
       "content": {
-        "title": "My favorite[一番好きな] Christmas market is Cologne, Germany[ドイツ]!",
+        "title": "[わたしの いちばん すきな クリスマスマーケットは、ドイツの ケルン！|My favorite Christmas market is Cologne, Germany!]",
         "filename": "market.mp4",
-        "description": "I took[撮った] this video 3 years ago[前] in Germany. The tree is so big! I love Christmas markets.",
+        "description": "I went to Germany. I enjoyed the Christmas market. [数年前《すうねんまえ》に とった どうがです。ツリーが とっても 大きい！|I took this video a few years ago. The tree is so big!]",
         "poster": "assets/videos/market.jpg"
       },
       "createdAt": "2025-12-07T10:14:10.663Z",
@@ -577,8 +577,8 @@
       "style": "image",
       "color": "#FFF740",
       "content": {
-        "title": "Cologne Christmas market",
-        "text": "Click to edit...",
+        "title": "[ケルンの クリスマスマーケット|Cologne Christmas market]",
+        "text": "",
         "imageUrl": "assets/images/extracted-1765113074793-2.jpeg"
       },
       "createdAt": "2025-12-07T10:19:40.545Z",
@@ -599,8 +599,8 @@
       "style": "image",
       "color": "#FFF740",
       "content": {
-        "title": "My favorite Christmas market food is sausages! In Germany, they call[と呼ぶ] it bratwurst.",
-        "text": "Click to edit...",
+        "title": "I like sausages! [ドイツでは「ブラートヴルスト」と よびます。|In Germany, they call it bratwurst.]",
+        "text": "",
         "imageUrl": "assets/images/extracted-1765113074793-3.jpeg"
       },
       "createdAt": "2025-12-07T10:23:45.133Z",
@@ -642,8 +642,8 @@
       "style": "quote",
       "color": "#FFF740",
       "content": {
-        "title": "Inspiration",
-        "quote": "Christmas isn’t a season[季節]. It’s a feeling[気持ち].",
+        "title": "[ことば|Quote]",
+        "quote": "[クリスマスは きせつ じゃない。気《き》もちなんだ。|Christmas isn’t a season. It’s a feeling.]",
         "author": "Edna Ferber",
         "source": ""
       },
@@ -665,7 +665,7 @@
       "color": "#FFF740",
       "content": {
         "title": "Do you like it?",
-        "text": "デジタル英語ボードは気に入りましたか？気に入ったら教えてくださいね。そうすれば続けて、もっとコンテンツを追加できます！"
+        "text": "この クリスマス ボードは 気に入ったかな？ 気に入ったら おしえてね！ もっと たくさん ふやすよ！"
       },
       "createdAt": "2025-12-07T10:39:36.420Z"
     },
@@ -684,8 +684,8 @@
       "style": "image",
       "color": "#FFF740",
       "content": {
-        "title": "Christmas markets have unique[ユニークな] cups you can collect[集められる]!",
-        "text": "Click to edit...",
+        "title": "[クリスマスマーケットには、あつめたくなる かわいい カップが あるよ！|Christmas markets have cute cups you can collect!]",
+        "text": "",
         "imageUrl": "assets/images/extracted-1765113074793-4.jpeg"
       },
       "createdAt": "2025-12-07T10:45:30.225Z",
@@ -706,8 +706,8 @@
       "style": "image",
       "color": "#FFF740",
       "content": {
-        "title": "The Muppets Christmas Carol",
-        "text": "This movie is fun and easy to watch. It has many cute puppets[人形], music[音楽], and jokes[冗談]. The story teaches a good lesson[教訓] about being kind[親切] and helping[助ける] others.\nIt is also a famous[有名] Christmas story, so it is good for learning about Christmas culture[文化].\nI think you will enjoy[楽しむ] this movie!",
+        "title": "[マペットの クリスマス・キャロル|The Muppet Christmas Carol]",
+        "text": "たのしくて 見やすい [えいが|movie]です。かわいい [人形《にんぎょう》|puppets]、[音楽《おんがく》|music]、[じょうだん|jokes]が いっぱい！\n\nゆうめいな クリスマスの お話で、[人に やさしく すること|being kind to others]の 大切さを 教えて くれます。\n\nIt’s fun!",
         "imageUrl": "assets/images/muppetchristmascarol.webp"
       },
       "createdAt": "2025-12-08T06:46:11.794Z",
@@ -728,8 +728,8 @@
       "style": "image",
       "color": "#FFF740",
       "content": {
-        "title": "Elf",
-        "text": "This movie is very funny[おもしろい] and cheerful[明るい]. It is about a man who grows up with elves[妖精 yōsei] at the North Pole[北極 hokkyoku]. He goes to New York to find his real family[家族], and many silly[ばかげた] things happen.\n\nThe movie teaches us to believe[信じる] in ourselves and to be kind[親切] to others.",
+        "title": "[エルフ|Elf]",
+        "text": "[北極《ほっきょく》|the North Pole]で [ようせい|elves]に そだてられた 男の 人が、ほんとうの 家族《かぞく》を さがしに [ニューヨーク|New York]へ 行く お話です。とっても [おもしろい|funny]！\n\n[自分を しんじる|believe in yourself]こと、人に [やさしく|kind] することを 教えて くれます。\n\nIt’s funny!",
         "imageUrl": "assets/images/elf.jpg"
       },
       "createdAt": "2025-12-08T06:49:08.903Z",
@@ -750,8 +750,8 @@
       "style": "image",
       "color": "#FFF740",
       "content": {
-        "title": "Home Alone",
-        "text": "This movie is very fun and exciting[わくわくする]. A boy is alone[一人で] at home, and two thieves[泥棒] try to enter the house. He makes many clever[かしこい] traps[わな] to stop them, and it is very funny to watch.",
+        "title": "[ホーム・アローン|Home Alone]",
+        "text": "家で [ひとりぼっち|alone]に なった 男の子。2人の [どろぼう|thieves]が 家に 入ろうとします！\n\n男の子は [かしこい|clever] [わな|traps]を たくさん つくって たたかいます。わらえて ドキドキ！\n\nIt’s exciting!",
         "imageUrl": "assets/images/homealone.jpg"
       },
       "createdAt": "2025-12-08T06:54:46.151Z",
@@ -772,54 +772,54 @@
       "style": "crossword",
       "color": "#FFF740",
       "content": {
-        "title": "Christmas Crossword",
+        "title": "[クリスマス クロスワード|Christmas Crossword]",
         "clues": [
           {
             "number": 1,
             "direction": "down",
-            "text": "red nose",
+            "text": "[赤《あか》い はなの トナカイ|the reindeer with a red nose]",
             "word": "RUDOLPH"
           },
           {
             "number": 2,
             "direction": "down",
-            "text": "claus",
+            "text": "[プレゼントを くれる 人|he brings presents]",
             "word": "SANTA"
           },
           {
             "number": 3,
             "direction": "down",
-            "text": "not a horse",
+            "text": "[サンタの そりを ひく どうぶつ|it pulls Santa’s sleigh]",
             "word": "REINDEER"
           },
           {
             "number": 4,
             "direction": "across",
-            "text": "christmas sweet",
+            "text": "[つえの 形《かたち》の あめ|a sweet shaped like a stick]",
             "word": "CANDYCANE"
           },
           {
             "number": 5,
             "direction": "across",
-            "text": "on top of the tree",
+            "text": "[ツリーの 上の てんし|on top of the tree]",
             "word": "ANGEL"
           },
           {
             "number": 6,
             "direction": "across",
-            "text": "not a sled",
+            "text": "[サンタが のる そり|Santa rides in it]",
             "word": "SLEIGH"
           },
           {
             "number": 7,
             "direction": "across",
-            "text": "not a gift",
+            "text": "[おくりもの|a gift]",
             "word": "PRESENT"
           },
           {
             "number": 8,
             "direction": "down",
-            "text": "makes presents",
+            "text": "[プレゼントを つくる 小人《こびと》|makes presents]",
             "word": "ELF"
           }
         ],
@@ -1414,35 +1414,35 @@
         "wordList": [
           {
             "word": "SANTA",
-            "clue": "claus"
+            "clue": "[プレゼントを くれる 人|he brings presents]"
           },
           {
             "word": "REINDEER",
-            "clue": "not a horse"
+            "clue": "[サンタの そりを ひく どうぶつ|it pulls Santa’s sleigh]"
           },
           {
             "word": "ANGEL",
-            "clue": "on top of the tree"
+            "clue": "[ツリーの 上の てんし|on top of the tree]"
           },
           {
             "word": "RUDOLPH",
-            "clue": "red nose"
+            "clue": "[赤《あか》い はなの トナカイ|the reindeer with a red nose]"
           },
           {
             "word": "SLEIGH",
-            "clue": "not a sled"
+            "clue": "[サンタが のる そり|Santa rides in it]"
           },
           {
             "word": "PRESENT",
-            "clue": "not a gift"
+            "clue": "[おくりもの|a gift]"
           },
           {
             "word": "ELF",
-            "clue": "makes presents"
+            "clue": "[プレゼントを つくる 小人《こびと》|makes presents]"
           },
           {
             "word": "CANDYCANE",
-            "clue": "christmas sweet"
+            "clue": "[つえの 形《かたち》の あめ|a sweet shaped like a stick]"
           }
         ]
       },
@@ -1463,7 +1463,7 @@
       "style": "wordsearch",
       "color": "#FFF740",
       "content": {
-        "title": "Christmas Word Search",
+        "title": "[ことばさがし|Christmas Word Search]",
         "words": [
           "REINDEER",
           "SANTA",
@@ -1612,8 +1612,8 @@
       "style": "image",
       "color": "#FFF740",
       "content": {
-        "title": "Klaus",
-        "text": "This movie is beautiful[美しい] and funny. It is about a postman[郵便配達人] who goes to a cold, lonely[さびしい] town and meets a toy maker[おもちゃ職人] named Klaus. They start giving gifts[贈り物] to children, and the town becomes happy[幸せ] again.\nI like this movie because it feels warm[あたたかい], has simple funny moments[面白い場面], and shows that small kindness[親切] can make big change[変化].",
+        "title": "[クロース|Klaus]",
+        "text": "さむくて さびしい 町に やってきた [ゆうびんやさん|postman]が、[おもちゃ しょくにん|toy maker]の クロースと 出会います。2人が 子どもたちに プレゼントを くばると、町が だんだん 明るく なっていきます。\n\n絵《え》が とても きれいで、心《こころ》が あたたかく なる えいがです。[小さな やさしさが、大きく 世界《せかい》を かえる。|Small kindness can make a big change.]\n\nIt’s beautiful!",
         "imageUrl": "assets/images/klaus.webp"
       },
       "createdAt": "2025-12-08T22:32:26.495Z",
@@ -1621,7 +1621,7 @@
     },
     {
       "id": "item-1795000000108",
-      "type": "snowball-catch",
+      "type": "winterbells",
       "position": {
         "x": 75,
         "y": 1175
@@ -1631,64 +1631,13 @@
       "scale": 1,
       "month": "2026-12",
       "tags": [],
-      "style": "snowball-catch",
+      "style": "winterbells",
       "color": "#FFF740",
       "content": {
-        "title": "Snowball Catch!",
-        "words": [
-          {
-            "en": "Santa",
-            "jp": "サンタ"
-          },
-          {
-            "en": "star",
-            "jp": "ほし"
-          },
-          {
-            "en": "bell",
-            "jp": "ベル"
-          },
-          {
-            "en": "present",
-            "jp": "プレゼント"
-          },
-          {
-            "en": "tree",
-            "jp": "ツリー"
-          },
-          {
-            "en": "cake",
-            "jp": "ケーキ"
-          },
-          {
-            "en": "snowman",
-            "jp": "ゆきだるま"
-          },
-          {
-            "en": "sock",
-            "jp": "くつした"
-          },
-          {
-            "en": "gloves",
-            "jp": "てぶくろ"
-          },
-          {
-            "en": "cookie",
-            "jp": "クッキー"
-          },
-          {
-            "en": "angel",
-            "jp": "てんし"
-          },
-          {
-            "en": "candle",
-            "jp": "ろうそく"
-          }
-        ],
-        "useFlashcards": true
+        "title": "Winterbells"
       },
       "createdAt": "2026-11-21T12:00:00.000Z",
-      "width": 260
+      "width": 250
     },
     {
       "id": "item-1795000000109",
@@ -1705,153 +1654,8 @@
       "style": "advent",
       "color": "#FFF740",
       "content": {
-        "title": "Advent Calendar",
-        "doors": [
-          {
-            "day": 1,
-            "pic": "⭐",
-            "en": "star",
-            "jp": "ほし"
-          },
-          {
-            "day": 2,
-            "pic": "🍬",
-            "en": "candy cane",
-            "jp": "キャンディケイン"
-          },
-          {
-            "day": 3,
-            "pic": "🎁",
-            "en": "present",
-            "jp": "プレゼント"
-          },
-          {
-            "day": 4,
-            "pic": "🕎",
-            "en": "menorah",
-            "jp": "メノーラー"
-          },
-          {
-            "day": 5,
-            "pic": "🧦",
-            "en": "sock",
-            "jp": "くつした"
-          },
-          {
-            "day": 6,
-            "pic": "⛄",
-            "en": "snowman",
-            "jp": "ゆきだるま"
-          },
-          {
-            "day": 7,
-            "pic": "🦌",
-            "en": "reindeer",
-            "jp": "トナカイ"
-          },
-          {
-            "day": 8,
-            "pic": "🍪",
-            "en": "cookie",
-            "jp": "クッキー"
-          },
-          {
-            "day": 9,
-            "pic": "🧤",
-            "en": "gloves",
-            "jp": "てぶくろ"
-          },
-          {
-            "day": 10,
-            "pic": "🧣",
-            "en": "scarf",
-            "jp": "マフラー"
-          },
-          {
-            "day": 11,
-            "pic": "🎄",
-            "en": "Christmas tree",
-            "jp": "クリスマスツリー"
-          },
-          {
-            "day": 12,
-            "pic": "❄️",
-            "en": "snowflake",
-            "jp": "ゆきのけっしょう"
-          },
-          {
-            "day": 13,
-            "pic": "🕯️",
-            "en": "candle",
-            "jp": "ろうそく"
-          },
-          {
-            "day": 14,
-            "pic": "🛷",
-            "en": "sled",
-            "jp": "そり"
-          },
-          {
-            "day": 15,
-            "pic": "🍰",
-            "en": "cake",
-            "jp": "ケーキ"
-          },
-          {
-            "day": 16,
-            "pic": "🪅",
-            "en": "piñata",
-            "jp": "ピニャータ"
-          },
-          {
-            "day": 17,
-            "pic": "🎶",
-            "en": "song",
-            "jp": "うた"
-          },
-          {
-            "day": 18,
-            "pic": "🍗",
-            "en": "chicken",
-            "jp": "チキン"
-          },
-          {
-            "day": 19,
-            "pic": "🧸",
-            "en": "teddy bear",
-            "jp": "くまのぬいぐるみ"
-          },
-          {
-            "day": 20,
-            "pic": "☕",
-            "en": "hot chocolate",
-            "jp": "ココア"
-          },
-          {
-            "day": 21,
-            "pic": "🎅",
-            "en": "Santa Claus",
-            "jp": "サンタクロース"
-          },
-          {
-            "day": 22,
-            "pic": "🥟",
-            "en": "dumplings",
-            "jp": "ぎょうざ"
-          },
-          {
-            "day": 23,
-            "pic": "👼",
-            "en": "angel",
-            "jp": "てんし"
-          },
-          {
-            "day": 24,
-            "pic": "🌙",
-            "en": "Christmas Eve",
-            "jp": "クリスマスイブ"
-          }
-        ]
+        "title": "アドベントカレンダー[Advent Calendar]",
+        "doors": []
       },
       "createdAt": "2026-11-21T12:00:00.000Z",
       "width": 450
@@ -1871,11 +1675,10 @@
       "style": "decorate-tree",
       "color": "#FFF740",
       "content": {
-        "title": "Decorate the Tree!",
-        "missionCount": 6
+        "title": "わたしのツリー"
       },
       "createdAt": "2026-11-21T12:00:00.000Z",
-      "width": 250
+      "width": 260
     }
   ],
   "decorations": [
