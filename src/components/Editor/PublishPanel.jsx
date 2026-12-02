@@ -14,10 +14,14 @@ const PublishPanel = ({
   currentHasItems,
   onExportData,
   onImportData,
+  draft,
+  onRestoreDraft,
+  onDiscardDraft,
 }) => {
   const [token, setTokenState] = useState(getToken());
   const [tokenInput, setTokenInput] = useState('');
-  const [showSetup, setShowSetup] = useState(!getToken());
+  const [showSetup, setShowSetup] = useState(false);
+  const [showGitHub, setShowGitHub] = useState(!!getToken());
   const [status, setStatus] = useState(null); // {kind: busy|ok|error, text}
   const [deploy, setDeploy] = useState(null);
   const [copyFrom, setCopyFrom] = useState('');
@@ -79,20 +83,67 @@ const PublishPanel = ({
     const file = event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = (e) => {
-      try { onImportData(JSON.parse(e.target.result)); } catch { setStatus({ kind: 'error', text: 'Invalid JSON file' }); }
+    reader.onload = async (e) => {
+      try {
+        await onImportData(JSON.parse(e.target.result));
+        setStatus({ kind: 'ok', text: `Opened ${file.name}.` });
+      } catch (err) { setStatus({ kind: 'error', text: `Couldn't open that file: ${err.message}` }); }
     };
     reader.readAsText(file);
+    event.target.value = '';
   };
 
   const copyChoices = availableMonths.filter((m) => m !== selectedMonth);
+  const [downloading, setDownloading] = useState(false);
+  const download = async () => {
+    setDownloading(true);
+    try { await onExportData(); } catch (e) { setStatus({ kind: 'error', text: `Download failed: ${e.message}` }); }
+    setDownloading(false);
+  };
 
   return (
     <div className="mb-8 space-y-3">
-      {/* Publish */}
-      <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100">
-        <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3">Website</h3>
+      {/* Autosave from an earlier visit */}
+      {draft && (
+        <div className="bg-amber-50 rounded-2xl p-3 border border-amber-200 text-xs text-amber-900">
+          <p className="font-semibold mb-2">
+            You have unsaved edits from {format(new Date(draft.savedAt), 'MMM d, HH:mm')}.
+          </p>
+          <div className="flex gap-2">
+            <button onClick={onRestoreDraft} className="flex-1 bg-amber-500 text-white rounded-lg py-1.5 font-semibold">Bring them back</button>
+            <button onClick={() => window.confirm('Throw away those edits?') && onDiscardDraft()} className="px-3 bg-white border border-amber-200 rounded-lg">Discard</button>
+          </div>
+        </div>
+      )}
 
+      {/* Board file: the simple way to save */}
+      <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100">
+        <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3">Save</h3>
+        <button
+          onClick={download}
+          disabled={downloading}
+          className="w-full flex items-center justify-center gap-2 bg-blue-600 disabled:bg-gray-300 text-white px-4 py-3 rounded-xl hover:bg-blue-700 shadow-md text-sm font-bold"
+        >
+          {downloading ? <Loader2 size={18} className="animate-spin" /> : <Download size={18} />}
+          Download board file
+        </button>
+        <p className="text-[11px] text-gray-500 mt-2 leading-snug">
+          {dirtyMonths.length ? <span className="text-amber-700 font-semibold">You have changes that aren't on the website yet. </span> : null}
+          Your edits are kept in this browser as you work. When you're done, download the board file
+          and send it to Claude to put it on the website. It has everything: pictures, sounds and videos too.
+        </p>
+        <label className="mt-2 cursor-pointer flex items-center justify-center gap-1 bg-white border border-gray-200 rounded-lg py-1.5 text-xs text-gray-500 hover:bg-gray-50">
+          <input type="file" accept=".json,application/json" onChange={handleFileImport} className="hidden" />
+          <Upload size={12} /> Open board file
+        </label>
+      </div>
+
+      {/* Publish straight to GitHub (optional) */}
+      <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100">
+        <button onClick={() => setShowGitHub((v) => !v)} className="w-full text-left text-sm font-bold text-gray-400 uppercase tracking-wider flex justify-between">
+          Publish yourself <span className="normal-case font-normal">{showGitHub ? '▲' : '▼ optional'}</span>
+        </button>
+        {showGitHub && <div className="mt-3">
         {token && !showSetup ? (
           <>
             <button
@@ -121,7 +172,7 @@ const PublishPanel = ({
           </>
         ) : (
           <div className="space-y-2 text-xs text-gray-600">
-            <p className="font-semibold text-gray-800">Connect to GitHub (once per computer)</p>
+            <p className="font-semibold text-gray-800">Connect to GitHub (once per computer, only if you want to publish without Claude)</p>
             <ol className="list-decimal ml-4 space-y-1">
               <li>
                 Open{' '}
@@ -160,16 +211,18 @@ const PublishPanel = ({
           </div>
         )}
 
-        {status && (
-          <div
-            className={`mt-3 text-xs rounded-lg px-3 py-2 ${
-              status.kind === 'error' ? 'bg-red-50 text-red-700' : status.kind === 'ok' ? 'bg-green-50 text-green-700' : 'bg-blue-50 text-blue-700'
-            }`}
-          >
-            {status.text}
-          </div>
-        )}
+        </div>}
       </div>
+
+      {status && (
+        <div
+          className={`text-xs rounded-lg px-3 py-2 ${
+            status.kind === 'error' ? 'bg-red-50 text-red-700' : status.kind === 'ok' ? 'bg-green-50 text-green-700' : 'bg-blue-50 text-blue-700'
+          }`}
+        >
+          {status.text}
+        </div>
+      )}
 
       {/* Copy a month */}
       {copyChoices.length > 0 && (
@@ -190,16 +243,6 @@ const PublishPanel = ({
         </div>
       )}
 
-      {/* Backup */}
-      <div className="flex gap-2 text-xs">
-        <label className="flex-1 cursor-pointer flex items-center justify-center gap-1 bg-white border border-gray-200 rounded-lg py-1.5 text-gray-500 hover:bg-gray-50">
-          <input type="file" accept=".json" onChange={handleFileImport} className="hidden" />
-          <Upload size={12} /> Import backup
-        </label>
-        <button onClick={onExportData} className="flex-1 flex items-center justify-center gap-1 bg-white border border-gray-200 rounded-lg py-1.5 text-gray-500 hover:bg-gray-50">
-          <Download size={12} /> Download backup
-        </button>
-      </div>
     </div>
   );
 };

@@ -10,6 +10,7 @@ import DecorationItem from '../components/Board/DecorationItem';
 import EditorPanel from '../components/Editor/EditorPanel';
 import EditorDock from '../components/Editor/EditorDock';
 import { BOARD_MONTH } from '../utils/board';
+import { buildBoardFile, downloadJson, boardFileName, readBoardFile, saveDraft, loadDraft, clearDraft, restoreDraftFiles } from '../utils/boardFile';
 import ImageLightbox from '../components/Lightbox/ImageLightbox';
 import BatchImageExtractor from '../components/Editor/BatchImageExtractor';
 import { useBoardData } from '../hooks/useBoardData';
@@ -130,46 +131,21 @@ const EditorView = () => {
     }
   };
 
-  const handleExportData = () => {
-    // Export ONLY the current month's data
-    const monthData = getMonthData(boardData, selectedMonth);
-    
-    // Create a clean export object with just items and decorations
-    const exportData = {
-      items: monthData.items || [],
-      decorations: monthData.decorations || [],
-      customHtml: monthData.customHtml,
-      customCss: monthData.customCss,
-      backgroundImage: monthData.backgroundImage,
-      borderImage: monthData.borderImage
-    };
-
-    const dataStr = JSON.stringify(exportData, null, 2);
-    const dataBlob = new Blob([dataStr], { type: 'application/json' });
-    const url = URL.createObjectURL(dataBlob);
-    const link = document.createElement('a');
-    link.href = url;
-    // Name the file exactly what the system expects: YYYY-MM.json
-    link.download = `${selectedMonth}.json`;
-    link.click();
-    URL.revokeObjectURL(url);
+  // "Download board file": everything on the board (pictures, audio, video, tags) in one file
+  const handleExportData = async () => {
+    const file = await buildBoardFile(selectedMonth, getMonthData(boardData, selectedMonth), boardData.tags);
+    downloadJson(file, boardFileName());
   };
 
-  const handleImportData = (data) => {
-    try {
-      if (data && Array.isArray(data.items)) {
-        // A single month file (what "Download backup" makes) → load it into the month on screen
-        updateBoardData(setMonthData(boardData, selectedMonth, {
-          ...data,
-          items: data.items.map((i) => ({ ...i, month: selectedMonth })),
-        }));
-      } else {
-        updateBoardData(data);
-      }
-      setSelectedItem(null);
-    } catch (error) {
-      console.error('Import failed:', error);
-    }
+  // "Open board file": load a board file (or an old month backup) into the editor
+  const handleImportData = async (data) => {
+    const { board, tags } = await readBoardFile(data);
+    const next = setMonthData(boardData, selectedMonth, {
+      ...board,
+      items: (board.items || []).map((i) => ({ ...i, month: selectedMonth })),
+    });
+    updateBoardData(tags ? { ...next, tags } : next);
+    setSelectedItem(null);
   };
 
   const handleItemAdd = (newItem) => {
@@ -317,6 +293,30 @@ const EditorView = () => {
     return () => window.removeEventListener('beforeunload', warn);
   }, [dirtyMonths]);
 
+  // ---------- autosave: edits are kept in this browser until published ----------
+  const [draft, setDraft] = useState(null); // an autosave from earlier that isn't on the board yet
+  const draftChecked = useRef(false);
+  useEffect(() => {
+    if (!boardData?.months?.[selectedMonth] || draftChecked.current) return;
+    draftChecked.current = true;
+    loadDraft(selectedMonth).then((d) => {
+      if (d && JSON.stringify(d.board) !== JSON.stringify(boardData.months[selectedMonth])) setDraft(d);
+      else if (d) clearDraft(selectedMonth);
+    });
+  }, [boardData]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!draftChecked.current || draft || !dirtyMonths.includes(selectedMonth)) return undefined;
+    const t = setTimeout(() => saveDraft(selectedMonth, boardData.months[selectedMonth], boardData.tags), 800);
+    return () => clearTimeout(t);
+  }, [boardData, dirtyMonths, draft]); // eslint-disable-line react-hooks/exhaustive-deps
+  const restoreDraft = () => {
+    restoreDraftFiles(draft);
+    const next = setMonthData(boardData, selectedMonth, draft.board);
+    updateBoardData(draft.tags ? { ...next, tags: draft.tags } : next);
+    setDraft(null);
+  };
+  const discardDraft = () => { clearDraft(selectedMonth); setDraft(null); };
+
   const handlePublish = async (onProgress) => {
     const months = {};
     dirtyMonths.forEach((k) => { months[k] = boardData.months[k]; });
@@ -324,6 +324,7 @@ const EditorView = () => {
     dirtyMonths.forEach((k) => { snapshots.current[k] = JSON.stringify(boardData.months[k]); });
     setAvailableMonths((prev) => [...new Set([...prev, ...dirtyMonths])].sort());
     setPublishTick((t) => t + 1);
+    clearDraft(selectedMonth);
     return sha;
   };
 
@@ -527,6 +528,9 @@ const EditorView = () => {
               currentHasItems={(getMonthData(boardData, selectedMonth).items || []).length > 0}
               onExportData={handleExportData}
               onImportData={handleImportData}
+              draft={draft}
+              onRestoreDraft={restoreDraft}
+              onDiscardDraft={discardDraft}
             />
           }
         />

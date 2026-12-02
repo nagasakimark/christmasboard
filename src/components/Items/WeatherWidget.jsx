@@ -2,7 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Cloud, Sun, CloudRain, CloudSnow, Wind, CloudLightning, MapPin } from 'lucide-react';
 
 const WeatherWidget = ({ item, onUpdate }) => {
-  const { content } = item;
+  // Live weather is shown on the card but not written into the board (otherwise the editor would
+  // think the board changed every hour). Only picking a new place saves.
+  const [live, setLive] = useState(null);
+  const content = live ? { ...item.content, ...live } : item.content;
   const {
     location = 'Unknown',
     condition = 'sunny',
@@ -16,7 +19,7 @@ const WeatherWidget = ({ item, onUpdate }) => {
   const [isLoading, setIsLoading] = useState(false);
 
   // Fetch weather data from Open-Meteo
-  const fetchWeather = async (locationName) => {
+  const fetchWeather = async (locationName, save = false) => {
     if (!locationName || locationName === 'Unknown') return;
 
     setIsLoading(true);
@@ -52,18 +55,10 @@ const WeatherWidget = ({ item, onUpdate }) => {
 
       const temp = Math.round(weatherData.current.temperature_2m);
 
-      // Update the item
-      if (onUpdate) {
-        onUpdate(item.id, {
-          content: {
-            ...content,
-            location: name,
-            condition: newCondition,
-            temperature: temp,
-            temperatureValue: temp,
-            lastUpdated: new Date().toISOString()
-          }
-        });
+      const fresh = { location: name, condition: newCondition, temperature: temp, temperatureValue: temp };
+      setLive(fresh);
+      if (save && onUpdate) {
+        onUpdate(item.id, { content: { ...item.content, ...fresh, lastUpdated: new Date().toISOString() } });
       }
     } catch (error) {
       console.error('Failed to fetch weather:', error);
@@ -90,7 +85,7 @@ const WeatherWidget = ({ item, onUpdate }) => {
   const handleLocationSubmit = () => {
     setIsEditingLocation(false);
     if (editLocation && editLocation !== location) {
-      fetchWeather(editLocation);
+      fetchWeather(editLocation, true);
     }
   };
 
