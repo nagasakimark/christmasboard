@@ -22,7 +22,7 @@ export const parseDoorLines = (text) =>
 export const doorsToLines = (doors = []) =>
   doors.map((d) => [d.day, d.pic || '', d.en || '', d.jp || ''].join(' | ')).join('\n');
 
-const isImage = (pic) => /^(https?:|data:|assets\/|\/)/.test(pic || '');
+const isImage = (pic) => /^(https?:|data:|assets\/|games\/|decorations\/|\/)/.test(pic || '');
 
 const Picture = ({ pic, size }) =>
   isImage(pic) ? (
@@ -167,7 +167,7 @@ const AdventCalendarCard = ({ item, isEditing }) => {
                 <div className="font-handwriting text-5xl text-gray-900">{showing.en}</div>
                 {showing.jp && <div className="text-xl text-gray-500 mt-1">{showing.jp}</div>}
                 <div className="mt-4 bg-green-50 text-green-800 rounded-xl px-4 py-2 text-sm font-bold">
-                  🎄 {showing.isNew ? 'あたらしい かざりを ゲット！' : ''}「わたしのツリー」に かざろう！
+                  🎄 {showing.isNew ? 'あたらしい かざりを ゲット！ ' : ''}「わたしのツリー」で かざろう！
                 </div>
               </motion.div>
             </motion.div>

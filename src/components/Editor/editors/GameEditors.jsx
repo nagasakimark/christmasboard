@@ -81,9 +81,9 @@ export const DecorateTreeEditor = ({ item, onUpdate }) => (
   <div className="space-y-4">
     <TitleField item={item} onUpdate={onUpdate} placeholder="わたしのツリー" />
     <p className="text-xs text-gray-500">
-      Students decorate their own tree. Coloured baubles are always available; each advent calendar door they
-      open adds that door&apos;s picture as a new ornament (so put an Advent item on the board too).
-      In the editor every ornament is unlocked so you can try it.
+      Opens the Christmas tree game. Each advent calendar door a student opens unlocks one decoration
+      (the list is in public/games/christmastree/app.js and src/utils/ornaments.js). Their tree is saved
+      on their Chromebook. In the editor every decoration is unlocked so you can try it.
     </p>
     <WidthField item={item} onUpdate={onUpdate} def={260} />
   </div>

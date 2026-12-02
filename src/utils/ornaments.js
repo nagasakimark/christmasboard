@@ -1,40 +1,34 @@
-// Ornaments for "My Christmas Tree".
-// Starter baubles are always available; the rest are unlocked one a day by opening advent calendar doors.
+// Advent calendar doors: each day unlocks one decoration for the Christmas tree game
+// (public/games/christmastree). Keep this list in step with DECOS in that game's app.js.
 
-export const STARTER_ORNAMENTS = [
-  { id: 'ball-red', ball: '#e02b35', en: 'red', jp: 'あか' },
-  { id: 'ball-gold', ball: '#f2c230', en: 'yellow', jp: 'きいろ' },
-  { id: 'ball-blue', ball: '#3b8de0', en: 'blue', jp: 'あお' },
-  { id: 'ball-green', ball: '#2aa550', en: 'green', jp: 'みどり' },
-];
+const IMG = 'games/christmastree/assets/';
 
-// Default advent doors: one ornament per day (day 24 is the star for the top of the tree)
 export const DEFAULT_DOORS = [
-  ['🔔', 'bell', 'ベル'],
-  ['🍬', 'candy', 'あめ'],
-  ['🎁', 'present', 'プレゼント'],
-  ['🧦', 'sock', 'くつした'],
-  ['⛄', 'snowman', 'ゆきだるま'],
-  ['🍪', 'cookie', 'クッキー'],
-  ['🦌', 'reindeer', 'トナカイ'],
-  ['🧤', 'gloves', 'てぶくろ'],
-  ['❄️', 'snowflake', 'ゆきの けっしょう'],
-  ['🧸', 'teddy bear', 'くまの ぬいぐるみ'],
-  ['🎀', 'ribbon', 'リボン'],
-  ['🕯️', 'candle', 'ろうそく'],
-  ['🍎', 'apple', 'りんご'],
-  ['🎈', 'balloon', 'ふうせん'],
-  ['🐧', 'penguin', 'ペンギン'],
-  ['🍭', 'lollipop', 'ぺろぺろキャンディ'],
-  ['🎺', 'trumpet', 'トランペット'],
-  ['🥁', 'drum', 'たいこ'],
-  ['🐱', 'cat', 'ねこ'],
-  ['🚂', 'train', 'きしゃ'],
-  ['👼', 'angel', 'てんし'],
-  ['🧣', 'scarf', 'マフラー'],
-  ['🎅', 'Santa', 'サンタさん'],
-  ['⭐', 'star', 'ほし'],
-].map(([pic, en, jp], i) => ({ day: i + 1, pic, en, jp }));
+  ['dec-baub-red1', 'red ball', 'あかい ボール'],
+  ['dec-bell', 'bell', 'ベル'],
+  ['dec-candy', 'candy cane', 'キャンディケイン'],
+  ['dec-baub-blue', 'blue ball', 'あおい ボール'],
+  ['dec-ginger', 'gingerbread man', 'ジンジャーブレッドマン'],
+  ['dec-star', 'gold star', 'きんいろの ほし'],
+  ['dec-baub-gold1', 'orange ball', 'オレンジの ボール'],
+  ['dec-holly', 'holly', 'ヒイラギ'],
+  ['dec-teddy', 'teddy bear', 'くまの ぬいぐるみ'],
+  ['dec-baub-green1', 'green ball', 'みどりの ボール'],
+  ['dec-snowflake', 'snowflake', 'ゆきの けっしょう'],
+  ['dec-bow', 'ribbon', 'リボン'],
+  ['dec-rudolph', 'reindeer', 'トナカイ'],
+  ['dec-baub-red2', 'red ornament', 'あかい かざり'],
+  ['dec-snowman', 'snowman', 'ゆきだるま'],
+  ['dec-sack', "Santa's bag", 'サンタの ふくろ'],
+  ['dec-baub-gold2', 'orange ornament', 'オレンジの かざり'],
+  ['dec-santa', 'Santa', 'サンタさん'],
+  ['dec-baub-green2', 'green ornament', 'みどりの かざり'],
+  ['dec-stocking', 'stocking', 'くつした'],
+  ['dec-star2', 'orange star', 'オレンジの ほし'],
+  ['dec-baub-green3', 'striped ball', 'しましまの ボール'],
+  ['top-angel', 'angel', 'てんし'],
+  ['top-star', 'star', 'ほし'],
+].map(([name, en, jp], i) => ({ day: i + 1, pic: `${IMG}${name}.webp`, en, jp }));
 
 export const adventKey = (adventId) => `deb-advent-${adventId}`;
 

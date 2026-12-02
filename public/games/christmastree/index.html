@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>クリスマスツリーを かざろう</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; }
+    body { font-family: Verdana, Geneva, sans-serif; overflow: hidden; }
+    #toHide {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 40%, #0d4d22, #04140a 70%);
+    }
+    .playWrap { text-align: center; }
+    .playWrap h1 { color: #fff; font-size: 30px; font-weight: 700; margin: 0 0 4px; }
+    .playWrap .sub { color: #cfe8d6; margin: 0 0 26px; }
+    #unlockNote { color: #fff7c2; font-size: 15px; margin: 18px 0 0; }
+    button.playGame {
+      outline: 0; display: block; background-color: #999; color: #fff; font-size: 21px;
+      line-height: 1.2; padding: 10px 0; margin: 0 auto; border-radius: 8px; border: 0;
+      position: relative; width: 180px; cursor: default; font-family: inherit;
+    }
+    button.playGame span { align-items: center; justify-content: center; height: 24px; display: flex; }
+    button.playGame span.ready { display: none; }
+    body.game-ready button.playGame { background-color: #2cbf6d; cursor: pointer; }
+    body.game-ready button.playGame:hover { background-color: #20b361; }
+    body.game-ready button.playGame:active { background-color: #159452; }
+    body.game-ready button.playGame span.loading { display: none; }
+    body.game-ready button.playGame span.ready { display: flex; }
+    body.game-open #toHide { display: none; }
+    #gameContainer {
+      background-color: #000; align-items: center; justify-content: center; display: flex;
+      position: fixed; inset: 0; width: auto; height: auto; opacity: 0;
+      transition: opacity .3s ease; touch-action: none; pointer-events: none;
+    }
+    #gameContainer canvas {
+      display: block; outline: none; -webkit-touch-callout: none; user-select: none;
+      -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    body.game-open #gameContainer { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <div id="toHide">
+    <div class="playWrap">
+      <h1>クリスマスツリーを かざろう！</h1>
+      <p class="sub">Decorate the Christmas Tree</p>
+      <button class="playGame" disabled>
+        <span class="loading">よみこみ中…</span>
+        <span class="ready">スタート！</span>
+      </button>
+      <p id="unlockNote">アドベントカレンダーを あけると、かざりが ふえるよ！</p>
+    </div>
+  </div>
+  <div id="gameContainer">
+    <canvas id="tim-canvas"></canvas>
+  </div>
+  <script src="assets-map.js"></script>
+  <script src="tim.classic.js"></script>
+  <script src="app.js"></script>
+  <script>window.__initDecorateTree(window.TIM);</script>
+</body>
+</html>
