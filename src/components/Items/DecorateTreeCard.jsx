@@ -4,6 +4,9 @@ import { X, Lightbulb, Trash2, Lock } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { awardSticker } from '../../utils/stickers';
 import { STARTER_ORNAMENTS, DEFAULT_DOORS, openedDoors } from '../../utils/ornaments';
+import { BOARD_MONTH } from '../../utils/board';
+
+const [BOARD_Y, BOARD_M] = BOARD_MONTH.split('-').map(Number);
 
 /*
   My Christmas Tree
@@ -366,12 +369,19 @@ const TreeGame = ({ item, available, locked, saved, onSave, onClose }) => {
               <span className="text-[10px] font-bold text-gray-700 leading-tight">{o.en}</span>
             </button>
           ))}
-          {locked.map((d) => (
-            <div key={`l${d.day}`} className="aspect-square rounded-xl bg-amber-100 border-2 border-dashed border-amber-300 flex flex-col items-center justify-center text-amber-700">
-              <Lock size={16} />
-              <span className="text-[10px] mt-0.5">12/{d.day}</span>
-            </div>
-          ))}
+          {locked.map((d) => {
+            // Doors for today or earlier can be opened now; later ones are still locked
+            const ready = new Date() >= new Date(BOARD_Y, BOARD_M - 1, d.day);
+            return (
+              <div
+                key={`l${d.day}`}
+                className={`aspect-square rounded-xl border-2 border-dashed flex flex-col items-center justify-center text-center ${ready ? 'bg-green-50 border-green-400 text-green-700' : 'bg-amber-100 border-amber-300 text-amber-700'}`}
+              >
+                {ready ? <span className="text-lg">🚪</span> : <Lock size={16} />}
+                <span className="text-[10px] mt-0.5 leading-tight">{ready ? `12/${d.day} あけよう！` : `12/${d.day}`}</span>
+              </div>
+            );
+          })}
         </div>
       </div>
 
