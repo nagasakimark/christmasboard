@@ -179,6 +179,7 @@ const WordsearchCard = ({ item, isEditing }) => {
             const i = foundWords.indexOf(word);
             return (
               <div key={idx} className={i >= 0 ? 'line-through decoration-[3px]' : ''} style={i >= 0 ? { color: XMAS_COLORS[i % XMAS_COLORS.length][1] } : undefined}>
+                {item.content.hints?.[word] && <span className="mr-1 not-italic">{item.content.hints[word]}</span>}
                 {word.toLowerCase()}
               </div>
             );

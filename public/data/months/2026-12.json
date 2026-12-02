@@ -775,52 +775,64 @@
         "title": "[クリスマス クロスワード|Christmas Crossword]",
         "clues": [
           {
-            "number": 1,
-            "direction": "down",
-            "text": "[赤《あか》い はなの トナカイ|the reindeer with a red nose]",
-            "word": "RUDOLPH"
-          },
-          {
-            "number": 2,
-            "direction": "down",
-            "text": "[プレゼントを くれる 人|he brings presents]",
-            "word": "SANTA"
-          },
-          {
             "number": 3,
-            "direction": "down",
-            "text": "[サンタの そりを ひく どうぶつ|it pulls Santa’s sleigh]",
-            "word": "REINDEER"
+            "direction": "across",
+            "text": "🎅 サンタさん",
+            "word": "SANTA"
           },
           {
             "number": 4,
             "direction": "across",
-            "text": "[つえの 形《かたち》の あめ|a sweet shaped like a stick]",
-            "word": "CANDYCANE"
-          },
-          {
-            "number": 5,
-            "direction": "across",
-            "text": "[ツリーの 上の てんし|on top of the tree]",
-            "word": "ANGEL"
+            "text": "🧦 くつした",
+            "word": "SOCK"
           },
           {
             "number": 6,
             "direction": "across",
-            "text": "[サンタが のる そり|Santa rides in it]",
-            "word": "SLEIGH"
+            "text": "🎁 プレゼント",
+            "word": "GIFT"
+          },
+          {
+            "number": 9,
+            "direction": "across",
+            "text": "🦌 トナカイ",
+            "word": "REINDEER"
+          },
+          {
+            "number": 1,
+            "direction": "down",
+            "text": "❄️ ゆき",
+            "word": "SNOW"
+          },
+          {
+            "number": 2,
+            "direction": "down",
+            "text": "🍰 ケーキ",
+            "word": "CAKE"
+          },
+          {
+            "number": 3,
+            "direction": "down",
+            "text": "⭐ ほし",
+            "word": "STAR"
+          },
+          {
+            "number": 5,
+            "direction": "down",
+            "text": "🍬 あめ",
+            "word": "CANDY"
           },
           {
             "number": 7,
-            "direction": "across",
-            "text": "[おくりもの|a gift]",
-            "word": "PRESENT"
+            "direction": "down",
+            "text": "🎄 ツリー",
+            "word": "TREE"
           },
           {
             "number": 8,
             "direction": "down",
-            "text": "[プレゼントを つくる 小人《こびと》|makes presents]",
-            "word": "ELF"
+            "text": "🔔 ベル",
+            "word": "BELL"
           }
         ],
         "grid": [
@@ -841,37 +853,9 @@
             null,
             null,
             null,
-            null,
-            null,
-            null,
             null
           ],
           [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          [
-            null,
-            null,
-            null,
             null,
             null,
             null,
@@ -907,37 +891,9 @@
             null,
             null,
             null,
-            null,
-            null,
-            null,
             null
           ],
           [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          [
-            null,
-            null,
-            null,
             null,
             null,
             null,
@@ -964,69 +920,6 @@
             null,
             null,
             null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            {
-              "char": "R",
-              "number": 1,
-              "downNum": 1
-            },
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          [
             null,
             null,
             null,
@@ -1035,93 +928,85 @@
             null,
             {
               "char": "S",
-              "number": 2,
-              "downNum": 2
+              "downNum": 1,
+              "number": 1
             },
             null,
             {
-              "char": "U",
+              "char": "C",
+              "downNum": 2,
+              "number": 2
+            },
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "char": "S",
+              "downNum": 3,
+              "number": 3,
+              "acrossNum": 3
+            },
+            {
+              "char": "A",
+              "acrossNum": 3
+            },
+            {
+              "char": "N",
+              "acrossNum": 3,
               "downNum": 1
             },
-            null,
-            null,
-            null,
-            null,
             {
-              "char": "R",
-              "number": 3,
-              "downNum": 3
-            },
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          [
-            null,
-            null,
-            null,
-            null,
-            null,
-            {
-              "char": "C",
-              "number": 4,
-              "acrossNum": 4
+              "char": "T",
+              "acrossNum": 3
             },
             {
               "char": "A",
-              "downNum": 2,
-              "acrossNum": 4
-            },
-            {
-              "char": "N",
-              "acrossNum": 4
-            },
-            {
-              "char": "D",
-              "downNum": 1,
-              "acrossNum": 4
-            },
-            {
-              "char": "Y",
-              "acrossNum": 4
-            },
-            {
-              "char": "C",
-              "acrossNum": 4
-            },
-            {
-              "char": "A",
-              "acrossNum": 4
-            },
-            {
-              "char": "N",
-              "acrossNum": 4
-            },
-            {
-              "char": "E",
-              "downNum": 3,
-              "acrossNum": 4
-            },
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            {
-              "char": "N",
+              "acrossNum": 3,
               "downNum": 2
+            },
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+              "char": "S",
+              "acrossNum": 4,
+              "number": 4
+            },
+            {
+              "char": "O",
+              "acrossNum": 4
+            },
+            {
+              "char": "C",
+              "downNum": 5,
+              "number": 5,
+              "acrossNum": 4
+            },
+            {
+              "char": "K",
+              "acrossNum": 4
+            },
+            null,
+            null,
+            {
+              "char": "T",
+              "downNum": 3
             },
             null,
             {
@@ -1129,18 +1014,108 @@
               "downNum": 1
             },
             null,
+            {
+              "char": "K",
+              "downNum": 2
+            },
+            null
+          ],
+          [
+            null,
+            {
+              "char": "G",
+              "acrossNum": 6,
+              "number": 6
+            },
+            {
+              "char": "I",
+              "acrossNum": 6
+            },
+            {
+              "char": "F",
+              "acrossNum": 6
+            },
+            {
+              "char": "T",
+              "downNum": 7,
+              "number": 7,
+              "acrossNum": 6
+            },
+            null,
+            null,
+            {
+              "char": "A",
+              "downNum": 5
+            },
+            null,
+            {
+              "char": "B",
+              "downNum": 8,
+              "number": 8
+            },
+            null,
+            {
+              "char": "A",
+              "downNum": 3
+            },
+            null,
+            {
+              "char": "W",
+              "downNum": 1
+            },
+            null,
+            {
+              "char": "E",
+              "downNum": 2
+            },
+            null
+          ],
+          [
+            null,
             null,
             null,
             null,
             {
+              "char": "R",
+              "acrossNum": 9,
+              "number": 9,
+              "downNum": 7
+            },
+            {
+              "char": "E",
+              "acrossNum": 9
+            },
+            {
               "char": "I",
+              "acrossNum": 9
+            },
+            {
+              "char": "N",
+              "acrossNum": 9,
+              "downNum": 5
+            },
+            {
+              "char": "D",
+              "acrossNum": 9
+            },
+            {
+              "char": "E",
+              "acrossNum": 9,
+              "downNum": 8
+            },
+            {
+              "char": "E",
+              "acrossNum": 9
+            },
+            {
+              "char": "R",
+              "acrossNum": 9,
               "downNum": 3
             },
             null,
             null,
             null,
             null,
-            null,
             null
           ],
           [
@@ -1148,208 +1123,16 @@
             null,
             null,
             null,
-            null,
-            null,
-            {
-              "char": "T",
-              "downNum": 2
-            },
-            null,
-            {
-              "char": "L",
-              "downNum": 1
-            },
-            null,
-            null,
-            null,
-            {
-              "char": "A",
-              "number": 5,
-              "acrossNum": 5
-            },
-            {
-              "char": "N",
-              "downNum": 3,
-              "acrossNum": 5
-            },
-            {
-              "char": "G",
-              "acrossNum": 5
-            },
             {
               "char": "E",
-              "acrossNum": 5
+              "downNum": 7
             },
-            {
-              "char": "L",
-              "acrossNum": 5
-            },
-            null,
-            null,
-            null
-          ],
-          [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            {
-              "char": "A",
-              "downNum": 2
-            },
-            null,
-            {
-              "char": "P",
-              "downNum": 1
-            },
-            null,
-            null,
             null,
             null,
             {
               "char": "D",
-              "downNum": 3
+              "downNum": 5
             },
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            {
-              "char": "H",
-              "downNum": 1
-            },
-            null,
-            null,
-            {
-              "char": "S",
-              "number": 6,
-              "acrossNum": 6
-            },
-            {
-              "char": "L",
-              "acrossNum": 6
-            },
-            {
-              "char": "E",
-              "downNum": 3,
-              "acrossNum": 6
-            },
-            {
-              "char": "I",
-              "acrossNum": 6
-            },
-            {
-              "char": "G",
-              "acrossNum": 6
-            },
-            {
-              "char": "H",
-              "acrossNum": 6
-            },
-            null,
-            null,
-            null
-          ],
-          [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            {
-              "char": "E",
-              "downNum": 3
-            },
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            {
-              "char": "P",
-              "number": 7,
-              "acrossNum": 7
-            },
-            {
-              "char": "R",
-              "downNum": 3,
-              "acrossNum": 7
-            },
-            {
-              "char": "E",
-              "acrossNum": 7,
-              "number": 8,
-              "downNum": 8
-            },
-            {
-              "char": "S",
-              "acrossNum": 7
-            },
-            {
-              "char": "E",
-              "acrossNum": 7
-            },
-            {
-              "char": "N",
-              "acrossNum": 7
-            },
-            {
-              "char": "T",
-              "acrossNum": 7
-            },
-            null
-          ],
-          [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
             null,
             {
               "char": "L",
@@ -1359,6 +1142,8 @@
             null,
             null,
             null,
+            null,
+            null,
             null
           ],
           [
@@ -1366,30 +1151,125 @@
             null,
             null,
             null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
+            {
+              "char": "E",
+              "downNum": 7
+            },
             null,
             null,
             {
-              "char": "F",
+              "char": "Y",
+              "downNum": 5
+            },
+            null,
+            {
+              "char": "L",
               "downNum": 8
             },
             null,
             null,
             null,
             null,
+            null,
+            null,
             null
           ],
           [
             null,
             null,
             null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
             null,
             null,
             null,
@@ -1409,40 +1289,48 @@
             null
           ]
         ],
-        "width": 20,
-        "height": 20,
+        "width": 17,
+        "height": 17,
         "wordList": [
           {
-            "word": "SANTA",
-            "clue": "[プレゼントを くれる 人|he brings presents]"
-          },
-          {
             "word": "REINDEER",
-            "clue": "[サンタの そりを ひく どうぶつ|it pulls Santa’s sleigh]"
+            "clue": "🦌 トナカイ"
           },
           {
-            "word": "ANGEL",
-            "clue": "[ツリーの 上の てんし|on top of the tree]"
+            "word": "SANTA",
+            "clue": "🎅 サンタさん"
           },
           {
-            "word": "RUDOLPH",
-            "clue": "[赤《あか》い はなの トナカイ|the reindeer with a red nose]"
+            "word": "CANDY",
+            "clue": "🍬 あめ"
           },
           {
-            "word": "SLEIGH",
-            "clue": "[サンタが のる そり|Santa rides in it]"
+            "word": "STAR",
+            "clue": "⭐ ほし"
           },
           {
-            "word": "PRESENT",
-            "clue": "[おくりもの|a gift]"
+            "word": "TREE",
+            "clue": "🎄 ツリー"
           },
           {
-            "word": "ELF",
-            "clue": "[プレゼントを つくる 小人《こびと》|makes presents]"
+            "word": "BELL",
+            "clue": "🔔 ベル"
           },
           {
-            "word": "CANDYCANE",
-            "clue": "[つえの 形《かたち》の あめ|a sweet shaped like a stick]"
+            "word": "CAKE",
+            "clue": "🍰 ケーキ"
+          },
+          {
+            "word": "SNOW",
+            "clue": "❄️ ゆき"
+          },
+          {
+            "word": "GIFT",
+            "clue": "🎁 プレゼント"
+          },
+          {
+            "word": "SOCK",
+            "clue": "🧦 くつした"
           }
         ]
       },
@@ -1465,135 +1353,150 @@
       "content": {
         "title": "[ことばさがし|Christmas Word Search]",
         "words": [
-          "REINDEER",
           "SANTA",
-          "PRESENT",
+          "STAR",
           "TREE",
-          "STAR"
+          "BELL",
+          "CAKE",
+          "SNOW",
+          "CANDY",
+          "GIFT",
+          "REINDEER"
         ],
         "grid": [
           [
-            "X",
-            "E",
-            "S",
-            "R",
-            "P",
-            "S",
-            "T",
-            "A",
-            "R",
-            "O"
-          ],
-          [
-            "P",
-            "W",
-            "H",
-            "A",
-            "T",
-            "V",
-            "L",
-            "U",
-            "G",
-            "R"
-          ],
-          [
-            "R",
-            "O",
-            "H",
-            "K",
-            "N",
-            "A",
-            "X",
-            "D",
-            "I",
-            "E"
-          ],
-          [
-            "E",
-            "W",
-            "A",
-            "Y",
-            "T",
-            "T",
-            "X",
             "C",
-            "G",
-            "I"
+            "A",
+            "K",
+            "E",
+            "S",
+            "N",
+            "O",
+            "W",
+            "P",
+            "P"
           ],
           [
+            "U",
+            "M",
             "S",
             "A",
-            "F",
+            "V",
+            "C",
+            "S",
             "G",
-            "F",
-            "V",
-            "A",
-            "Z",
-            "V",
-            "N"
+            "R",
+            "W"
           ],
           [
-            "E",
-            "Q",
-            "P",
-            "T",
-            "B",
-            "N",
+            "I",
+            "L",
+            "L",
+            "Y",
+            "M",
+            "W",
+            "A",
             "J",
-            "V",
-            "B",
+            "E",
             "D"
           ],
           [
-            "N",
-            "Z",
-            "Q",
-            "S",
-            "R",
-            "G",
-            "R",
-            "D",
-            "M",
-            "E"
-          ],
-          [
-            "T",
-            "O",
-            "J",
+            "I",
             "H",
-            "T",
-            "E",
-            "Y",
-            "D",
-            "B",
-            "E"
-          ],
-          [
-            "W",
-            "D",
-            "A",
-            "D",
+            "K",
             "L",
-            "E",
-            "E",
-            "O",
-            "Z",
+            "L",
+            "R",
+            "N",
+            "T",
+            "I",
             "R"
           ],
           [
-            "I",
+            "F",
             "A",
-            "Z",
+            "M",
             "N",
-            "X",
-            "V",
-            "Q",
-            "O",
+            "B",
             "R",
-            "Z"
+            "T",
+            "A",
+            "N",
+            "H"
+          ],
+          [
+            "W",
+            "B",
+            "E",
+            "L",
+            "L",
+            "N",
+            "A",
+            "C",
+            "D",
+            "G"
+          ],
+          [
+            "B",
+            "M",
+            "G",
+            "U",
+            "D",
+            "S",
+            "H",
+            "A",
+            "E",
+            "I"
+          ],
+          [
+            "F",
+            "C",
+            "T",
+            "R",
+            "E",
+            "E",
+            "Y",
+            "N",
+            "E",
+            "F"
+          ],
+          [
+            "S",
+            "T",
+            "A",
+            "R",
+            "I",
+            "B",
+            "N",
+            "D",
+            "R",
+            "T"
+          ],
+          [
+            "I",
+            "P",
+            "L",
+            "U",
+            "V",
+            "B",
+            "R",
+            "Y",
+            "O",
+            "L"
           ]
         ],
-        "size": 10
+        "size": 10,
+        "hints": {
+          "SANTA": "🎅",
+          "STAR": "⭐",
+          "TREE": "🎄",
+          "BELL": "🔔",
+          "CAKE": "🍰",
+          "SNOW": "❄️",
+          "CANDY": "🍬",
+          "GIFT": "🎁",
+          "REINDEER": "🦌"
+        }
       },
       "createdAt": "2025-12-08T22:05:38.555Z"
     },
