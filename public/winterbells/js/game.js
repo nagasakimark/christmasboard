@@ -58,7 +58,9 @@
     shiftTo(root.$.stat, cut());   // the score (while playing): top left
     shiftYTo(root.$.stat, -extraTop());
   }
-  rt.afterFrame = layout;
+  // (ABC mode) jumps asked for by the HTML menu run inside the engine's frame, not in the click handler
+  let pending = null;
+  rt.afterFrame = () => { layout(); if (pending) { const f = pending; pending = null; f(); } };
   rt.onStageWidth = (w, h) => { stageW = w; stageH = h || FULL_H; setLimits(); layout(); };
   // a random spot for a bell across the screen (the original's 50 + random(650), inside the cut edges)
   const anyx = () => 50 + cut() + random(Math.max(1, Math.floor(650 - 2 * cut())));
@@ -84,8 +86,21 @@
   function make(x, y, tipe) {
     tipe = tipe || 'bell';
     const half = tipe === 'bird' ? BIRD_HALF : BELL_HALF * R.skala / 100;
+    let plan = null;
+    if (tipe === 'bell') { plan = planBell(x); x = plan.x; }
     x = Math.min(Math.max(x, EDGE + half + cut()), STAGE_W - EDGE - half - cut());
+    if (plan && plan.seq >= 0) L.lastX = x;
+    if (tipe === 'bird') {
+      // (ABC mode) the bird flies between two bells, so the column of letters keeps its spacing
+      R.m.attachMovie(tipe, 'bell' + R.ed, R.ed, { _y: y + R.byspacing / 2, _x: x });
+      R.ed++;
+      return;
+    }
     R.lastbell = R.m.attachMovie(tipe, 'bell' + R.ed, R.ed, { _y: y, _x: x });
+    if (plan) {
+      R.lastbell.v.letterSeq = plan.seq;
+      addLabel(R.lastbell, showCase(plan.letter));
+    }
     R.skala = Math.max(R.minskala, R.skala - 0.5);
     R.ed++;
   }
@@ -95,23 +110,98 @@
     if (i >= 0) arr.splice(i, 1);
   }
 
+  // ================================================================ ABC mode (Christmas board, 2026-12)
+  // Every bell carries a letter. Only the next letter of the alphabet (a → z, then round again) bounces the
+  // bunny; other bells just wobble. Letters are placed so the next one is always reachable: never more than
+  // one wrong bell between two right ones, and the right one never far to the side.
+  const ABC = 'abcdefghijklmnopqrstuvwxyz';
+  const MODES = { upper: 'ABC', lower: 'abc', mixed: 'AbC' };
+  const L = { mode: 'lower', target: 0, spawnIdx: 0, since: 0, lastX: null, labels: [], layer: null, keys: false, dir: 0, kx: 0 };
+  const CONFUSE = { b: 'dpq', d: 'bpq', p: 'qbd', q: 'pdb', m: 'nw', n: 'mu', u: 'nv', w: 'mv', i: 'lj', l: 'it', j: 'ig', c: 'eo', e: 'ca', a: 'oe', o: 'ac', g: 'qj', h: 'nk', f: 't', t: 'f', v: 'uy', y: 'v', s: 'z', z: 's', k: 'h', r: 'n', x: 'k' };
+  const showCase = (ch) => (L.mode === 'upper' ? ch.toUpperCase() : L.mode === 'lower' ? ch : (random(2) ? ch.toUpperCase() : ch));
+  function decoyFor(k) {
+    const want = ABC[k % 26];
+    const pool = [];
+    for (const dk of [-2, -1, 1, 2]) pool.push(ABC[(k + dk + 26) % 26]);   // neighbours: tests the order
+    for (const ch of CONFUSE[want] || '') pool.push(ch);                   // look-alikes: tests reading
+    const options = pool.filter((ch) => ch !== want);
+    return options[random(options.length)];
+  }
+  function addLabel(bell, ch) {
+    if (!L.layer) return;
+    const t = new PIXI.Text({
+      text: ch,
+      style: { fontFamily: 'Arial Rounded MT Bold, Arial, sans-serif', fontWeight: '900', fontSize: 30, fill: 0xffffff, stroke: { color: 0x1d3c78, width: 6 }, align: 'center' },
+      resolution: 3,
+    });
+    t.anchor.set(0.5);
+    L.layer.addChild(t);
+    L.labels.push({ bell, t, pop: 0 });
+  }
+  function syncLabels() {
+    for (let i = L.labels.length - 1; i >= 0; i--) {
+      const o = L.labels[i], b = o.bell;
+      if (!b || b.removed || b.destroyed) { o.t.destroy(); L.labels.splice(i, 1); continue; }
+      o.t.x = b.x;
+      o.t.y = b.y + 4;
+      o.t.alpha = b.alpha;
+      if (b.v.hit) { o.pop++; o.t.scale.set(1 + o.pop * 0.06); o.t.alpha = Math.max(0, 1 - o.pop / 18); }
+      if (b.v.wrong > 0) o.t.tint = 0xb8c4d6; else o.t.tint = 0xffffff;
+    }
+  }
+  function startABC() {
+    L.target = 0; L.spawnIdx = 0; L.since = 0; L.lastX = null;
+    L.labels.forEach((o) => o.t.destroy()); L.labels = [];
+    L.layer = new PIXI.Container();
+    L.layer.zIndex = 999999;
+    R.m.addChild(L.layer);
+    hud.show(true);
+    hud.set(ABC[0]);
+  }
+  // pick the letter (and, for right letters, the spot) of a new bell
+  function planBell(x) {
+    const k = L.spawnIdx;
+    const right = k < 5 || L.since >= 1 || random(100) < 55;
+    if (!right) { L.since++; return { x, letter: decoyFor(k), seq: -1 }; }
+    if (L.lastX !== null) {
+      const sp = 40 + random(140);
+      x = L.lastX + (random(2) ? sp : -sp);
+      if (x > 690 - cut() || x < 60 + cut()) x = L.lastX + (x > L.lastX ? -sp : sp);
+    }
+    L.lastX = x;
+    L.since = 0;
+    L.spawnIdx++;
+    return { x, letter: ABC[k % 26], seq: k };
+  }
+
   function initbell(t) {
     R.all.push(t);
     t.v.ys = R.bellspeed;
     t.onEnterFrame = () => {
       t._y += t.v.ys;
+      if (t.v.wrong > 0) { t.v.wrong--; t._rot = (t.v.wrong % 4 < 2 ? 1 : -1) * Math.min(18, t.v.wrong * 2); }
       if (t.v.hit) {
         removeValue(R.all, t);
         t.gotoAndPlay('hit');
       } else if (t._y > 300) {
+        skipIfTarget(t);
         t._alpha -= 10;
         if (!(t._alpha > 0)) { removeValue(R.all, t); t.removeMovieClip(); }
       } else if (t._y > -R.ynow + 700) {
+        skipIfTarget(t);
         removeValue(R.all, t);
         t.removeMovieClip();
       }
     };
     t.stop();
+  }
+  // a right bell that slipped away unhit: move on to the next letter (only once)
+  function skipIfTarget(t) {
+    if (t.v.letterSeq !== undefined && t.v.letterSeq === L.target) {
+      t.v.letterSeq = -2;
+      L.target++;
+      hud.set(ABC[L.target % 26]);
+    }
   }
 
   function initbird(t) {
@@ -163,7 +253,8 @@
       fadescreen();
       stopAllSounds();
       R.music = 0;
-      mc.onMouseDown = () => { mc.onMouseDown = null; mc.gotoAndPlay('ins'); };
+      hud.show(false);
+      menu.show(mc);
       mc.stop();
     },
     // instructions
@@ -174,6 +265,7 @@
     },
     // game
     33: mc => {
+      if (!mc.$.map) return;   // (ABC mode) an early run before the scene exists; the real one follows
       R.m = mc.$.map;
       R.m2 = mc.$.map2;
       R.p = R.m.$.player;
@@ -186,6 +278,10 @@
         nojump: 0, ang: 0, nil: 0, ymin: 40, ymax: 360, xmin: 30, xmax: 720, ed: 1000, all: [],
         jump: 0, vy: 0,
       });
+      // (ABC mode) a little more bounce, and bells don't shrink as far, so letters stay easy to see
+      R.bouncepower = -19.5;
+      R.minskala = 105;
+      startABC();
       setLimits();
       if (!R.music) {
         R.music = 1;
@@ -222,6 +318,7 @@
           }
         }
         if (R.nojump > 0) R.nojump--;
+        syncLabels();
       };
       mc.stop();
     },
@@ -304,13 +401,15 @@
         if (mc._alpha < 100) mc._alpha += 10;
         mc._y += (mc.v.y - mc._y) / 5;
       };
-      const oldang = loadcookie('ang');
+      menu.showBack(true);
+      const BEST = 'ang_' + L.mode;
+      const oldang = loadcookie(BEST);
       mc.v.oldang = oldang;
       if (!oldang) {
-        savecookie('ang', R.ang);
+        savecookie(BEST, R.ang);
         mc.stop();
       } else if (R.ang > oldang) {
-        savecookie('ang', R.ang);
+        savecookie(BEST, R.ang);
         mc.gotoAndStop(3);
       } else {
         mc.gotoAndStop(2);
@@ -424,8 +523,11 @@
           R.vy = R.jumppower;
         }
       };
+      L.kx = p._x;
+      L.jump = () => { if (!R.jump && !R.nojump) { R.jump = 1; R.vy = R.jumppower; } };
       mc.onEnterFrame = () => {
-        const xmouse = root._xmouse;
+        if (L.keys) L.kx = Math.min(Math.max(L.kx + L.dir * 14, R.xmin), R.xmax);
+        const xmouse = L.keys ? L.kx : root._xmouse;
         if (R.jump) {
           if (xmouse < p._x) R.hd = 2;
           else if (xmouse > p._x) R.hd = 1;
@@ -451,9 +553,16 @@
           for (let i = 0; i < R.all.length; i++) {
             const it = R.all[i];
             if (it.$.z && it.$.z.hitTest(p.$.z)) {
+              const seq = it.v.letterSeq;
+              if (seq !== undefined && seq !== L.target) {
+                // wrong letter: no bounce, the bell wobbles
+                if (!(it.v.wrong > 0)) it.v.wrong = 16;
+                continue;
+              }
               R.vy = R.bouncepower;
               p.$.a && p.$.a.gotoAndPlay(1);
               it.v.hit = 1;
+              if (seq !== undefined) { L.target++; hud.set(ABC[L.target % 26]); }
             }
           }
         } else {
@@ -490,7 +599,101 @@
   };
 
   // "play again" button on the score popup
-  rt.buttonActions[38] = () => root.gotoAndPlay('end');
+  rt.buttonActions[38] = () => { menu.showBack(false); root.gotoAndPlay('end'); };
+
+  // ---------------------------------------------------------------- ABC mode: HTML menu, "next letter" and keys
+  const css = document.createElement('style');
+  css.textContent = `
+    .abc-menu { position: fixed; left: 0; right: 0; bottom: 4vh; display: none; flex-direction: column; align-items: center; gap: 1.4vh; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; z-index: 50; }
+    .abc-menu .how { background: rgba(255,255,255,.92); color: #1d3c78; border-radius: 16px; padding: 1vh 2.2vh; text-align: center; font-size: clamp(13px, 2.4vh, 20px); line-height: 1.45; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+    .abc-menu .modes { display: flex; gap: 2.4vh; }
+    .abc-menu .mode { display: flex; flex-direction: column; align-items: center; gap: .6vh; }
+    .abc-menu .best { color: #fff; font-size: clamp(13px, 2.3vh, 19px); text-shadow: 0 1px 3px #000; }
+    .abc-menu button { font: inherit; font-size: clamp(26px, 6vh, 48px); font-weight: 900; color: #1d3c78; background: #fff; border: 0; border-radius: 18px; padding: .8vh 3.2vh; cursor: pointer; box-shadow: 0 5px 0 #9fb4d6, 0 8px 18px rgba(0,0,0,.35); min-width: 15vh; }
+    .abc-menu button:hover { transform: translateY(-2px); }
+    .abc-menu .label { color: #fff; font-size: clamp(12px, 2vh, 16px); text-shadow: 0 1px 3px #000; }
+    .abc-hud { position: fixed; top: 1.2vh; left: 50%; transform: translateX(-50%); display: none; align-items: center; gap: 1vh; background: rgba(255,255,255,.88); color: #1d3c78; border-radius: 999px; padding: .4vh 2.4vh; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-weight: 900; font-size: clamp(16px, 3vh, 24px); z-index: 50; pointer-events: none; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+    .abc-hud b { font-size: clamp(30px, 6vh, 52px); line-height: 1; color: #d72e3b; min-width: 1.2em; text-align: center; }
+    .abc-back { position: fixed; bottom: 3vh; left: 50%; transform: translateX(-50%); display: none; font: 900 clamp(15px, 2.6vh, 22px) 'Arial Rounded MT Bold', Arial, sans-serif; color: #1d3c78; background: #fff; border: 0; border-radius: 999px; padding: .8vh 2.6vh; cursor: pointer; z-index: 50; box-shadow: 0 3px 10px rgba(0,0,0,.35); }
+  `;
+  document.head.appendChild(css);
+
+  const hud = (() => {
+    const el = document.createElement('div');
+    el.className = 'abc-hud';
+    el.innerHTML = 'つぎ → <b></b>';
+    document.body.appendChild(el);
+    const b = el.querySelector('b');
+    return {
+      show(on) { el.style.display = on ? 'flex' : 'none'; },
+      set(ch) { b.textContent = L.mode === 'upper' ? ch.toUpperCase() : L.mode === 'lower' ? ch : ch.toUpperCase() + ' ' + ch; },
+    };
+  })();
+
+  const menu = (() => {
+    const el = document.createElement('div');
+    el.className = 'abc-menu';
+    el.innerHTML = `
+      <div class="how">ABC の じゅんばんに ベルに ジャンプしよう！ a → b → c … z → a …<br>
+      ちがう 文字の ベルでは はねないよ。<br>
+      🖱️ / 👆 / ⬅️ ➡️ で うごく　クリック / タップ / スペースで ジャンプ</div>
+      <div class="modes">
+        ${Object.entries(MODES).map(([m, label]) => `
+          <div class="mode">
+            <div class="best" data-best="${m}"></div>
+            <button data-mode="${m}">${label}</button>
+            <div class="label">${m === 'upper' ? 'おおもじ' : m === 'lower' ? 'こもじ' : 'まぜこぜ'}</div>
+          </div>`).join('')}
+      </div>`;
+    document.body.appendChild(el);
+    let clip = null;
+    el.addEventListener('pointerdown', (e) => e.stopPropagation());
+    el.addEventListener('mousedown', (e) => e.stopPropagation());
+    el.querySelectorAll('button').forEach((btn) => btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      L.mode = btn.dataset.mode;
+      el.style.display = 'none';
+      if (clip) pending = () => clip.gotoAndPlay('start');
+    }));
+    const back = document.createElement('button');
+    back.className = 'abc-back';
+    back.textContent = '🔤 モードを えらぶ';
+    back.addEventListener('pointerdown', (e) => e.stopPropagation());
+    back.addEventListener('click', (e) => { e.stopPropagation(); back.style.display = 'none'; pending = () => { stopAllSounds(); root.gotoAndPlay('menu'); }; });
+    document.body.appendChild(back);
+    return {
+      show(mc) {
+        clip = mc;
+        el.querySelectorAll('[data-best]').forEach((b) => {
+          const v = loadcookie('ang_' + b.dataset.best);
+          b.textContent = v ? 'ベスト ' + v : 'ベスト —';
+        });
+        el.style.display = 'flex';
+      },
+      showBack(on) { back.style.display = on ? 'block' : 'none'; },
+    };
+  })();
+
+  // arrow keys steer, space / up arrow jumps; moving the mouse or a finger hands control back
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      if (!L.keys && R.p) L.kx = R.p._x;
+      L.keys = true;
+      L.dir = e.key === 'ArrowLeft' ? -1 : 1;
+      e.preventDefault();
+    } else if (e.key === ' ' || e.key === 'ArrowUp') {
+      if (L.jump) L.jump();
+      e.preventDefault();
+    }
+  });
+  window.addEventListener('keyup', (e) => {
+    if ((e.key === 'ArrowLeft' && L.dir < 0) || (e.key === 'ArrowRight' && L.dir > 0)) L.dir = 0;
+  });
+  let lastMouse = null;
+  window.addEventListener('pointermove', (e) => {
+    if (lastMouse && Math.hypot(e.clientX - lastMouse[0], e.clientY - lastMouse[1]) > 3) L.keys = false;
+    lastMouse = [e.clientX, e.clientY];
+  });
 
   // ---------------------------------------------------------------- boot
   // skip the Flash preloader (assets are already loaded) and go to the menu
