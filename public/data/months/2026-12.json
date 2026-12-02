@@ -1679,6 +1679,24 @@
       },
       "createdAt": "2026-11-21T12:00:00.000Z",
       "width": 260
+    },
+    {
+      "id": "item-1795000000201",
+      "type": "sweater",
+      "position": {
+        "x": 373,
+        "y": 4500
+      },
+      "rotation": -1,
+      "zIndex": 1,
+      "scale": 1,
+      "month": "2026-12",
+      "tags": [],
+      "style": "sweater",
+      "color": "#FFF740",
+      "content": {},
+      "width": 620,
+      "createdAt": "2026-12-03T00:00:00.000Z"
     }
   ],
   "decorations": [
@@ -1990,7 +2008,7 @@
       "imageUrl": "decorations/christmas/snow-ground.svg",
       "position": {
         "x": 0,
-        "y": 4420
+        "y": 5160
       },
       "rotation": 0,
       "scale": 9.1067,
@@ -2003,7 +2021,7 @@
       "imageUrl": "decorations/christmas/tree.svg",
       "position": {
         "x": 70,
-        "y": 4205
+        "y": 4945
       },
       "rotation": 0,
       "scale": 1.6,
@@ -2015,7 +2033,7 @@
       "imageUrl": "decorations/christmas/snowman.svg",
       "position": {
         "x": 330,
-        "y": 4260
+        "y": 5000
       },
       "rotation": 0,
       "scale": 1.2,
@@ -2027,7 +2045,7 @@
       "imageUrl": "decorations/christmas/presents.svg",
       "position": {
         "x": 560,
-        "y": 4300
+        "y": 5040
       },
       "rotation": 0,
       "scale": 0.95,
@@ -2039,7 +2057,7 @@
       "imageUrl": "decorations/christmas/gingerbread.svg",
       "position": {
         "x": 770,
-        "y": 4310
+        "y": 5050
       },
       "rotation": 6,
       "scale": 0.85,
@@ -2051,7 +2069,7 @@
       "imageUrl": "decorations/christmas/presents.svg",
       "position": {
         "x": 930,
-        "y": 4315
+        "y": 5055
       },
       "rotation": -3,
       "scale": 0.8,
@@ -2063,11 +2081,24 @@
       "imageUrl": "decorations/christmas/tree.svg",
       "position": {
         "x": 1120,
-        "y": 4205
+        "y": 4945
       },
       "rotation": 0,
       "scale": 1.6,
       "zIndex": 0
+    },
+    {
+      "id": "deco-1795000000201",
+      "type": "decoration",
+      "imageUrl": "decorations/christmas/banner-sweaters.svg",
+      "position": {
+        "x": 323,
+        "y": 4330
+      },
+      "rotation": 0,
+      "scale": 4.8,
+      "zIndex": 0,
+      "aspect": 0.193
     }
   ],
   "customHtml": "",

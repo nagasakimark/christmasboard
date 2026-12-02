@@ -3,7 +3,7 @@ import {
   StickyNote, Image, CheckSquare, Calendar, Quote, Mic, File, 
   Timer, CloudSun, BarChart, CreditCard, Youtube, Music, 
   HelpCircle, Palette, Plus, Film, Wrench, Trophy, Eraser, Lock, PenTool,
-  Grid, Search, Bell, Gift, TreePine
+  Grid, Search, Bell, Gift, TreePine, Shirt
 } from 'lucide-react';
 
 const EditorDock = ({ onAddItem, onOpenTools }) => {
@@ -31,6 +31,7 @@ const EditorDock = ({ onAddItem, onOpenTools }) => {
     { type: 'crossword', label: 'X-Word', icon: Grid, color: 'bg-blue-500' },
     { type: 'wordsearch', label: 'Search', icon: Search, color: 'bg-emerald-500' },
     { type: 'winterbells', label: 'Bells', icon: Bell, color: 'bg-blue-800' },
+    { type: 'sweater', label: 'Sweater', icon: Shirt, color: 'bg-red-700' },
     { type: 'advent', label: 'Advent', icon: Gift, color: 'bg-red-700' },
     { type: 'decorate-tree', label: 'Tree', icon: TreePine, color: 'bg-green-700' },
     { type: 'decoration', label: 'Deco', icon: Palette, color: 'bg-pink-500' },

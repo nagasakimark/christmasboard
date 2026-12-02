@@ -254,6 +254,7 @@ const EditorView = () => {
         'crossword': { title: 'New Crossword', clues: [], grid: [], width: 10, height: 10 },
         'wordsearch': { title: 'New Word Search', words: [], grid: [], size: 10 },
         'winterbells': { title: 'Winterbells' },
+        'sweater': {},
         'advent': { title: 'Advent Calendar', doors: [] },
         'decorate-tree': { title: 'Decorate the Tree!', missionCount: 6 }
       };

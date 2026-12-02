@@ -18,6 +18,7 @@ export const DECORATION_PACKS = [
       { file: 'christmas/bauble-blue.svg' },
       { file: 'christmas/garland.svg', aspect: 0.2, scale: 4 },
       { file: 'christmas/banner-games.svg', aspect: 0.1645, scale: 4 },
+      { file: 'christmas/banner-sweaters.svg', aspect: 0.193, scale: 4 },
       { file: 'christmas/snow-ground.svg', aspect: 0.1757, scale: 9.1067 },
     ],
   },

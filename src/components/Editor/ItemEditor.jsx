@@ -44,7 +44,7 @@ const ItemEditor = ({
     'audio-note', 'file-attachment', 'calendar', 'youtube',
     'youtube-playlist', 'tiktok', 'local-video', 'quiz',
     'scavenger-item', 'scratch-card', 'time-locked', 'mad-libs',
-    'crossword', 'wordsearch', 'winterbells', 'advent', 'decorate-tree'
+    'crossword', 'wordsearch', 'winterbells', 'sweater', 'advent', 'decorate-tree'
   ].includes(item.type);
 
   // Render type-specific editor
@@ -126,6 +126,9 @@ const ItemEditor = ({
 
       case 'wordsearch':
         return <WordsearchEditor item={item} onUpdate={onUpdate} />;
+
+      case 'sweater':
+        return <p className="text-sm text-gray-500">Ugly sweater card: Japanese info + the Christmas Jumper Designer game. The text is in the item's content.text (leave empty for the default).</p>;
 
       case 'winterbells':
         return <p className="text-sm text-gray-500">Opens the Winterbells game. Nothing to set up.</p>;
