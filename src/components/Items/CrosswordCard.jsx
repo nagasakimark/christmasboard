@@ -1,9 +1,8 @@
 import { awardSticker } from '../../utils/stickers';
-import TextWithTranslation from '../TextWithTranslation';
+import TextWithTranslation, { stripMarkup } from '../TextWithTranslation';
 import React, { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
-import { motion } from 'framer-motion';
-import { Grid, X, Trophy, RefreshCw, ChevronRight } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
+import XmasScene, { XmasPanel } from './XmasScene';
 
 const CrosswordCard = ({ item, isEditing }) => {
   const { title, clues = [], grid = [], width = 10, height = 10 } = item.content;
@@ -176,229 +175,154 @@ const CrosswordCard = ({ item, isEditing }) => {
 
   // Preview Card
   if (!isOpen) {
+    const mini = ['  s  ', ' star', '  n  ', 'elf a', '    .'];
     return (
-      <div 
-        className="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col cursor-pointer hover:shadow-xl transition-shadow"
-        style={{ width: item.width || '260px', height: item.height || '300px' }}
+      <div
+        className="rounded-2xl shadow-lg overflow-hidden flex flex-col cursor-pointer hover:shadow-xl transition-shadow border-[5px]"
+        style={{ width: item.width || '260px', height: item.height || '300px', borderColor: '#d72e3b', background: '#53B5FC' }}
         onClick={() => !isEditing && setIsOpen(true)}
       >
-        <div className="bg-blue-500 p-4 text-white flex items-center justify-between">
-          <h3 className="font-bold text-lg truncate"><TextWithTranslation text={title || 'クロスワード'} /></h3>
-          <Grid size={20} />
+        <div className="px-3 pt-2 pb-1 text-center">
+          <h3 className="xmas-title text-2xl leading-tight" style={{ WebkitTextStroke: '5px #fff' }}>{stripMarkup(title || 'クロスワード')}</h3>
         </div>
-        <div className="flex-1 p-4 flex flex-col items-center justify-center bg-blue-50">
-          <div className="grid gap-px p-2 bg-gray-300 rounded-lg shadow-sm opacity-75 border border-gray-300" 
-               style={{ gridTemplateColumns: `repeat(5, 1fr)`, backgroundColor: '#ccc' }}>
-            {/* Mini preview grid (5x5) */}
-            {Array(25).fill(0).map((_, i) => (
-              <div key={i} className={`w-6 h-6 ${i % 2 === 0 ? 'bg-white' : 'bg-black'} flex items-center justify-center`}>
+        <div className="relative flex-1 flex flex-col items-center justify-center overflow-hidden">
+          <img src="games/xmas-art/bg.svg" alt="" className="absolute bottom-0 left-0 w-full pointer-events-none" style={{ height: '70%', objectFit: 'cover', objectPosition: 'top' }} />
+          <img src="games/xmas-art/reindeer.svg" alt="" className="absolute left-2 bottom-1 h-20 pointer-events-none" />
+          <div className="relative grid xmas-letters" style={{ gridTemplateColumns: 'repeat(5, 1.75rem)' }}>
+            {mini.join('').split('').map((ch, i) => (
+              <div key={i} className={`h-7 flex items-center justify-center text-base ${ch === ' ' || ch === '.' ? '' : 'bg-[#fffef7] border border-[#ded5bb]'}`} style={{ color: '#47352b' }}>
+                {ch === ' ' || ch === '.' ? '' : ch}
               </div>
             ))}
           </div>
-          <p className="mt-4 text-blue-700 font-medium">ヒント {clues.length}こ</p>
-          <p className="text-xs text-blue-500 mt-1">クリックして はじめよう！</p>
+          <p className="relative mt-3 bg-white/90 rounded-full px-3 py-0.5 text-sm font-bold" style={{ color: '#263f51' }}>ヒント {clues.length}こ</p>
+          <p className="relative text-xs text-white font-bold mt-1 drop-shadow">クリックして はじめよう！</p>
         </div>
       </div>
     );
   }
 
-  return createPortal(
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4" onKeyDown={handleKeyDown} tabIndex={0}>
-      <motion.div 
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[90vh] overflow-hidden flex flex-col md:flex-row relative"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button 
-          onClick={() => setIsOpen(false)} 
-          className="absolute top-4 right-4 z-50 bg-white/80 backdrop-blur-sm p-2 rounded-full text-gray-500 hover:text-gray-800 shadow-sm transition-all hover:scale-110"
-        >
-          <X size={24} />
-        </button>
+  // Only show the part of the grid that has letters in it
+  let r0 = Infinity, r1 = -1, c0 = Infinity, c1 = -1;
+  grid.forEach((row, r) => row.forEach((cell, c) => {
+    if (cell && cell.char) { r0 = Math.min(r0, r); r1 = Math.max(r1, r); c0 = Math.min(c0, c); c1 = Math.max(c1, c); }
+  }));
+  if (r1 < 0) { r0 = 0; c0 = 0; r1 = grid.length - 1; c1 = (grid[0]?.length || 1) - 1; }
+  const rows = r1 - r0 + 1;
+  const cols = c1 - c0 + 1;
+  const shown = grid.slice(r0, r1 + 1).map((row) => row.slice(c0, c1 + 1));
+  const cellSize = `min(46px, calc((100vh - 190px) / ${rows}), calc((100vw - 470px) / ${cols}))`;
 
-        {/* Clues Sidebar */}
-        <div className="bg-blue-600 p-6 text-white md:w-80 flex-shrink-0 flex flex-col border-r border-blue-500 overflow-hidden">
-          <div className="flex justify-between items-start mb-6">
-            <h2 className="text-2xl font-bold"><TextWithTranslation text={title || 'クロスワード'} /></h2>
-            <button onClick={() => setIsOpen(false)} className="md:hidden text-white/80 hover:text-white">
-              <X size={24} />
-            </button>
-          </div>
-
-          <div className="flex-1 overflow-y-auto pr-2 custom-scrollbar">
-            <div className="mb-6">
-              <h3 className="font-bold text-blue-100 mb-2 flex items-center gap-2 uppercase text-xs tracking-wider">
-                <ChevronRight size={14} /> Across
-              </h3>
-              <div className="space-y-2">
-                {clues.filter(c => c.direction === 'across').map((clue, idx) => (
-                  <div 
-                    key={idx}
-                    className={`p-2 rounded-lg text-sm cursor-pointer transition-all ${
-                      currentClue === clue 
-                        ? 'bg-white text-blue-900 shadow-md transform scale-[1.02]' 
-                        : 'bg-blue-700/50 text-blue-50 hover:bg-blue-700'
-                    }`}
-                    onClick={() => {
-                      setDirection('across');
-                      // Find cell logic would go here
-                    }}
-                  >
-                    <span className="font-bold mr-1 opacity-70">{clue.number}.</span>
-                    <TextWithTranslation text={clue.text} />
-                  </div>
-                ))}
-              </div>
+  const ClueList = ({ dir, label }) => (
+    <div className="mb-3">
+      <div className="xmas-title text-xl" style={{ WebkitTextStroke: 0 }}>{label}</div>
+      <div className="space-y-1">
+        {clues.filter((c) => c.direction === dir).map((clue, idx) => {
+          const done = solvedWords.has(`${dir}-${clue.number}`);
+          return (
+            <div
+              key={idx}
+              className={`px-2 py-1 rounded-lg text-sm cursor-pointer ${currentClue === clue ? 'bg-yellow-100 ring-2 ring-yellow-400' : 'hover:bg-gray-50'} ${done ? 'text-green-700' : ''}`}
+              style={{ color: done ? undefined : '#263f51' }}
+              onClick={() => setDirection(dir)}
+            >
+              <span className="font-bold mr-1">{clue.number}.</span>
+              <TextWithTranslation text={clue.text} />
+              {done && ' ✓'}
             </div>
+          );
+        })}
+      </div>
+    </div>
+  );
 
-            <div>
-              <h3 className="font-bold text-blue-100 mb-2 flex items-center gap-2 uppercase text-xs tracking-wider">
-                <ChevronRight size={14} /> Down
-              </h3>
-              <div className="space-y-2">
-                {clues.filter(c => c.direction === 'down').map((clue, idx) => (
-                  <div 
-                    key={idx}
-                    className={`p-2 rounded-lg text-sm cursor-pointer transition-all ${
-                      currentClue === clue 
-                        ? 'bg-white text-blue-900 shadow-md transform scale-[1.02]' 
-                        : 'bg-blue-700/50 text-blue-50 hover:bg-blue-700'
-                    }`}
-                    onClick={() => setDirection('down')}
-                  >
-                    <span className="font-bold mr-1 opacity-70">{clue.number}.</span>
-                    <TextWithTranslation text={clue.text} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+  return (
+    <XmasScene title={title || 'Christmas Crossword'} onClose={() => setIsOpen(false)} onKeyDown={handleKeyDown}>
+      {/* clues */}
+      <XmasPanel className="w-64 max-h-full overflow-y-auto px-3 py-3 self-center">
+        <ClueList dir="across" label="よこ Across →" />
+        <ClueList dir="down" label="たて Down ↓" />
+      </XmasPanel>
 
-        {/* Game Area */}
-        <div className="flex-1 bg-gray-50 p-6 overflow-hidden flex flex-col items-center justify-center relative">
-          {solved ? (
-            <div className="text-center bg-white p-8 rounded-2xl shadow-xl">
-              <motion.div 
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                className="inline-block p-6 bg-yellow-100 rounded-full mb-4"
-              >
-                <Trophy size={64} className="text-yellow-500" />
-              </motion.div>
-              <h2 className="text-3xl font-bold text-gray-800 mb-2">クリア！ Great job!</h2>
-              <p className="text-gray-600 mb-6">クロスワードを ぜんぶ とけたね！</p>
-              <button 
-                onClick={() => {
-                  setUserGrid({});
-                  setSolved(false);
-                }}
-                className="px-6 py-3 bg-blue-500 text-white rounded-full font-medium hover:bg-blue-600 transition-colors flex items-center gap-2 mx-auto"
-              >
-                <RefreshCw size={18} />
-                もういちど
-              </button>
+      {solved ? (
+        <XmasPanel className="px-10 py-8 text-center self-center">
+          <img src="games/xmas-art/santa.svg" alt="" className="h-36 mx-auto mb-2" />
+          <h2 className="xmas-title text-4xl" style={{ color: '#0e6b47' }}>クリア！ Great job!</h2>
+          <p className="text-gray-600 mb-5 mt-1">クロスワードを ぜんぶ とけたね！</p>
+          <button
+            onClick={() => { setUserGrid({}); setSolved(false); }}
+            className="px-6 py-3 text-white rounded-xl font-bold border-4 flex items-center gap-2 mx-auto"
+            style={{ background: '#3D9A55', borderColor: '#2B7939' }}
+          >
+            <RefreshCw size={18} /> もういちど
+          </button>
+        </XmasPanel>
+      ) : (
+        <div className="flex flex-col items-center gap-2 self-center max-h-full">
+          {/* current clue */}
+          <XmasPanel className="px-4 py-1.5 text-center min-w-[320px]" style={{ borderWidth: 4 }}>
+            {currentClue ? (
+              <span className="font-medium" style={{ color: '#263f51' }}>
+                <span className="font-bold mr-2 text-white px-2 py-0.5 rounded text-sm" style={{ background: '#d72e3b' }}>
+                  {currentClue.number} {currentClue.direction === 'across' ? 'よこ' : 'たて'}
+                </span>
+                <TextWithTranslation text={currentClue.text} />
+              </span>
+            ) : (
+              <span className="text-sm" style={{ color: '#263f51' }}>マスを クリックして、えいごで 書こう！</span>
+            )}
+          </XmasPanel>
+
+          {grid && grid.length > 0 ? (
+            <div className="grid xmas-letters" style={{ gridTemplateColumns: `repeat(${cols}, ${cellSize})` }}>
+              {shown.map((row, ri) =>
+                row.map((cell, ci) => {
+                  const rIndex = ri + r0;
+                  const cIndex = ci + c0;
+                  const isBlack = !cell || !cell.char;
+                  const userChar = userGrid[`${rIndex}-${cIndex}`];
+                  const acrossKey = cell?.acrossNum ? `across-${cell.acrossNum}` : null;
+                  const downKey = cell?.downNum ? `down-${cell.downNum}` : null;
+                  const isWordComplete = (acrossKey && solvedWords.has(acrossKey)) || (downKey && solvedWords.has(downKey));
+                  const isSelected = selectedCell?.row === rIndex && selectedCell?.col === cIndex;
+                  const isRelated = currentClue && (
+                    (direction === 'across' && cell?.acrossNum === currentClue.number) ||
+                    (direction === 'down' && cell?.downNum === currentClue.number)
+                  );
+                  if (isBlack) return <div key={`${rIndex}-${cIndex}`} style={{ height: cellSize }} />;
+                  const bg = isSelected ? '#ffe990' : isWordComplete ? 'rgba(69,164,91,.45)' : isRelated ? '#fff3be' : '#fffef7';
+                  return (
+                    <div
+                      key={`${rIndex}-${cIndex}`}
+                      className="relative flex items-center justify-center cursor-pointer"
+                      style={{
+                        height: cellSize,
+                        background: bg,
+                        border: '2px solid #b91c0b',
+                        margin: -1,
+                        fontSize: `calc(${cellSize} * 0.6)`,
+                        color: isWordComplete ? '#31844c' : '#47352b',
+                        boxShadow: isSelected ? 'inset 0 0 0 3px #d72e3b' : 'none',
+                      }}
+                      onClick={() => handleCellClick(rIndex, cIndex)}
+                    >
+                      {cell.number && (
+                        <span className="absolute top-0 left-0.5 leading-none font-sans font-bold" style={{ fontSize: `calc(${cellSize} * 0.24)`, color: '#d72e3b' }}>
+                          {cell.number}
+                        </span>
+                      )}
+                      {userChar ? userChar.toLowerCase() : ''}
+                    </div>
+                  );
+                })
+              )}
             </div>
           ) : (
-            <>
-              {/* Current Clue Display */}
-              <div className="w-full max-w-2xl bg-blue-600 text-white p-3 rounded-lg shadow-md mb-6 text-center min-h-[3.5rem] flex items-center justify-center flex-shrink-0 z-10">
-                {currentClue ? (
-                  <span className="font-medium text-lg">
-                    <span className="font-bold mr-2 bg-blue-700 px-2 py-0.5 rounded text-sm">{currentClue.number} {currentClue.direction === 'across' ? 'ヨコ' : 'タテ'}</span>
-                    {currentClue.text}
-                  </span>
-                ) : (
-                  <span className="opacity-80 font-medium">マスを選択してヒントを表示</span>
-                )}
-              </div>
-
-              {/* Grid */}
-              <div className="flex-1 w-full flex items-center justify-center p-2 overflow-hidden">
-                {grid && grid.length > 0 ? (
-                  <div 
-                    className="grid gap-1"
-                    style={{ 
-                      gridTemplateColumns: `repeat(${grid[0].length}, 1fr)`,
-                      aspectRatio: `${grid[0].length} / ${grid.length}`,
-                      width: '100vmax',
-                      height: '100vmax',
-                      maxWidth: '100%',
-                      maxHeight: '100%'
-                    }}
-                  >
-                    {grid.map((row, rIndex) => (
-                      row.map((cell, cIndex) => {
-                        const isBlack = !cell || !cell.char;
-                        const userChar = userGrid[`${rIndex}-${cIndex}`];
-                        
-                        const acrossKey = cell?.acrossNum ? `across-${cell.acrossNum}` : null;
-                        const downKey = cell?.downNum ? `down-${cell.downNum}` : null;
-                        const isWordComplete = (acrossKey && solvedWords.has(acrossKey)) || (downKey && solvedWords.has(downKey));
-
-                        const isSelected = selectedCell?.row === rIndex && selectedCell?.col === cIndex;
-                        const isRelated = currentClue && (
-                          (direction === 'across' && cell?.acrossNum === currentClue.number) ||
-                          (direction === 'down' && cell?.downNum === currentClue.number)
-                        );
-
-                        return (
-                          <div
-                            key={`${rIndex}-${cIndex}`}
-                            className={`
-                              flex items-center justify-center relative
-                              text-base md:text-xl font-bold uppercase select-none transition-all duration-200
-                              ${isBlack ? 'invisible' : 'rounded-md shadow-sm cursor-pointer border-2'}
-                              
-                              ${/* Base State */ ''}
-                              ${!isBlack && isWordComplete 
-                                ? 'bg-emerald-100 border-emerald-300 text-emerald-700' 
-                                : !isBlack 
-                                  ? 'bg-white border-gray-200 hover:border-blue-300' 
-                                  : ''}
-
-                              ${/* Related State */ ''}
-                              ${!isSelected && isRelated 
-                                ? (isWordComplete ? '!bg-emerald-200' : '!bg-blue-50 !border-blue-200') 
-                                : ''}
-
-                              ${/* Selected State */ ''}
-                              ${isSelected 
-                                ? '!border-blue-600 !ring-4 !ring-blue-400/50 z-20 ' + (isWordComplete ? '!bg-emerald-200' : '!bg-blue-100')
-                                : ''}
-                            `}
-                            onClick={() => !isBlack && handleCellClick(rIndex, cIndex)}
-                          >
-                            {!isBlack && (
-                              <>
-                                {cell.number && (
-                                  <span className={`absolute top-0.5 left-0.5 text-[8px] md:text-[10px] leading-none font-normal ${isWordComplete ? 'text-emerald-600' : 'text-gray-400'}`}>
-                                    {cell.number}
-                                  </span>
-                                )}
-                                <span className={userChar ? (isWordComplete ? 'text-emerald-800' : 'text-gray-800') : 'text-transparent'}>
-                                  {userChar || cell.char}
-                                </span>
-                              </>
-                            )}
-                          </div>
-                        );
-                      })
-                    ))}
-                  </div>
-                ) : (
-                  <div className="bg-white p-8 text-center rounded-xl shadow-sm">
-                    <p>Grid not generated.</p>
-                  </div>
-                )}
-              </div>
-            </>
+            <XmasPanel className="p-8 text-center"><p>Grid not generated.</p></XmasPanel>
           )}
         </div>
-      </motion.div>
-    </div>,
-    document.body
+      )}
+    </XmasScene>
   );
 };
 

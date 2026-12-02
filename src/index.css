@@ -82,3 +82,24 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .deb-flame { animation: none; }
 }
+
+/* Fonts for the Christmas puzzles */
+@font-face {
+  font-family: 'Fredoka';
+  src: url('/fonts/fredoka-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'topmarksbold';
+  src: url('/fonts/Topmarks-Bold.woff2') format('woff2');
+  font-display: swap;
+}
+.xmas-title {
+  font-family: 'Fredoka', 'Open Sans', sans-serif;
+  font-weight: 600;
+  color: #d72e3b;
+  -webkit-text-stroke: 7px #fff;
+  paint-order: stroke fill;
+}
+.xmas-letters { font-family: 'topmarksbold', 'Fredoka', sans-serif; }

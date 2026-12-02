@@ -8,7 +8,7 @@ import React, { useEffect, useRef, useState } from 'react';
 
 const SNOW_AMOUNT = { light: 35, gentle: 70, heavy: 130 };
 
-const SnowCanvas = ({ amount = 'gentle', right = 0 }) => {
+export const SnowCanvas = ({ amount = 'gentle', right = 0, className = 'fixed top-0 left-0 bottom-0 pointer-events-none z-20' }) => {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -83,7 +83,7 @@ const SnowCanvas = ({ amount = 'gentle', right = 0 }) => {
     <canvas
       ref={ref}
       aria-hidden="true"
-      className="fixed top-0 left-0 bottom-0 pointer-events-none z-20"
+      className={className}
       style={{ right, width: `calc(100% - ${right}px)`, height: '100%' }}
     />
   );

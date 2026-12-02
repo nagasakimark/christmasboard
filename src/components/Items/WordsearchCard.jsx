@@ -1,9 +1,8 @@
 import { awardSticker } from '../../utils/stickers';
-import TextWithTranslation from '../TextWithTranslation';
+import TextWithTranslation, { stripMarkup } from '../TextWithTranslation';
 import React, { useState, useEffect, useRef } from 'react';
-import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Search, X, RefreshCw, Check, Trophy } from 'lucide-react';
+import { Search, RefreshCw } from 'lucide-react';
+import XmasScene, { XmasPanel, XMAS_COLORS } from './XmasScene';
 
 const WordsearchCard = ({ item, isEditing }) => {
   const { title, words = [], grid = [], size = 10 } = item.content;
@@ -13,12 +12,14 @@ const WordsearchCard = ({ item, isEditing }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [startCell, setStartCell] = useState(null);
   const [hoverCell, setHoverCell] = useState(null);
+  const [foundCells, setFoundCells] = useState({}); // "r-c" → colour index
 
   // Reset game when opening
   useEffect(() => {
     if (isOpen) {
       setFoundWords([]);
       setSelectedCells([]);
+      setFoundCells({});
     }
   }, [isOpen]);
 
@@ -107,6 +108,12 @@ const WordsearchCard = ({ item, isEditing }) => {
     );
 
     if (found) {
+      const colour = foundWords.length % XMAS_COLORS.length;
+      setFoundCells((fc) => {
+        const next = { ...fc };
+        selectedCells.forEach((cell) => { next[`${cell.row}-${cell.col}`] = colour; });
+        return next;
+      });
       setFoundWords([...foundWords, found]);
       if (foundWords.length + 1 === words.length) awardSticker(item);
     }
@@ -130,161 +137,115 @@ const WordsearchCard = ({ item, isEditing }) => {
   // Preview Card
   if (!isOpen) {
     return (
-      <div 
-        className="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col cursor-pointer hover:shadow-xl transition-shadow"
-        style={{ width: item.width || '260px', height: item.height || '300px' }}
+      <div
+        className="rounded-2xl shadow-lg overflow-hidden flex flex-col cursor-pointer hover:shadow-xl transition-shadow border-[5px]"
+        style={{ width: item.width || '260px', height: item.height || '300px', borderColor: '#d72e3b', background: '#53B5FC' }}
         onClick={() => !isEditing && setIsOpen(true)}
       >
-        <div className="bg-emerald-500 p-4 text-white flex items-center justify-between">
-          <h3 className="font-bold text-lg truncate"><TextWithTranslation text={title || 'ことばさがし'} /></h3>
-          <Search size={20} />
+        <div className="relative px-3 pt-2 pb-1 text-center">
+          <h3 className="xmas-title text-2xl leading-tight" style={{ WebkitTextStroke: '5px #fff' }}>{stripMarkup(title || 'ことばさがし')}</h3>
         </div>
-        <div className="flex-1 p-4 flex flex-col items-center justify-center bg-emerald-50">
-          <div className="grid gap-1 p-2 bg-white rounded-lg shadow-sm opacity-75" 
-               style={{ gridTemplateColumns: `repeat(5, 1fr)` }}>
-            {/* Mini preview grid (5x5) */}
-            {Array(25).fill(0).map((_, i) => (
-              <div key={i} className="w-6 h-6 flex items-center justify-center text-xs font-bold text-gray-400 bg-gray-100 rounded">
-                {String.fromCharCode(65 + Math.floor(Math.random() * 26))}
-              </div>
+        <div className="relative flex-1 flex flex-col items-center justify-center overflow-hidden">
+          <img src="games/xmas-art/bg.svg" alt="" className="absolute bottom-0 left-0 w-full pointer-events-none" style={{ height: '70%', objectFit: 'cover', objectPosition: 'top' }} />
+          <img src="games/xmas-art/snowman.svg" alt="" className="absolute right-1 bottom-1 h-20 pointer-events-none" />
+          <div className="relative grid gap-0 bg-[#fffef7] border-4 rounded-lg overflow-hidden xmas-letters" style={{ gridTemplateColumns: 'repeat(5, 1fr)', borderColor: '#d72e3b' }}>
+            {'christmastarbellsnowelves'.split('').map((ch, i) => (
+              <div key={i} className="w-7 h-7 flex items-center justify-center text-base border border-[#ded5bb]" style={{ color: '#47352b' }}>{ch}</div>
             ))}
           </div>
-          <p className="mt-4 text-emerald-700 font-medium">{words.length}この ことばを さがそう</p>
-          <p className="text-xs text-emerald-500 mt-1">クリックして はじめよう！</p>
+          <p className="relative mt-3 bg-white/90 rounded-full px-3 py-0.5 text-sm font-bold" style={{ color: '#263f51' }}>{words.length}この ことばを さがそう</p>
+          <p className="relative text-xs text-white font-bold mt-1 drop-shadow">クリックして はじめよう！</p>
         </div>
       </div>
     );
   }
 
   // Full Screen Modal
-  return createPortal(
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-      <motion.div 
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col md:flex-row"
-      >
-        {/* Sidebar / Header */}
-        <div className="bg-emerald-500 p-6 text-white md:w-64 flex-shrink-0 flex flex-col">
-          <div className="flex justify-between items-start mb-6">
-            <h2 className="text-2xl font-bold"><TextWithTranslation text={title || 'ことばさがし'} /></h2>
-            <button onClick={() => setIsOpen(false)} className="md:hidden text-white/80 hover:text-white">
-              <X size={24} />
-            </button>
-          </div>
-          
-          <div className="flex-1 overflow-y-auto">
-            <h3 className="font-bold mb-3 opacity-90">この ことばを さがそう：</h3>
-            <div className="flex flex-wrap gap-2 md:flex-col">
-              {words.map((word, idx) => (
-                <div 
-                  key={idx}
-                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-all ${
-                    foundWords.includes(word) 
-                      ? 'bg-emerald-600 text-white/50 line-through' 
-                      : 'bg-white/20 text-white'
-                  }`}
-                >
-                  {word}
-                </div>
-              ))}
-            </div>
-          </div>
+  const rows = grid.length || 1;
+  const cols = grid[0]?.length || 1;
+  const cellSize = `min(48px, calc((100vh - 150px) / ${rows}), calc((100vw - 420px) / ${cols}))`;
+  const done = words.length > 0 && foundWords.length === words.length;
 
-          <div className="mt-6 pt-6 border-t border-white/20">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm opacity-80">みつけた かず</span>
-              <span className="font-bold">{foundWords.length} / {words.length}</span>
-            </div>
-            <div className="h-2 bg-black/20 rounded-full overflow-hidden">
-              <div 
-                className="h-full bg-white transition-all duration-500"
-                style={{ width: `${(foundWords.length / words.length) * 100}%` }}
-              />
-            </div>
-          </div>
+  return (
+    <XmasScene title={title || 'Christmas Wordsearch'} onClose={() => setIsOpen(false)}>
+      {/* word list */}
+      <XmasPanel className="w-56 max-h-full overflow-y-auto px-4 py-3 text-center self-center">
+        <div className="xmas-title text-2xl" style={{ WebkitTextStroke: 0 }}>ことばさがし</div>
+        <div className="text-xs font-bold mb-2" style={{ color: '#263f51' }}>
+          さいしょの 文字から さいごの 文字まで ドラッグしよう
         </div>
+        <div className="xmas-letters text-xl leading-snug" style={{ color: '#263f51' }}>
+          {words.map((word, idx) => {
+            const i = foundWords.indexOf(word);
+            return (
+              <div key={idx} className={i >= 0 ? 'line-through decoration-[3px]' : ''} style={i >= 0 ? { color: XMAS_COLORS[i % XMAS_COLORS.length][1] } : undefined}>
+                {word.toLowerCase()}
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-2 text-sm font-bold" style={{ color: '#0e6b47' }}>{foundWords.length} / {words.length}</div>
+      </XmasPanel>
 
-        {/* Game Area */}
-        <div className="flex-1 bg-gray-50 p-6 overflow-auto flex items-center justify-center relative">
-          <button 
-            onClick={() => setIsOpen(false)} 
-            className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 hidden md:block"
+      {done ? (
+        <XmasPanel className="px-10 py-8 text-center self-center">
+          <img src="games/xmas-art/santa.svg" alt="" className="h-36 mx-auto mb-2" />
+          <h2 className="xmas-title text-4xl" style={{ color: '#0e6b47' }}>クリア！ Great job!</h2>
+          <p className="text-gray-600 mb-5 mt-1">{words.length}この ことばを ぜんぶ みつけたね！</p>
+          <button
+            onClick={() => { setFoundWords([]); setSelectedCells([]); setFoundCells({}); }}
+            className="px-6 py-3 text-white rounded-xl font-bold border-4 flex items-center gap-2 mx-auto"
+            style={{ background: '#3D9A55', borderColor: '#2B7939' }}
           >
-            <X size={24} />
+            <RefreshCw size={18} /> もういちど
           </button>
-
-          {foundWords.length === words.length ? (
-            <div className="text-center">
-              <motion.div 
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                className="inline-block p-6 bg-yellow-100 rounded-full mb-4"
-              >
-                <Trophy size={64} className="text-yellow-500" />
-              </motion.div>
-              <h2 className="text-3xl font-bold text-gray-800 mb-2">クリア！ Great job!</h2>
-              <p className="text-gray-600 mb-6">{words.length}この ことばを ぜんぶ みつけたね！</p>
-              <button 
-                onClick={() => {
-                  setFoundWords([]);
-                  setSelectedCells([]);
-                }}
-                className="px-6 py-3 bg-emerald-500 text-white rounded-full font-medium hover:bg-emerald-600 transition-colors flex items-center gap-2 mx-auto"
-              >
-                <RefreshCw size={18} />
-                もういちど
-              </button>
-            </div>
-          ) : (
-            <div 
-              className="bg-white p-4 rounded-xl shadow-sm select-none touch-none"
-              onMouseLeave={handleMouseUp}
-              onMouseUp={handleMouseUp}
-              onTouchMove={handleTouchMove}
-              onTouchEnd={handleTouchEnd}
-            >
-              {grid && grid.length > 0 ? (
-                <div 
-                  className="grid gap-1"
-                  style={{ 
-                    gridTemplateColumns: `repeat(${grid[0].length}, 1fr)` 
-                  }}
-                >
-                  {grid.map((row, rIndex) => (
-                    row.map((letter, cIndex) => (
-                      <div
-                        key={`${rIndex}-${cIndex}`}
-                        data-row={rIndex}
-                        data-col={cIndex}
-                        className={`
-                          w-8 h-8 md:w-10 md:h-10 flex items-center justify-center 
-                          text-lg font-bold rounded cursor-pointer transition-colors
-                          ${isCellSelected(rIndex, cIndex) 
-                            ? 'bg-emerald-500 text-white transform scale-110 shadow-md z-10' 
-                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}
-                        `}
-                        onMouseDown={() => handleMouseDown(rIndex, cIndex)}
-                        onMouseEnter={() => handleMouseEnter(rIndex, cIndex)}
-                        onTouchStart={(e) => handleTouchStart(e, rIndex, cIndex)}
-                      >
-                        {letter}
-                      </div>
-                    ))
-                  ))}
-                </div>
-              ) : (
-                <div className="text-center text-gray-500">
-                  <p>Grid not generated.</p>
-                  <p className="text-sm">Edit this card to generate the puzzle.</p>
-                </div>
-              )}
-            </div>
-          )}
+        </XmasPanel>
+      ) : grid && grid.length > 0 ? (
+        <div
+          className="self-center rounded-[18px] border-[7px] bg-[#fffdf0] p-[6px] shadow-lg touch-none"
+          style={{ borderColor: '#d72e3b' }}
+          onMouseLeave={handleMouseUp}
+          onMouseUp={handleMouseUp}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+        >
+          <div className="grid xmas-letters" style={{ gridTemplateColumns: `repeat(${cols}, ${cellSize})` }}>
+            {grid.map((row, rIndex) =>
+              row.map((letter, cIndex) => {
+                const sel = isCellSelected(rIndex, cIndex);
+                const f = foundCells[`${rIndex}-${cIndex}`];
+                const colour = sel ? XMAS_COLORS[foundWords.length % XMAS_COLORS.length] : f !== undefined ? XMAS_COLORS[f] : null;
+                return (
+                  <div
+                    key={`${rIndex}-${cIndex}`}
+                    data-row={rIndex}
+                    data-col={cIndex}
+                    className="flex items-center justify-center cursor-pointer border border-[#ded5bb] transition-colors"
+                    style={{
+                      height: cellSize,
+                      fontSize: `calc(${cellSize} * 0.62)`,
+                      color: colour ? '#fff' : '#47352b',
+                      background: colour ? colour[0] : '#fffef7',
+                      textShadow: colour ? `0 1px 0 ${colour[1]}` : 'none',
+                    }}
+                    onMouseDown={() => handleMouseDown(rIndex, cIndex)}
+                    onMouseEnter={() => handleMouseEnter(rIndex, cIndex)}
+                    onTouchStart={(e) => handleTouchStart(e, rIndex, cIndex)}
+                  >
+                    {String(letter).toLowerCase()}
+                  </div>
+                );
+              })
+            )}
+          </div>
         </div>
-      </motion.div>
-    </div>,
-    document.body
+      ) : (
+        <XmasPanel className="p-8 text-center self-center">
+          <p>Grid not generated.</p>
+          <p className="text-sm">Edit this card to generate the puzzle.</p>
+        </XmasPanel>
+      )}
+    </XmasScene>
   );
 };
 
