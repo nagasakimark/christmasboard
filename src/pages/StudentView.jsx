@@ -4,7 +4,7 @@ import LoadingScreen from '../components/LoadingScreen';
 import CorkBoard from '../components/Board/CorkBoard';
 import BoardItem from '../components/Board/BoardItem';
 import DecorationItem from '../components/Board/DecorationItem';
-import CollapsibleNav from '../components/Navigation/CollapsibleNav';
+import { BOARD_MONTH } from '../utils/board';
 import BoardMinimap, { computeBoardHeight } from '../components/Navigation/BoardMinimap';
 import ImageLightbox from '../components/Lightbox/ImageLightbox';
 import StickerBook from '../components/StickerBook';
@@ -17,16 +17,14 @@ import { getMonthData } from '../utils/dataStructure';
 const GUTTER = 80; // room on the right for the board map
 
 const StudentView = () => {
-  const { boardData, loading, error, ensureMonthLoaded, availableMonths, startMonth } = useBoardData();
+  const { boardData, loading, error, ensureMonthLoaded, availableMonths, startMonth } = useBoardData({ fixedMonth: BOARD_MONTH });
   const [lightboxImage, setLightboxImage] = useState(null);
   const [selectedMonth, setSelectedMonth] = useState(null);
 
   // Start on this month's board, or the newest one if this month isn't ready yet
   useEffect(() => {
     if (startMonth && !selectedMonth) {
-      // ?month=2026-12 in the address opens that month (handy for previewing next month)
-      const asked = new URLSearchParams(window.location.search).get('month');
-      setSelectedMonth(asked && availableMonths.includes(asked) ? asked : startMonth);
+      setSelectedMonth(startMonth);
     }
   }, [startMonth, selectedMonth, availableMonths]);
 
@@ -41,7 +39,7 @@ const StudentView = () => {
   useEffect(() => {
     if (selectedMonth) {
       const date = new Date(selectedMonth + '-01');
-      document.title = `Digital English Board - ${format(date, 'MMMM yyyy')}`;
+      document.title = 'クリスマス ボード 🎄 Christmas Board';
     }
   }, [selectedMonth]);
 
@@ -82,15 +80,6 @@ const StudentView = () => {
 
   return (
     <div className="relative min-h-screen bg-gray-100 overflow-hidden">
-      <CollapsibleNav
-        selectedMonth={selectedMonth}
-        onMonthChange={setSelectedMonth}
-        boardData={boardData}
-        activeFilters={[]}
-        onTagToggle={() => {}}
-        months={availableMonths}
-      />
-
       <div className="w-full h-screen overflow-hidden" style={{ paddingRight: GUTTER, background: '#5b3a1e' }}>
         <CorkBoard
           backgroundImage={monthData.backgroundImage}

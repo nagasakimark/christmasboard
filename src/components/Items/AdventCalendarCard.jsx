@@ -5,6 +5,7 @@ import { Lock, X } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { awardSticker } from '../../utils/stickers';
 import TextWithTranslation from '../TextWithTranslation';
+import { DEFAULT_DOORS } from '../../utils/ornaments';
 
 // Door line format used by the editor:  day | picture (emoji or image URL) | English | 日本語
 export const parseDoorLines = (text) =>
@@ -35,7 +36,7 @@ const DOOR_COLORS = ['#c0392b', '#1e8449', '#b9770e', '#1f618d', '#7d3c98', '#a9
 const AdventCalendarCard = ({ item, isEditing }) => {
   const { content = {} } = item;
   const doors = useMemo(
-    () => [...(content.doors || [])].sort((a, b) => a.day - b.day),
+    () => [...(content.doors?.length ? content.doors : DEFAULT_DOORS)].sort((a, b) => a.day - b.day),
     [content.doors]
   );
   const storeKey = `deb-advent-${item.id}`;
@@ -52,7 +53,6 @@ const AdventCalendarCard = ({ item, isEditing }) => {
   // Which month is this calendar for? (item.month is "YYYY-MM")
   const [year, month] = (item.month || '').split('-').map((n) => parseInt(n, 10));
   const today = new Date();
-  const monthName = year && month ? new Date(year, month - 1, 1).toLocaleString('en', { month: 'long' }).toUpperCase() : '';
 
   const isUnlocked = (day) => {
     if (isEditing) return true;
@@ -78,7 +78,8 @@ const AdventCalendarCard = ({ item, isEditing }) => {
         colors: ['#ffd700', '#e74c3c', '#2ecc71', '#ffffff'],
       });
       awardSticker(item);
-      setTimeout(() => setShowing(door), 450);
+      setTimeout(() => window.dispatchEvent(new CustomEvent('advent-opened')), 0);
+      setTimeout(() => setShowing({ ...door, isNew: true }), 450);
     } else {
       setShowing(door);
     }
@@ -97,7 +98,7 @@ const AdventCalendarCard = ({ item, isEditing }) => {
       }}
     >
       <h3 className="font-handwriting text-3xl text-yellow-100 text-center mb-2 drop-shadow">
-        <TextWithTranslation text={content.title || 'Advent Calendar'} />
+        <TextWithTranslation text={content.title || 'アドベントカレンダー[Advent Calendar]'} />
       </h3>
       {doors.length === 0 ? (
         <p className="text-yellow-100 text-center text-sm py-6">Add doors in the editor.</p>
@@ -113,7 +114,7 @@ const AdventCalendarCard = ({ item, isEditing }) => {
                 onClick={(e) => openDoor(door, e)}
                 className="relative aspect-square rounded-lg bg-yellow-50 overflow-hidden"
                 style={{ perspective: 400 }}
-                title={unlocked ? `Day ${door.day}` : 'まだ開けられません — come back later!'}
+                title={unlocked ? `12月${door.day}日` : `${door.day}日に あくよ！`}
               >
                 {/* inside of the door */}
                 <div className="absolute inset-0 flex flex-col items-center justify-center p-0.5">
@@ -159,12 +160,15 @@ const AdventCalendarCard = ({ item, isEditing }) => {
                 <button className="absolute top-2 right-2 p-1 rounded-full hover:bg-gray-100" onClick={() => setShowing(null)}>
                   <X size={22} />
                 </button>
-                <div className="text-sm font-bold text-red-700 tracking-widest mb-2">{monthName} {showing.day}</div>
+                <div className="text-sm font-bold text-red-700 tracking-widest mb-2">{month || 12}月{showing.day}日</div>
                 <div className="flex justify-center mb-3">
                   <Picture pic={showing.pic} size={140} />
                 </div>
                 <div className="font-handwriting text-5xl text-gray-900">{showing.en}</div>
                 {showing.jp && <div className="text-xl text-gray-500 mt-1">{showing.jp}</div>}
+                <div className="mt-4 bg-green-50 text-green-800 rounded-xl px-4 py-2 text-sm font-bold">
+                  🎄 {showing.isNew ? 'あたらしい かざりを ゲット！' : ''}「わたしのツリー」に かざろう！
+                </div>
               </motion.div>
             </motion.div>
           )}

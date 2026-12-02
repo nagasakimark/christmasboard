@@ -1,3 +1,4 @@
+import TextWithTranslation from '../TextWithTranslation';
 import React, { useState, useEffect } from 'react';
 import { Clock } from 'lucide-react';
 
@@ -62,7 +63,7 @@ const CountdownTimer = ({ item }) => {
           fontWeight: 'bold',
           color: '#333'
         }}>
-          {title}
+          <TextWithTranslation text={title} />
         </h3>
       </div>
 
@@ -75,7 +76,7 @@ const CountdownTimer = ({ item }) => {
           padding: '20px 0',
           fontFamily: 'Georgia, serif'
         }}>
-          TIME'S UP!
+          Merry Christmas! 🎄
         </div>
       ) : (
         <div style={{
@@ -84,10 +85,10 @@ const CountdownTimer = ({ item }) => {
           gap: '8px'
         }}>
           {[
-            { value: timeLeft.days, label: 'Days' },
-            { value: timeLeft.hours, label: 'Hours' },
-            { value: timeLeft.minutes, label: 'Mins' },
-            { value: timeLeft.seconds, label: 'Secs' }
+            { value: timeLeft.days, label: '日' },
+            { value: timeLeft.hours, label: '時間' },
+            { value: timeLeft.minutes, label: '分' },
+            { value: timeLeft.seconds, label: '秒' }
           ].map((unit, index) => (
             <div key={index} style={{
               backgroundColor: '#FFFFFF',

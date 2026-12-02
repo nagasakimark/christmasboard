@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { parseWordLines } from '../../Items/SnowballCatchCard';
 import { parseDoorLines, doorsToLines } from '../../Items/AdventCalendarCard';
-import { parseOrnamentLines, ornamentsToLines, DEFAULT_ORNAMENTS } from '../../Items/DecorateTreeCard';
+import { DEFAULT_DOORS } from '../../../utils/ornaments';
 
 const inputCls = 'w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-sm';
 const labelCls = 'block text-xs font-bold text-gray-500 uppercase tracking-wide mb-1';
@@ -41,45 +40,9 @@ const WidthField = ({ item, onUpdate, def }) => (
   </div>
 );
 
-export const SnowballCatchEditor = ({ item, onUpdate }) => {
-  const c = item.content || {};
-  const [lines, setLines] = useDraft(
-    (c.words || []).map((w) => [w.en, w.jp, w.image].filter(Boolean).join(' = ')).join('\n'),
-    [item.id]
-  );
-  const count = parseWordLines(lines).length;
-  return (
-    <div className="space-y-4">
-      <TitleField item={item} onUpdate={onUpdate} placeholder="Snowball Catch!" />
-      <div>
-        <label className={labelCls}>Words — one per line: English = 日本語</label>
-        <textarea
-          className={`${inputCls} font-mono h-40`}
-          value={lines}
-          placeholder={'snow = 雪\nreindeer = トナカイ\nstar = 星'}
-          onChange={(e) => setLines(e.target.value)}
-          onBlur={() => onUpdate(item.id, { content: { ...c, words: parseWordLines(lines) } })}
-        />
-        <p className="text-xs text-gray-500 mt-1">
-          {count} words. Optional picture: <code>snow = 雪 = assets/images/snow.png</code>
-        </p>
-      </div>
-      <label className="flex items-center gap-2 text-sm text-gray-700">
-        <input
-          type="checkbox"
-          checked={c.useFlashcards !== false}
-          onChange={(e) => onUpdate(item.id, { content: { ...c, useFlashcards: e.target.checked } })}
-        />
-        Also use every flashcard on this month&apos;s board
-      </label>
-      <WidthField item={item} onUpdate={onUpdate} def={240} />
-    </div>
-  );
-};
-
 export const AdventEditor = ({ item, onUpdate }) => {
   const c = item.content || {};
-  const [lines, setLines] = useDraft(doorsToLines(c.doors), [item.id]);
+  const [lines, setLines] = useDraft(doorsToLines(c.doors?.length ? c.doors : DEFAULT_DOORS), [item.id]);
   const fill24 = () => {
     const existing = parseDoorLines(lines);
     const have = new Set(existing.map((d) => d.day));
@@ -103,7 +66,7 @@ export const AdventEditor = ({ item, onUpdate }) => {
           onBlur={() => onUpdate(item.id, { content: { ...c, doors: parseDoorLines(lines) } })}
         />
         <p className="text-xs text-gray-500 mt-1">
-          A door opens on its day of this item&apos;s month. Picture = an emoji or an image path. Doors are all unlocked here in the editor.
+          A door opens on its day in December. Each door&apos;s picture becomes an ornament for &quot;My Christmas Tree&quot;. Picture = an emoji or an image path. Doors are all unlocked here in the editor.
         </p>
         <button onClick={fill24} className="mt-2 text-xs bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg">
           Fill in missing days 1–24
@@ -114,37 +77,14 @@ export const AdventEditor = ({ item, onUpdate }) => {
   );
 };
 
-export const DecorateTreeEditor = ({ item, onUpdate }) => {
-  const c = item.content || {};
-  const [lines, setLines] = useDraft(ornamentsToLines(c.ornaments?.length ? c.ornaments : DEFAULT_ORNAMENTS), [item.id]);
-  return (
-    <div className="space-y-4">
-      <TitleField item={item} onUpdate={onUpdate} placeholder="Decorate the Tree!" />
-      <div>
-        <label className={labelCls}>Ornaments — picture | English | 日本語</label>
-        <textarea
-          className={`${inputCls} font-mono h-48 text-xs`}
-          value={lines}
-          onChange={(e) => setLines(e.target.value)}
-          onBlur={() => onUpdate(item.id, { content: { ...c, ornaments: parseOrnamentLines(lines) } })}
-        />
-        <p className="text-xs text-gray-500 mt-1">
-          Students read &quot;Put a bell on the tree.&quot; and drag the right picture. Words are hidden until the missions are done.
-        </p>
-      </div>
-      <div>
-        <label className={labelCls}>Number of missions</label>
-        <input
-          type="number"
-          min={1}
-          max={20}
-          className={inputCls}
-          defaultValue={c.missionCount || 6}
-          key={item.id}
-          onBlur={(e) => onUpdate(item.id, { content: { ...c, missionCount: parseInt(e.target.value, 10) || 6 } })}
-        />
-      </div>
-      <WidthField item={item} onUpdate={onUpdate} def={220} />
-    </div>
-  );
-};
+export const DecorateTreeEditor = ({ item, onUpdate }) => (
+  <div className="space-y-4">
+    <TitleField item={item} onUpdate={onUpdate} placeholder="わたしのツリー" />
+    <p className="text-xs text-gray-500">
+      Students decorate their own tree. Coloured baubles are always available; each advent calendar door they
+      open adds that door&apos;s picture as a new ornament (so put an Advent item on the board too).
+      In the editor every ornament is unlocked so you can try it.
+    </p>
+    <WidthField item={item} onUpdate={onUpdate} def={260} />
+  </div>
+);

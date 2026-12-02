@@ -6,7 +6,7 @@ export const STICKER_EMOJI = {
   crossword: '✏️',
   wordsearch: '🔍',
   'scavenger-item': '🎁',
-  'snowball-catch': '⛄',
+  winterbells: '🔔',
   advent: '🚪',
   'decorate-tree': '🎄',
   'mad-libs': '📝',
@@ -14,15 +14,15 @@ export const STICKER_EMOJI = {
 };
 
 export const STICKER_LABEL = {
-  quiz: 'Quiz',
-  crossword: 'Crossword',
-  wordsearch: 'Word Search',
-  'scavenger-item': 'Hidden item',
-  'snowball-catch': 'Snowball Catch',
-  advent: 'Advent Calendar',
-  'decorate-tree': 'Decorate the Tree',
+  quiz: 'クイズ',
+  crossword: 'クロスワード',
+  wordsearch: 'ことばさがし',
+  'scavenger-item': 'かくれアイテム',
+  winterbells: 'Winterbells',
+  advent: 'アドベント',
+  'decorate-tree': 'ツリー',
   'mad-libs': 'Mad Libs',
-  'scratch-card': 'Scratch Card',
+  'scratch-card': 'スクラッチ',
 };
 
 const read = () => {

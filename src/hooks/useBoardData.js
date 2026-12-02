@@ -86,7 +86,7 @@ export const useBoardData = (options = {}) => {
       try {
         const currentMonth = new Date().toISOString().slice(0, 7);
         const [tags, months] = await Promise.all([loadTags(), loadMonthList()]);
-        const first = options.preferCurrent ? currentMonth : pickStartMonth(months, currentMonth);
+        const first = options.fixedMonth || (options.preferCurrent ? currentMonth : pickStartMonth(months, currentMonth));
         const monthData = await loadMonth(first);
 
         setAvailableMonths(months);

@@ -85,7 +85,7 @@ const LocalVideo = ({ item, isEditing }) => {
         ) : (
           <div className="flex items-center justify-center h-full text-white bg-gray-900">
             <div className="text-center p-4">
-              <p className="font-bold mb-1">Local Video Player</p>
+              <p className="font-bold mb-1">どうが</p>
               <p className="text-xs text-gray-400">Select a video in the editor</p>
             </div>
           </div>

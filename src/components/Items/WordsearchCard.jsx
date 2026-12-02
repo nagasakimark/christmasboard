@@ -1,4 +1,5 @@
 import { awardSticker } from '../../utils/stickers';
+import TextWithTranslation from '../TextWithTranslation';
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -135,7 +136,7 @@ const WordsearchCard = ({ item, isEditing }) => {
         onClick={() => !isEditing && setIsOpen(true)}
       >
         <div className="bg-emerald-500 p-4 text-white flex items-center justify-between">
-          <h3 className="font-bold text-lg truncate">{title || 'Word Search'}</h3>
+          <h3 className="font-bold text-lg truncate"><TextWithTranslation text={title || 'ことばさがし'} /></h3>
           <Search size={20} />
         </div>
         <div className="flex-1 p-4 flex flex-col items-center justify-center bg-emerald-50">
@@ -148,8 +149,8 @@ const WordsearchCard = ({ item, isEditing }) => {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-emerald-700 font-medium">{words.length} words to find</p>
-          <p className="text-xs text-emerald-500 mt-1">Click to play</p>
+          <p className="mt-4 text-emerald-700 font-medium">{words.length}この ことばを さがそう</p>
+          <p className="text-xs text-emerald-500 mt-1">クリックして はじめよう！</p>
         </div>
       </div>
     );
@@ -166,14 +167,14 @@ const WordsearchCard = ({ item, isEditing }) => {
         {/* Sidebar / Header */}
         <div className="bg-emerald-500 p-6 text-white md:w-64 flex-shrink-0 flex flex-col">
           <div className="flex justify-between items-start mb-6">
-            <h2 className="text-2xl font-bold">{title || 'Word Search'}</h2>
+            <h2 className="text-2xl font-bold"><TextWithTranslation text={title || 'ことばさがし'} /></h2>
             <button onClick={() => setIsOpen(false)} className="md:hidden text-white/80 hover:text-white">
               <X size={24} />
             </button>
           </div>
           
           <div className="flex-1 overflow-y-auto">
-            <h3 className="font-bold mb-3 opacity-90">Find these words:</h3>
+            <h3 className="font-bold mb-3 opacity-90">この ことばを さがそう：</h3>
             <div className="flex flex-wrap gap-2 md:flex-col">
               {words.map((word, idx) => (
                 <div 
@@ -192,7 +193,7 @@ const WordsearchCard = ({ item, isEditing }) => {
 
           <div className="mt-6 pt-6 border-t border-white/20">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm opacity-80">Progress</span>
+              <span className="text-sm opacity-80">みつけた かず</span>
               <span className="font-bold">{foundWords.length} / {words.length}</span>
             </div>
             <div className="h-2 bg-black/20 rounded-full overflow-hidden">
@@ -222,8 +223,8 @@ const WordsearchCard = ({ item, isEditing }) => {
               >
                 <Trophy size={64} className="text-yellow-500" />
               </motion.div>
-              <h2 className="text-3xl font-bold text-gray-800 mb-2">Puzzle Solved!</h2>
-              <p className="text-gray-600 mb-6">You found all {words.length} words.</p>
+              <h2 className="text-3xl font-bold text-gray-800 mb-2">クリア！ Great job!</h2>
+              <p className="text-gray-600 mb-6">{words.length}この ことばを ぜんぶ みつけたね！</p>
               <button 
                 onClick={() => {
                   setFoundWords([]);
@@ -232,7 +233,7 @@ const WordsearchCard = ({ item, isEditing }) => {
                 className="px-6 py-3 bg-emerald-500 text-white rounded-full font-medium hover:bg-emerald-600 transition-colors flex items-center gap-2 mx-auto"
               >
                 <RefreshCw size={18} />
-                Play Again
+                もういちど
               </button>
             </div>
           ) : (

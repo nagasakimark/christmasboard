@@ -26,7 +26,7 @@ import TimeLockedEditor from './editors/TimeLockedEditor';
 import MadLibsEditor from './editors/MadLibsEditor';
 import CrosswordEditor from './editors/CrosswordEditor';
 import WordsearchEditor from './editors/WordsearchEditor';
-import { SnowballCatchEditor, AdventEditor, DecorateTreeEditor } from './editors/GameEditors';
+import { AdventEditor, DecorateTreeEditor } from './editors/GameEditors';
 
 const ItemEditor = ({
   item,
@@ -44,7 +44,7 @@ const ItemEditor = ({
     'audio-note', 'file-attachment', 'calendar', 'youtube',
     'youtube-playlist', 'tiktok', 'local-video', 'quiz',
     'scavenger-item', 'scratch-card', 'time-locked', 'mad-libs',
-    'crossword', 'wordsearch', 'snowball-catch', 'advent', 'decorate-tree'
+    'crossword', 'wordsearch', 'winterbells', 'advent', 'decorate-tree'
   ].includes(item.type);
 
   // Render type-specific editor
@@ -127,8 +127,8 @@ const ItemEditor = ({
       case 'wordsearch':
         return <WordsearchEditor item={item} onUpdate={onUpdate} />;
 
-      case 'snowball-catch':
-        return <SnowballCatchEditor item={item} onUpdate={onUpdate} />;
+      case 'winterbells':
+        return <p className="text-sm text-gray-500">Opens the Winterbells game. Nothing to set up.</p>;
 
       case 'advent':
         return <AdventEditor item={item} onUpdate={onUpdate} />;

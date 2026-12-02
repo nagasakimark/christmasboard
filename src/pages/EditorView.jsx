@@ -9,7 +9,7 @@ import BoardItem from '../components/Board/BoardItem';
 import DecorationItem from '../components/Board/DecorationItem';
 import EditorPanel from '../components/Editor/EditorPanel';
 import EditorDock from '../components/Editor/EditorDock';
-import CollapsibleNav from '../components/Navigation/CollapsibleNav';
+import { BOARD_MONTH } from '../utils/board';
 import ImageLightbox from '../components/Lightbox/ImageLightbox';
 import BatchImageExtractor from '../components/Editor/BatchImageExtractor';
 import { useBoardData } from '../hooks/useBoardData';
@@ -18,7 +18,7 @@ import { getMonthData, setMonthData } from '../utils/dataStructure';
 
 
 const EditorView = () => {
-  const { boardData, loading, error, updateItem, addItem, removeItem, updateBoardData, ensureMonthLoaded, availableMonths, setAvailableMonths, loadMonth } = useBoardData({ fromGitHub: true, preferCurrent: true });
+  const { boardData, loading, error, updateItem, addItem, removeItem, updateBoardData, ensureMonthLoaded, availableMonths, setAvailableMonths, loadMonth } = useBoardData({ fromGitHub: true, fixedMonth: BOARD_MONTH });
 
   // Playing games in the editor must not award stickers on this computer
   useEffect(() => { disableStickers(true); return () => disableStickers(false); }, []);
@@ -28,7 +28,7 @@ const EditorView = () => {
   const [showExtractor, setShowExtractor] = useState(false);
 
   const currentMonth = format(new Date(), 'yyyy-MM');
-  const [selectedMonth, setSelectedMonth] = useState(currentMonth);
+  const selectedMonth = BOARD_MONTH; // one Christmas board, no other months
 
   // Load month data when selectedMonth changes
   useEffect(() => {
@@ -253,7 +253,7 @@ const EditorView = () => {
         'mad-libs': { title: 'Mad Libs', template: 'Once upon a time there was a [adjective] [noun] who loved to [verb].' },
         'crossword': { title: 'New Crossword', clues: [], grid: [], width: 10, height: 10 },
         'wordsearch': { title: 'New Word Search', words: [], grid: [], size: 10 },
-        'snowball-catch': { title: 'Snowball Catch!', words: [], useFlashcards: true },
+        'winterbells': { title: 'Winterbells' },
         'advent': { title: 'Advent Calendar', doors: [] },
         'decorate-tree': { title: 'Decorate the Tree!', missionCount: 6 }
       };
@@ -426,14 +426,7 @@ const EditorView = () => {
     <div className="relative h-screen bg-gray-100 overflow-hidden">
       {/* Cork Board - with right margin for editor panel */}
       <div className="h-full flex flex-col" style={{ marginRight: '320px' }}>
-        {/* Use CollapsibleNav like student view */}
-        <CollapsibleNav
-          selectedMonth={selectedMonth}
-          onMonthChange={setSelectedMonth}
-          boardData={boardData}
-          activeFilters={activeFilters}
-          onTagToggle={handleTagToggle}
-        />
+
 
         <div className="flex-1 relative overflow-hidden">
           <CorkBoard
@@ -527,7 +520,7 @@ const EditorView = () => {
             <PublishPanel
               selectedMonth={selectedMonth}
               dirtyMonths={dirtyMonths}
-              availableMonths={availableMonths}
+              availableMonths={[]}
               onPublish={handlePublish}
               onCopyMonth={handleCopyMonth}
               currentHasItems={(getMonthData(boardData, selectedMonth).items || []).length > 0}

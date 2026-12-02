@@ -61,7 +61,7 @@ const BoardMinimap = ({ items = [], boardHeight }) => {
       className="fixed right-2 z-30 rounded-xl bg-white/70 backdrop-blur border-2 border-amber-800/60 shadow-lg cursor-pointer overflow-hidden"
       style={{ top: 70, width: MAP_W + 8, height: mapH + 8, padding: 4 }}
       onClick={jump}
-      title="Board map — tap to jump / タップで移動"
+      title="ボードの ちず — タップで いどう"
     >
       <div className="relative" style={{ width: MAP_W, height: mapH }}>
         {items.map((item) => {

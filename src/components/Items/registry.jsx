@@ -25,16 +25,16 @@ import TimeLockedCard from './TimeLockedCard';
 import MadLibsCard from './MadLibsCard';
 import CrosswordCard from './CrosswordCard';
 import WordsearchCard from './WordsearchCard';
-import SnowballCatchCard from './SnowballCatchCard';
 import AdventCalendarCard from './AdventCalendarCard';
 import DecorateTreeCard from './DecorateTreeCard';
+import WinterbellsCard from './WinterbellsCard';
 
 // Item types that would send students to another website.
 // They are hidden on the student board (safeguarding) and not offered in the editor dock.
 export const EXTERNAL_LINK_TYPES = ['link', 'tiktok', 'bookmark', 'bookmarks'];
 
 // Item types that award a sticker when a student finishes them.
-export const STICKER_TYPES = ['quiz', 'crossword', 'wordsearch', 'scavenger-item', 'snowball-catch', 'advent', 'decorate-tree', 'mad-libs', 'scratch-card'];
+export const STICKER_TYPES = ['quiz', 'crossword', 'wordsearch', 'scavenger-item', 'winterbells', 'advent', 'decorate-tree', 'mad-libs', 'scratch-card'];
 
 /**
  * Render the inner content of a board item.
@@ -94,12 +94,12 @@ export const renderItem = (item, ctx = {}) => {
       return <CrosswordCard item={item} isEditing={isEditing} />;
     case 'wordsearch':
       return <WordsearchCard item={item} isEditing={isEditing} />;
-    case 'snowball-catch':
-      return <SnowballCatchCard item={item} isEditing={isEditing} boardItems={boardItems} />;
+    case 'winterbells':
+      return <WinterbellsCard item={item} />;
     case 'advent':
       return <AdventCalendarCard item={item} isEditing={isEditing} />;
     case 'decorate-tree':
-      return <DecorateTreeCard item={item} isEditing={isEditing} />;
+      return <DecorateTreeCard item={item} isEditing={isEditing} boardItems={boardItems} />;
     default:
       return <StickyNote item={item} />;
   }

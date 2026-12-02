@@ -1,4 +1,5 @@
 import { awardSticker } from '../../utils/stickers';
+import TextWithTranslation from '../TextWithTranslation';
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
@@ -182,7 +183,7 @@ const CrosswordCard = ({ item, isEditing }) => {
         onClick={() => !isEditing && setIsOpen(true)}
       >
         <div className="bg-blue-500 p-4 text-white flex items-center justify-between">
-          <h3 className="font-bold text-lg truncate">{title || 'Crossword'}</h3>
+          <h3 className="font-bold text-lg truncate"><TextWithTranslation text={title || 'クロスワード'} /></h3>
           <Grid size={20} />
         </div>
         <div className="flex-1 p-4 flex flex-col items-center justify-center bg-blue-50">
@@ -194,8 +195,8 @@ const CrosswordCard = ({ item, isEditing }) => {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-blue-700 font-medium">{clues.length} clues</p>
-          <p className="text-xs text-blue-500 mt-1">Click to solve</p>
+          <p className="mt-4 text-blue-700 font-medium">ヒント {clues.length}こ</p>
+          <p className="text-xs text-blue-500 mt-1">クリックして はじめよう！</p>
         </div>
       </div>
     );
@@ -219,7 +220,7 @@ const CrosswordCard = ({ item, isEditing }) => {
         {/* Clues Sidebar */}
         <div className="bg-blue-600 p-6 text-white md:w-80 flex-shrink-0 flex flex-col border-r border-blue-500 overflow-hidden">
           <div className="flex justify-between items-start mb-6">
-            <h2 className="text-2xl font-bold">{title || 'Crossword'}</h2>
+            <h2 className="text-2xl font-bold"><TextWithTranslation text={title || 'クロスワード'} /></h2>
             <button onClick={() => setIsOpen(false)} className="md:hidden text-white/80 hover:text-white">
               <X size={24} />
             </button>
@@ -245,7 +246,7 @@ const CrosswordCard = ({ item, isEditing }) => {
                     }}
                   >
                     <span className="font-bold mr-1 opacity-70">{clue.number}.</span>
-                    {clue.text}
+                    <TextWithTranslation text={clue.text} />
                   </div>
                 ))}
               </div>
@@ -267,7 +268,7 @@ const CrosswordCard = ({ item, isEditing }) => {
                     onClick={() => setDirection('down')}
                   >
                     <span className="font-bold mr-1 opacity-70">{clue.number}.</span>
-                    {clue.text}
+                    <TextWithTranslation text={clue.text} />
                   </div>
                 ))}
               </div>
@@ -286,8 +287,8 @@ const CrosswordCard = ({ item, isEditing }) => {
               >
                 <Trophy size={64} className="text-yellow-500" />
               </motion.div>
-              <h2 className="text-3xl font-bold text-gray-800 mb-2">Puzzle Solved!</h2>
-              <p className="text-gray-600 mb-6">Great job completing the crossword.</p>
+              <h2 className="text-3xl font-bold text-gray-800 mb-2">クリア！ Great job!</h2>
+              <p className="text-gray-600 mb-6">クロスワードを ぜんぶ とけたね！</p>
               <button 
                 onClick={() => {
                   setUserGrid({});
@@ -296,7 +297,7 @@ const CrosswordCard = ({ item, isEditing }) => {
                 className="px-6 py-3 bg-blue-500 text-white rounded-full font-medium hover:bg-blue-600 transition-colors flex items-center gap-2 mx-auto"
               >
                 <RefreshCw size={18} />
-                Play Again
+                もういちど
               </button>
             </div>
           ) : (

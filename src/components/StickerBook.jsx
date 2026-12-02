@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { format } from 'date-fns';
 import { STICKER_TYPES } from './Items/registry';
 import { getStickers, STICKER_EMOJI, STICKER_LABEL, migrateOldScavengerProgress } from '../utils/stickers';
 
@@ -52,7 +51,6 @@ const StickerBook = ({ items = [], monthKey }) => {
 
   if (total === 0) return null;
 
-  const monthName = monthKey ? format(new Date(monthKey + '-01'), 'MMMM') : '';
 
   return (
     <>
@@ -60,7 +58,7 @@ const StickerBook = ({ items = [], monthKey }) => {
       <button
         onClick={() => setOpen(true)}
         className="fixed bottom-4 right-4 z-40 flex items-center gap-2 bg-white border-4 border-yellow-400 rounded-full pl-3 pr-4 py-2 shadow-xl hover:scale-105 transition-transform font-handwriting text-xl"
-        title="Sticker book"
+        title="シールちょう"
       >
         <span className="text-2xl">{complete ? '🏆' : '⭐'}</span>
         <span className="font-bold text-gray-800">{earned} / {total}</span>
@@ -83,7 +81,7 @@ const StickerBook = ({ items = [], monthKey }) => {
             >
               {toast.emoji}
             </motion.span>
-            New sticker! シール ゲット！
+            シール ゲット！ New sticker!
           </motion.div>
         )}
       </AnimatePresence>
@@ -113,12 +111,12 @@ const StickerBook = ({ items = [], monthKey }) => {
               </button>
 
               <h2 className="font-handwriting text-4xl text-amber-900 text-center mb-1">
-                {complete ? '🏆 Board Champion! 🏆' : 'My Sticker Book'}
+                {complete ? '🏆 ボード チャンピオン！ 🏆' : 'シールちょう'}
               </h2>
               <p className="text-center text-amber-800 mb-5">
                 {complete
-                  ? `You finished every activity on the ${monthName} board! すごい！`
-                  : `Finish activities on the board to collect stickers! (${earned} / ${total})`}
+                  ? 'ボードの ゲームを ぜんぶ クリアしたよ！ すごい！ Great job!'
+                  : `ボードの ゲームを クリアして、シールを あつめよう！ (${earned} / ${total})`}
               </p>
 
               <div className="grid grid-cols-4 sm:grid-cols-6 gap-3">

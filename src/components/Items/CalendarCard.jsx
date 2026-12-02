@@ -222,7 +222,7 @@ const CalendarCard = ({ item }) => {
                   <TextWithTranslation text={selectedDay.event.title || 'Event Details'} />
                 </h2>
                 <p className="text-sm text-gray-500 mt-1">
-                  {monthNames[month]} {selectedDay.day}, {year}
+                  {month + 1}月{selectedDay.day}日 · {monthNames[month]} {selectedDay.day}
                 </p>
               </div>
               <button
@@ -257,7 +257,7 @@ const CalendarCard = ({ item }) => {
                   return (
                     <div className="space-y-4">
                       <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">
-                        Gallery ({images.length})
+                        しゃしん ({images.length})
                       </h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {images.map((img, index) => (

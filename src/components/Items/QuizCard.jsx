@@ -56,7 +56,7 @@ const QuizCard = ({ item, isEditing }) => {
         className="bg-white rounded-xl shadow-lg p-4 flex flex-col items-center justify-center"
         style={cardStyle}
       >
-        <p className="text-gray-500 font-medium text-sm">No questions added yet.</p>
+        <p className="text-gray-500 font-medium text-sm">まだ もんだいが ありません</p>
         <p className="text-xs text-gray-400 mt-2">Edit this card to add questions.</p>
       </div>
     );
@@ -71,7 +71,7 @@ const QuizCard = ({ item, isEditing }) => {
         style={cardStyle}
       >
         <div className="bg-purple-600 p-4 text-white text-center">
-          <h3 className="font-bold text-xl">{title || 'Quiz Results'}</h3>
+          <h3 className="font-bold text-xl"><TextWithTranslation text={title || 'クイズ'} /></h3>
         </div>
         
         <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
@@ -85,14 +85,14 @@ const QuizCard = ({ item, isEditing }) => {
           </motion.div>
           
           <h2 className="text-3xl font-bold text-gray-800 mb-2">{score} / {questions.length}</h2>
-          <p className="text-gray-500 mb-6">{percentage}% Correct</p>
+          <p className="text-gray-500 mb-6">{percentage}% せいかい！</p>
           
           <button
             onClick={handleRestart}
             className="flex items-center gap-2 px-6 py-3 bg-purple-600 text-white rounded-full hover:bg-purple-700 transition-colors font-medium"
           >
             <RefreshCw size={18} />
-            Try Again
+            もういちど
           </button>
         </div>
       </div>
@@ -106,7 +106,7 @@ const QuizCard = ({ item, isEditing }) => {
     >
       {/* Header */}
       <div className="bg-purple-600 px-3 py-2 text-white flex justify-between items-center h-[48px]">
-        <h3 className="font-bold text-base truncate flex-1">{title || 'Quiz'}</h3>
+        <h3 className="font-bold text-base truncate flex-1"><TextWithTranslation text={title || 'クイズ'} /></h3>
         <span className="text-xs bg-purple-700 px-2 py-0.5 rounded-md">
           {currentQuestionIndex + 1}/{questions.length}
         </span>
@@ -169,7 +169,7 @@ const QuizCard = ({ item, isEditing }) => {
               onClick={handleNextQuestion}
               className="flex items-center gap-1.5 px-3 py-1.5 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-medium text-xs"
             >
-              {currentQuestionIndex < questions.length - 1 ? 'Next' : 'Finish'}
+              {currentQuestionIndex < questions.length - 1 ? 'つぎへ →' : 'おわり'}
               <ArrowRight size={14} />
             </button>
           </motion.div>
