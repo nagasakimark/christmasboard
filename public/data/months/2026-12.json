@@ -165,7 +165,7 @@
             "options": [
               "Present",
               "Santa",
-              "Jesus",
+              "Bell",
               "Star"
             ],
             "correctAnswer": 3
@@ -270,8 +270,8 @@
       "id": "item-1795000000004",
       "type": "weather",
       "position": {
-        "x": 1105.8834389451242,
-        "y": 330.4360300630709
+        "x": 1108.6264108326745,
+        "y": 329.0645441192958
       },
       "rotation": 2.773587836328155,
       "zIndex": 1,
@@ -339,8 +339,8 @@
       "id": "item-1795000000007",
       "type": "image",
       "position": {
-        "x": 543.2572898799316,
-        "y": 1593.3405282681535
+        "x": 541.8858039361562,
+        "y": 1571.396753167752
       },
       "rotation": 1.2182465826563948,
       "zIndex": 1,
@@ -387,8 +387,8 @@
       "id": "item-1795000000009",
       "type": "image",
       "position": {
-        "x": 928.689536878213,
-        "y": 1786.2572898799315
+        "x": 925.9465649906625,
+        "y": 1528.4179324502122
       },
       "rotation": 2.7853643880746217,
       "zIndex": 1,
@@ -455,8 +455,8 @@
       "id": "item-1795000000012",
       "type": "local-video",
       "position": {
-        "x": 477.65180102915986,
-        "y": 2028.7634340845707
+        "x": 466.67991347895907,
+        "y": 2071.2794983415984
       },
       "rotation": -2.8945900023753457,
       "zIndex": 1,
@@ -543,8 +543,8 @@
       "id": "item-1795000000016",
       "type": "local-video",
       "position": {
-        "x": 26.614065180102738,
-        "y": 2873.4339622641487
+        "x": 40.32892461785373,
+        "y": 2872.0624763203737
       },
       "rotation": -3.954884226277607,
       "zIndex": 1,
@@ -648,26 +648,6 @@
         "source": ""
       },
       "createdAt": "2025-12-07T10:34:25.582Z"
-    },
-    {
-      "id": "item-1795000000022",
-      "type": "note",
-      "position": {
-        "x": 349.955403087477,
-        "y": 3993.881819438766
-      },
-      "rotation": -1.3486635254683446,
-      "zIndex": 1,
-      "scale": 1,
-      "month": "2026-12",
-      "tags": [],
-      "style": "sticky-note",
-      "color": "#FFF740",
-      "content": {
-        "title": "Do you like it?",
-        "text": "この クリスマス ボードは 気に入ったかな？ 気に入ったら おしえてね！ もっと たくさん ふやすよ！"
-      },
-      "createdAt": "2025-12-07T10:39:36.420Z"
     },
     {
       "id": "item-1795000000023",
@@ -1340,8 +1320,8 @@
       "id": "item-1795000000028",
       "type": "wordsearch",
       "position": {
-        "x": 600.884627192443,
-        "y": 3967.735336374241
+        "x": 500.76615329685984,
+        "y": 3985.5646536433164
       },
       "rotation": 1.314785265417667,
       "zIndex": 1,
@@ -1608,8 +1588,8 @@
       "type": "decoration",
       "imageUrl": "assets/images/extracted-1765113074793-5.png",
       "position": {
-        "x": 389.7872775900744,
-        "y": -129.19897739481232
+        "x": 429.56036995955225,
+        "y": -162.1146400454147
       },
       "rotation": -2.9170806911874823,
       "scale": 3.66,
@@ -1656,11 +1636,11 @@
       "type": "decoration",
       "imageUrl": "assets/images/extracted-1765113074793-9.png",
       "position": {
-        "x": 883.8764281905742,
-        "y": 1599.8407474718235
+        "x": 1115.6575385659892,
+        "y": 2252.6681555035966
       },
       "rotation": -26.694898656573343,
-      "scale": 1,
+      "scale": 1.3733333333333333,
       "zIndex": 0
     },
     {
@@ -1692,11 +1672,11 @@
       "type": "decoration",
       "imageUrl": "assets/images/extracted-1765113074793-12.png",
       "position": {
-        "x": 1092.1999756797175,
-        "y": 2289.4013536797265
+        "x": 817.9028418222972,
+        "y": 2173.2006379777467
       },
       "rotation": -0.9569580726836797,
-      "scale": 1.7466666666666666,
+      "scale": 2.3933333333333335,
       "zIndex": 0
     },
     {
@@ -1774,14 +1754,15 @@
     {
       "id": "deco-1795000000106",
       "type": "decoration",
-      "imageUrl": "decorations/christmas/gingerbread.svg",
+      "imageUrl": "assets/uploads/2026-12/3033a9b50b81.png",
       "position": {
-        "x": 525,
-        "y": 760
+        "x": 1037.5100333690298,
+        "y": 857.8393484933862
       },
       "rotation": 9,
-      "scale": 0.95,
-      "zIndex": 0
+      "scale": 1.9933333333333334,
+      "zIndex": 0,
+      "aspect": 1
     },
     {
       "id": "deco-1795000000107",
@@ -1825,11 +1806,11 @@
       "type": "decoration",
       "imageUrl": "decorations/christmas/stocking.svg",
       "position": {
-        "x": 345,
-        "y": 1385
+        "x": 310.22892133722223,
+        "y": 1339.2570284699032
       },
       "rotation": -8,
-      "scale": 0.7,
+      "scale": 0.9866666666666667,
       "zIndex": 0
     },
     {
@@ -1902,7 +1883,7 @@
         "y": 2395
       },
       "rotation": 0,
-      "scale": 1.0,
+      "scale": 1,
       "zIndex": 0
     },
     {
@@ -1914,7 +1895,7 @@
         "y": 5160
       },
       "rotation": 0,
-      "scale": 9.1067,
+      "scale": 9.106666666666667,
       "zIndex": 0,
       "aspect": 0.1757
     },
@@ -1923,11 +1904,11 @@
       "type": "decoration",
       "imageUrl": "decorations/christmas/tree.svg",
       "position": {
-        "x": 70,
-        "y": 4945
+        "x": -35.60441744168918,
+        "y": 4914.688743939026
       },
       "rotation": 0,
-      "scale": 1.6,
+      "scale": 2.2866666666666666,
       "zIndex": 0
     },
     {
@@ -1935,11 +1916,11 @@
       "type": "decoration",
       "imageUrl": "decorations/christmas/snowman.svg",
       "position": {
-        "x": 330,
-        "y": 5000
+        "x": 273.7690866490267,
+        "y": 5006.747036922912
       },
       "rotation": 0,
-      "scale": 1.2,
+      "scale": 1.8133333333333332,
       "zIndex": 0
     },
     {
@@ -1947,11 +1928,11 @@
       "type": "decoration",
       "imageUrl": "decorations/christmas/presents.svg",
       "position": {
-        "x": 560,
-        "y": 5040
+        "x": 31.97790584914011,
+        "y": 5169.461965349155
       },
       "rotation": 0,
-      "scale": 0.95,
+      "scale": 0.84,
       "zIndex": 0
     },
     {
@@ -1959,11 +1940,11 @@
       "type": "decoration",
       "imageUrl": "decorations/christmas/gingerbread.svg",
       "position": {
-        "x": 770,
-        "y": 5050
+        "x": 702.7971569416734,
+        "y": 4974.714978827164
       },
       "rotation": 6,
-      "scale": 0.85,
+      "scale": 1.4466666666666668,
       "zIndex": 0
     },
     {
@@ -1971,11 +1952,11 @@
       "type": "decoration",
       "imageUrl": "decorations/christmas/presents.svg",
       "position": {
-        "x": 930,
-        "y": 5055
+        "x": 1034.0341739894216,
+        "y": 5175.289151979614
       },
       "rotation": -3,
-      "scale": 0.8,
+      "scale": 0.74,
       "zIndex": 0
     },
     {
@@ -1983,11 +1964,11 @@
       "type": "decoration",
       "imageUrl": "decorations/christmas/tree.svg",
       "position": {
-        "x": 1120,
-        "y": 4945
+        "x": 998.0000258260036,
+        "y": 4897.060545514092
       },
       "rotation": 0,
-      "scale": 1.6,
+      "scale": 2.3666666666666667,
       "zIndex": 0
     },
     {
@@ -2002,6 +1983,19 @@
       "scale": 4.8,
       "zIndex": 0,
       "aspect": 0.193
+    },
+    {
+      "id": "deco-1796260751330",
+      "type": "decoration",
+      "imageUrl": "decorations/christmas/bells.svg",
+      "position": {
+        "x": 447.6935103647031,
+        "y": 720.5984110898607
+      },
+      "rotation": -3.7492579262550354,
+      "scale": 1.7066666666666668,
+      "zIndex": 0,
+      "aspect": 1
     }
   ],
   "customHtml": "",

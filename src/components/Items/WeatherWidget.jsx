@@ -19,42 +19,43 @@ const WeatherWidget = ({ item, onUpdate }) => {
   const [isLoading, setIsLoading] = useState(false);
 
   // Fetch weather data from Open-Meteo
+  const PLACES = { nagasaki: { latitude: 32.7503, longitude: 129.8777, name: 'Nagasaki' } };
   const fetchWeather = async (locationName, save = false) => {
     if (!locationName || locationName === 'Unknown') return;
 
-    setIsLoading(true);
+    setIsLoading(!live);
     try {
-      // First, geocode the location using Open-Meteo's geocoding API
-      const geoResponse = await fetch(
-        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(locationName)}&count=1&language=en&format=json`
-      );
-      const geoData = await geoResponse.json();
-
-      if (!geoData.results || geoData.results.length === 0) {
-        console.error('Location not found');
-        setIsLoading(false);
-        return;
+      let place = PLACES[locationName.trim().toLowerCase()];
+      if (!place) {
+        const geoResponse = await fetch(
+          `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(locationName)}&count=1&language=en&format=json`
+        );
+        const geoData = await geoResponse.json();
+        if (!geoData.results || geoData.results.length === 0) {
+          console.error('Location not found');
+          return;
+        }
+        place = geoData.results[0];
       }
+      const { latitude, longitude, name } = place;
 
-      const { latitude, longitude, name } = geoData.results[0];
-
-      // Fetch weather data using coordinates
       const weatherResponse = await fetch(
         `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code,wind_speed_10m&timezone=auto`
       );
       const weatherData = await weatherResponse.json();
 
-      // Map weather codes to conditions
-      const weatherCode = weatherData.current.weather_code;
+      // WMO weather codes → the card's conditions
+      const code = weatherData.current.weather_code;
+      const wind = weatherData.current.wind_speed_10m;
       let newCondition = 'sunny';
-      if (weatherCode === 0) newCondition = 'sunny';
-      else if ([1, 2, 3].includes(weatherCode)) newCondition = 'cloudy';
-      else if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(weatherCode)) newCondition = 'rainy';
-      else if ([71, 73, 75, 77, 85, 86].includes(weatherCode)) newCondition = 'snowy';
-      else if ([95, 96, 99].includes(weatherCode)) newCondition = 'stormy';
+      if (code <= 1) newCondition = 'sunny';
+      else if (code <= 48) newCondition = 'cloudy';                       // partly cloudy, overcast, fog
+      else if (code <= 67 || (code >= 80 && code <= 82)) newCondition = 'rainy'; // drizzle, rain, showers
+      else if (code <= 77 || code === 85 || code === 86) newCondition = 'snowy';
+      else if (code >= 95) newCondition = 'stormy';
+      if (newCondition !== 'rainy' && newCondition !== 'snowy' && newCondition !== 'stormy' && wind >= 35) newCondition = 'windy';
 
       const temp = Math.round(weatherData.current.temperature_2m);
-
       const fresh = { location: name, condition: newCondition, temperature: temp, temperatureValue: temp };
       setLive(fresh);
       if (save && onUpdate) {
@@ -67,20 +68,13 @@ const WeatherWidget = ({ item, onUpdate }) => {
     }
   };
 
-  // Auto-refresh weather on mount if location is set
+  // Live weather when the board opens, then every 30 minutes while it stays open
   useEffect(() => {
-    if (location && location !== 'Unknown') {
-      // Check if data is stale (older than 1 hour)
-      const lastUpdate = content.lastUpdated ? new Date(content.lastUpdated) : new Date(0);
-      const now = new Date();
-      const hoursSinceUpdate = (now - lastUpdate) / (1000 * 60 * 60);
-
-      if (hoursSinceUpdate > 1) {
-        console.log('Weather data stale, refreshing...');
-        fetchWeather(location);
-      }
-    }
-  }, []); // Run once on mount
+    if (!location || location === 'Unknown') return undefined;
+    fetchWeather(location);
+    const t = setInterval(() => fetchWeather(location), 30 * 60 * 1000);
+    return () => clearInterval(t);
+  }, [item.content.location]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleLocationSubmit = () => {
     setIsEditingLocation(false);

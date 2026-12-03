@@ -173,9 +173,19 @@ const CrosswordCard = ({ item, isEditing }) => {
 
   const currentClue = getCurrentClue();
 
+  // Only show the part of the grid that has letters in it
+  let r0 = Infinity, r1 = -1, c0 = Infinity, c1 = -1;
+  grid.forEach((row, r) => row.forEach((cell, c) => {
+    if (cell && cell.char) { r0 = Math.min(r0, r); r1 = Math.max(r1, r); c0 = Math.min(c0, c); c1 = Math.max(c1, c); }
+  }));
+  if (r1 < 0) { r0 = 0; c0 = 0; r1 = grid.length - 1; c1 = (grid[0]?.length || 1) - 1; }
+  const rows = r1 - r0 + 1;
+  const cols = c1 - c0 + 1;
+  const shown = grid.slice(r0, r1 + 1).map((row) => row.slice(c0, c1 + 1));
   // Preview Card
   if (!isOpen) {
-    const mini = ['  s  ', ' star', '  n  ', 'elf a', '    .'];
+    // the real puzzle's shape, as empty squares with their numbers
+    const pc = Math.floor(Math.min(22, 210 / cols, 150 / rows));
     return (
       <div
         className="rounded-2xl shadow-lg overflow-hidden flex flex-col cursor-pointer hover:shadow-xl transition-shadow border-[5px]"
@@ -183,15 +193,17 @@ const CrosswordCard = ({ item, isEditing }) => {
         onClick={() => !isEditing && setIsOpen(true)}
       >
         <div className="px-3 pt-2 pb-1 text-center">
-          <h3 className="xmas-title text-2xl leading-tight" style={{ WebkitTextStroke: '5px #fff' }}>{stripMarkup(title || 'クロスワード')}</h3>
+          <h3 className="xmas-title leading-tight whitespace-nowrap" style={{ WebkitTextStroke: '5px #fff', fontSize: 'clamp(16px, 1.25rem, 22px)' }}>{stripMarkup(title || 'クロスワード')}</h3>
         </div>
         <div className="relative flex-1 flex flex-col items-center justify-center overflow-hidden">
           <img src="games/xmas-art/bg.svg" alt="" className="absolute bottom-0 left-0 w-full pointer-events-none" style={{ height: '70%', objectFit: 'cover', objectPosition: 'top' }} />
           <img src="games/xmas-art/reindeer.svg" alt="" className="absolute left-2 bottom-1 h-20 pointer-events-none" />
-          <div className="relative grid xmas-letters" style={{ gridTemplateColumns: 'repeat(5, 1.75rem)' }}>
-            {mini.join('').split('').map((ch, i) => (
-              <div key={i} className={`h-7 flex items-center justify-center text-base ${ch === ' ' || ch === '.' ? '' : 'bg-[#fffef7] border border-[#ded5bb]'}`} style={{ color: '#47352b' }}>
-                {ch === ' ' || ch === '.' ? '' : ch}
+          <div className="relative grid" style={{ gridTemplateColumns: `repeat(${cols}, ${pc}px)`, gridAutoRows: `${pc}px` }}>
+            {shown.flat().map((cell, i) => (
+              <div key={i} className={`relative ${cell && cell.char ? 'bg-[#fffef7] border border-[#d72e3b]/60' : ''}`}>
+                {cell && cell.char && cell.number ? (
+                  <span className="absolute left-[2px] top-0 leading-none font-bold" style={{ fontSize: Math.max(7, pc * 0.36), color: '#d72e3b' }}>{cell.number}</span>
+                ) : null}
               </div>
             ))}
           </div>
@@ -202,15 +214,6 @@ const CrosswordCard = ({ item, isEditing }) => {
     );
   }
 
-  // Only show the part of the grid that has letters in it
-  let r0 = Infinity, r1 = -1, c0 = Infinity, c1 = -1;
-  grid.forEach((row, r) => row.forEach((cell, c) => {
-    if (cell && cell.char) { r0 = Math.min(r0, r); r1 = Math.max(r1, r); c0 = Math.min(c0, c); c1 = Math.max(c1, c); }
-  }));
-  if (r1 < 0) { r0 = 0; c0 = 0; r1 = grid.length - 1; c1 = (grid[0]?.length || 1) - 1; }
-  const rows = r1 - r0 + 1;
-  const cols = c1 - c0 + 1;
-  const shown = grid.slice(r0, r1 + 1).map((row) => row.slice(c0, c1 + 1));
   const cellSize = `min(46px, calc((100vh - 190px) / ${rows}), calc((100vw - 470px) / ${cols}))`;
 
   const ClueList = ({ dir, label }) => (

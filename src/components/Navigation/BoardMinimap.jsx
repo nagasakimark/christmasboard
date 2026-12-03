@@ -101,9 +101,15 @@ export const computeBoardHeight = (items = [], decorations = []) => {
     const { h } = approxSize(item);
     maxBottom = Math.max(maxBottom, (item.position?.y || 0) + h);
   });
+  // A "ground" (snow strip, grass…) is where the board ends, so the scene rests on the bottom edge.
+  const isGround = (d) => d.floor || /snow-ground|ground\./.test(d.imageUrl || '');
+  let groundBottom = 0;
   decorations.forEach((d) => {
-    maxBottom = Math.max(maxBottom, (d.position?.y || 0) + 150 * (d.scale || 1) * (d.aspect || 1));
+    const bottom = (d.position?.y || 0) + 150 * (d.scale || 1) * (d.aspect || 1);
+    if (isGround(d)) groundBottom = Math.max(groundBottom, bottom);
+    else maxBottom = Math.max(maxBottom, bottom);
   });
+  if (groundBottom) return Math.max(groundBottom, maxBottom);
   return maxBottom + 60;
 };
 
