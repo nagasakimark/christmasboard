@@ -99,7 +99,8 @@
     R.lastbell = R.m.attachMovie(tipe, 'bell' + R.ed, R.ed, { _y: y, _x: x });
     if (plan) {
       R.lastbell.v.letterSeq = plan.seq;
-      addLabel(R.lastbell, showCase(plan.letter));
+      R.lastbell.v.letter = plan.letter;
+      addLabel(R.lastbell, showCase(plan.letter), R.skala / 100);
     }
     R.skala = Math.max(R.minskala, R.skala - 0.5);
     R.ed++;
@@ -120,30 +121,32 @@
   const CONFUSE = { b: 'dpq', d: 'bpq', p: 'qbd', q: 'pdb', m: 'nw', n: 'mu', u: 'nv', w: 'mv', i: 'lj', l: 'it', j: 'ig', c: 'eo', e: 'ca', a: 'oe', o: 'ac', g: 'qj', h: 'nk', f: 't', t: 'f', v: 'uy', y: 'v', s: 'z', z: 's', k: 'h', r: 'n', x: 'k' };
   const showCase = (ch) => (L.mode === 'upper' ? ch.toUpperCase() : L.mode === 'lower' ? ch : (random(2) ? ch.toUpperCase() : ch));
   function decoyFor(k) {
-    const want = ABC[k % 26];
+    // never a letter close to the one being looked for (so there's only one right bell on screen)
+    const near = new Set([-3, -2, -1, 0, 1, 2, 3].map((d) => ABC[(k + d + 26) % 26]));
     const pool = [];
-    for (const dk of [-2, -1, 1, 2]) pool.push(ABC[(k + dk + 26) % 26]);   // neighbours: tests the order
-    for (const ch of CONFUSE[want] || '') pool.push(ch);                   // look-alikes: tests reading
-    const options = pool.filter((ch) => ch !== want);
+    for (const dk of [-6, -5, -4, 4, 5, 6]) pool.push(ABC[(k + dk + 26) % 26]);   // letters a little further away
+    for (const ch of CONFUSE[ABC[k % 26]] || '') pool.push(ch, ch);               // look-alikes (b/d/p/q…), more often
+    const options = pool.filter((ch) => !near.has(ch));
     return options[random(options.length)];
   }
-  function addLabel(bell, ch) {
+
+  function addLabel(bell, ch, k) {
     if (!L.layer) return;
     const t = new PIXI.Text({
       text: ch,
-      style: { fontFamily: 'Arial Rounded MT Bold, Arial, sans-serif', fontWeight: '900', fontSize: 30, fill: 0xffffff, stroke: { color: 0x1d3c78, width: 6 }, align: 'center' },
+      style: { fontFamily: 'Arial Rounded MT Bold, Arial, sans-serif', fontWeight: '900', fontSize: Math.round(BELL_HALF * 2 * k * 0.5), fill: 0x16305e, stroke: { color: 0xffffff, width: 3 }, align: 'center' },
       resolution: 3,
     });
     t.anchor.set(0.5);
     L.layer.addChild(t);
-    L.labels.push({ bell, t, pop: 0 });
+    L.labels.push({ bell, t, pop: 0, k });
   }
   function syncLabels() {
     for (let i = L.labels.length - 1; i >= 0; i--) {
       const o = L.labels[i], b = o.bell;
       if (!b || b.removed || b.destroyed) { o.t.destroy(); L.labels.splice(i, 1); continue; }
       o.t.x = b.x;
-      o.t.y = b.y + 4;
+      o.t.y = b.y + 6.5 * o.k;
       o.t.alpha = b.alpha;
       if (b.v.hit) { o.pop++; o.t.scale.set(1 + o.pop * 0.06); o.t.alpha = Math.max(0, 1 - o.pop / 18); }
       if (b.v.wrong > 0) o.t.tint = 0xb8c4d6; else o.t.tint = 0xffffff;
@@ -197,12 +200,14 @@
   }
   // a right bell that slipped away unhit: move on to the next letter (only once)
   function skipIfTarget(t) {
-    if (t.v.letterSeq !== undefined && t.v.letterSeq === L.target) {
-      t.v.letterSeq = -2;
-      L.target++;
-      hud.set(ABC[L.target % 26]);
-    }
+    const want = ABC[L.target % 26];
+    if (t.v.letter !== want || t.v.hit) return;
+    t.v.letter = null;
+    if (R.all.some((b) => b !== t && b.v && b.v.letter === want && !b.v.hit)) return;   // another one is still up there
+    L.target++;
+    hud.set(ABC[L.target % 26]);
   }
+
 
   function initbird(t) {
     R.all.push(t);
@@ -280,7 +285,8 @@
       });
       // (ABC mode) a little more bounce, and bells don't shrink as far, so letters stay easy to see
       R.bouncepower = -19.5;
-      R.minskala = 105;
+      R.skala = 240;
+      R.minskala = 200;
       startABC();
       setLimits();
       if (!R.music) {
@@ -553,8 +559,9 @@
           for (let i = 0; i < R.all.length; i++) {
             const it = R.all[i];
             if (it.$.z && it.$.z.hitTest(p.$.z)) {
-              const seq = it.v.letterSeq;
-              if (seq !== undefined && seq !== L.target) {
+              // any bell with the next letter counts, not just the one the game planned
+              const letter = it.v.letter;
+              if (letter !== undefined && letter !== ABC[L.target % 26]) {
                 // wrong letter: no bounce, the bell wobbles
                 if (!(it.v.wrong > 0)) it.v.wrong = 16;
                 continue;
@@ -562,7 +569,7 @@
               R.vy = R.bouncepower;
               p.$.a && p.$.a.gotoAndPlay(1);
               it.v.hit = 1;
-              if (seq !== undefined) { L.target++; hud.set(ABC[L.target % 26]); }
+              if (letter !== undefined) { L.target++; hud.set(ABC[L.target % 26]); }
             }
           }
         } else {
