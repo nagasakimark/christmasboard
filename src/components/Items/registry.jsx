@@ -29,13 +29,14 @@ import AdventCalendarCard from './AdventCalendarCard';
 import DecorateTreeCard from './DecorateTreeCard';
 import WinterbellsCard from './WinterbellsCard';
 import SweaterCard from './SweaterCard';
+import LearnCard from './LearnCard';
 
 // Item types that would send students to another website.
 // They are hidden on the student board (safeguarding) and not offered in the editor dock.
 export const EXTERNAL_LINK_TYPES = ['link', 'tiktok', 'bookmark', 'bookmarks'];
 
 // Item types that award a sticker when a student finishes them.
-export const STICKER_TYPES = ['quiz', 'crossword', 'wordsearch', 'scavenger-item', 'winterbells', 'sweater', 'advent', 'decorate-tree', 'mad-libs', 'scratch-card'];
+export const STICKER_TYPES = ['quiz', 'crossword', 'wordsearch', 'scavenger-item', 'winterbells', 'sweater', 'learn', 'advent', 'decorate-tree', 'mad-libs', 'scratch-card'];
 
 /**
  * Render the inner content of a board item.
@@ -99,6 +100,8 @@ export const renderItem = (item, ctx = {}) => {
       return <WinterbellsCard item={item} />;
     case 'sweater':
       return <SweaterCard item={item} isEditing={isEditing} />;
+    case 'learn':
+      return <LearnCard item={item} isEditing={isEditing} />;
     case 'advent':
       return <AdventCalendarCard item={item} isEditing={isEditing} />;
     case 'decorate-tree':
