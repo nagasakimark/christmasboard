@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, X, BookOpen } from 'lucide-react';
 import TextWithTranslation from '../TextWithTranslation';
 import { SnowCanvas } from '../SeasonEffects';
 import { awardSticker } from '../../utils/stickers';
+import '../../letter-fonts.css';
 
 /*
   "The Story of Christmas" - a picture book about Christmas around the world.
@@ -314,17 +315,19 @@ const LearnCard = ({ item, isEditing }) => {
       );
     }
     if (ending && s === endSpread) {
-      const fs2 = Math.max(13, Math.min(15.5, pageH / 36));
+      const fs2 = Math.max(13, Math.min(15.5, pageH / 36)) * (en ? 1.32 : 1.02);
       const paras = en ? ending.text_en : ending.text;
+      // a handwritten letter
+      const hand = { fontFamily: en ? "'Caveat', cursive" : "'Klee One', serif", fontWeight: 600 };
       return (
         <Paper side="right">
-          <div className="absolute inset-0 overflow-y-auto px-9 py-6">
+          <div className="absolute inset-0 overflow-y-auto px-9 py-6" style={hand}>
             {paras.map((p, i) => (
-              <p key={i} className={i === 0 ? 'font-bold mb-2' : 'mb-2'} style={{ fontSize: fs2, lineHeight: 1.95, color: i === 0 ? RED : INK }}>
+              <p key={i} className="mb-2" style={{ fontSize: fs2, lineHeight: en ? 1.45 : 1.95, color: i === 0 ? RED : '#2f2a5a' }}>
                 <TextWithTranslation text={p} />
               </p>
             ))}
-            <p className="text-right font-bold mt-1" style={{ color: RED, fontSize: fs2 * 1.15, fontFamily: en ? 'Georgia, serif' : undefined }}>
+            <p className="text-right mt-1" style={{ color: RED, fontSize: fs2 * 1.15 }}>
               {en ? 'Merry Christmas!' : 'メリー・クリスマス！'}
             </p>
             <p className="text-right" style={{ fontSize: fs2 }}>{en ? ending.sign_en : ending.sign}</p>
