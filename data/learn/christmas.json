@@ -50,6 +50,18 @@
     "火を つける",
     "こおらせる",
     "クリームを なげる"
+   ],
+   "text_en": [
+    "The traditional British Christmas dessert is Christmas pudding: a dark, round pudding packed with dried fruit.",
+    "It's made weeks before Christmas. Everyone in the family takes a turn stirring the mixture and makes a wish.",
+    "In the old days a coin was hidden inside. Whoever found the coin would have good luck in the new year!",
+    "Before eating, brandy is poured over it and set alight. Blue flames flicker over the pudding and everyone goes \"Wow!\""
+   ],
+   "q_en": "What do people do to the pudding before eating it?",
+   "choices_en": [
+    "Set it on fire",
+    "Freeze it",
+    "Throw cream at it"
    ]
   },
   {
@@ -69,6 +81,18 @@
     "にんじん",
     "ケーキ",
     "おにぎり"
+   ],
+   "text_en": [
+    "On Christmas Eve, children in the UK leave out a mince pie and a glass of milk as a thank-you treat for Santa.",
+    "Mince pies are little pies filled with dried fruit. Long ago they really had meat in them!",
+    "They also leave a carrot for the reindeer. In the morning, half the pie might be gone and the carrot nibbled!",
+    "In America, cookies and milk are the favourite."
+   ],
+   "q_en": "What do children leave out for the reindeer?",
+   "choices_en": [
+    "A carrot",
+    "Cake",
+    "A rice ball"
    ]
   },
   {
@@ -88,6 +112,18 @@
     "七面鳥《しちめんちょう》",
     "ラーメン",
     "すし"
+   ],
+   "text_en": [
+    "In the UK, roast turkey is the star of Christmas dinner, with roast potatoes, Brussels sprouts and \"pigs in blankets\" (sausages wrapped in bacon).",
+    "In Poland, Christmas Eve dinner has twelve dishes and no meat. An empty chair is left at the table in case someone unexpected arrives.",
+    "France has oysters and cheese, Germany has roast goose, Mexico has tamales, and Australia has a barbecue near the beach!",
+    "What does your family eat at Christmas?"
+   ],
+   "q_en": "What's the star of a British Christmas dinner?",
+   "choices_en": [
+    "Turkey",
+    "Ramen",
+    "Sushi"
    ]
   },
   {
@@ -107,6 +143,18 @@
     "家《いえ》と 人",
     "車と 船《ふね》",
     "くつと ぼうし"
+   ],
+   "text_en": [
+    "Gingerbread is a biscuit flavoured with ginger and cinnamon.",
+    "In Germany people build little houses out of it, with sweet icing snow and sweets on the roof. They became famous thanks to the gingerbread house in the Grimms' fairy tale Hansel and Gretel.",
+    "Gingerbread men are popular too. In the story, the gingerbread man runs away shouting \"Run, run, as fast as you can! You can't catch me!\"",
+    "Long ago an English queen is said to have had gingerbread men made to look like her guests."
+   ],
+   "q_en": "What is often made out of gingerbread?",
+   "choices_en": [
+    "Houses and people",
+    "Cars and boats",
+    "Shoes and hats"
    ]
   },
   {
@@ -126,6 +174,18 @@
     "赤と 白",
     "青と 黄色《きいろ》",
     "みどりと 黒《くろ》"
+   ],
+   "text_en": [
+    "A candy cane is a red-and-white striped sweet shaped like a walking stick. It tastes of peppermint.",
+    "Legend says it started long ago in a German church, when a choirmaster handed out white sugar sticks to keep the children quiet.",
+    "They were bent into the shape of a shepherd's crook. The red stripes came later.",
+    "You can hang them on the tree or stir hot chocolate with them!"
+   ],
+   "q_en": "What colours are candy canes?",
+   "choices_en": [
+    "Red and white",
+    "Blue and yellow",
+    "Green and black"
    ]
   },
   {
@@ -145,6 +205,18 @@
     "フランス",
     "日本",
     "ブラジル"
+   ],
+   "text_en": [
+    "France's bûche de Noël means \"Christmas log\": a chocolate cake shaped like a log.",
+    "Germany's stollen is a fruit bread covered in white sugar. People cut thin slices and eat a little at a time until Christmas.",
+    "Italy's panettone is a tall, fluffy bread. The UK has a heavy fruitcake full of dried fruit.",
+    "Strawberry shortcake is the taste of Christmas in Japan, and it's quite rare in the rest of the world!"
+   ],
+   "q_en": "Which country has the log-shaped cake?",
+   "choices_en": [
+    "France",
+    "Japan",
+    "Brazil"
    ]
   },
   {
@@ -165,6 +237,19 @@
     "日本だけ",
     "世界中《せかいじゅう》",
     "アメリカだけ"
+   ],
+   "text_en": [
+    "In Japan, lots of families eat fried chicken at Christmas. In fact, this is a Christmas tradition all of Japan's own!",
+    "In 1970 Japan's first KFC opened in Nagoya. The manager, Mr Okawara, had the idea of selling chicken for Christmas parties.",
+    "In 1974 the \"Kentucky for Christmas\" adverts began, and the idea spread all over Japan.",
+    "Today even the Colonel statues outside the shops wear Santa outfits.",
+    "Christmas is celebrated differently in every country: pudding in the UK, markets in Germany, and chicken and strawberry cake in Japan. It's really cool that Japan has its very own Christmas!"
+   ],
+   "q_en": "Where do people eat KFC at Christmas?",
+   "choices_en": [
+    "Only in Japan",
+    "All over the world",
+    "Only in America"
    ]
   },
   {
@@ -184,6 +269,18 @@
     "家《いえ》の 前《まえ》で うたう",
     "雪《ゆき》で あそぶ",
     "ケーキを 作《つく》る"
+   ],
+   "text_en": [
+    "Christmas songs are called carols.",
+    "In the UK and America, groups of children and adults go from house to house singing carols at people's doors. This is called carolling.",
+    "The people who listen might give them sweets, or donate money for people in need.",
+    "Songs you might know in Japan: Jingle Bells, Silent Night, Rudolph the Red-Nosed Reindeer, and We Wish You a Merry Christmas."
+   ],
+   "q_en": "What do people do when they go carolling?",
+   "choices_en": [
+    "Sing in front of houses",
+    "Play in the snow",
+    "Make cakes"
    ]
   },
   {
@@ -203,6 +300,18 @@
     "36年",
     "1年",
     "100年"
+   ],
+   "text_en": [
+    "In the UK, the most popular song in Christmas week is called the Christmas number one.",
+    "The whole country guesses which song will reach number one, and it's a big deal!",
+    "Wham!'s \"Last Christmas\" came out in 1984. It was stuck at number two for years, and only reached number one 36 years later, in 2021.",
+    "Mariah Carey's \"All I Want for Christmas Is You\" is also played everywhere every year."
+   ],
+   "q_en": "How long did \"Last Christmas\" take to reach number one?",
+   "choices_en": [
+    "36 years",
+    "1 year",
+    "100 years"
    ]
   },
   {
@@ -222,6 +331,18 @@
     "金貨《きんか》",
     "ゲーム",
     "ねこ"
+   ],
+   "text_en": [
+    "The person Santa Claus is based on is Saint Nicholas, a kind man who lived about 1,700 years ago in what is now Turkey.",
+    "He secretly dropped gold coins through the window of a family in need. It's said the coins landed in stockings drying by the fire.",
+    "That's why we still put presents in stockings today!",
+    "6 December is St Nicholas Day. In the Netherlands and some other countries, children get presents on this day."
+   ],
+   "q_en": "What did St Nicholas secretly give?",
+   "choices_en": [
+    "Gold coins",
+    "Video games",
+    "A cat"
    ]
   },
   {
@@ -241,6 +362,18 @@
     "オランダ",
     "インド",
     "エジプト"
+   ],
+   "text_en": [
+    "In the Netherlands, St Nicholas is called Sinterklaas. When Dutch people moved to America, the name became \"Santa Claus\".",
+    "In 1823 an American poem described Santa flying in a reindeer sleigh and coming down the chimney.",
+    "Santa in a red suit with a white beard became famous through American pictures and adverts about 100 years ago.",
+    "In Japan he's \"Santa-san\". In the UK he's also called Father Christmas."
+   ],
+   "q_en": "Which country calls him Sinterklaas?",
+   "choices_en": [
+    "The Netherlands",
+    "India",
+    "Egypt"
    ]
   },
   {
@@ -260,6 +393,18 @@
     "きりの 夜《よる》に 道《みち》を てらした",
     "ケーキを やいた",
     "うたを うたった"
+   ],
+   "text_en": [
+    "In 1939 Robert May, who worked at an American department store, wrote the story of Rudolph for a book the store gave away to children.",
+    "Rudolph had a shiny red nose. The other reindeer laughed at him and wouldn't let him join in.",
+    "One foggy night Santa couldn't see where he was going. \"Rudolph, light the way with your nose!\" Rudolph led the sleigh and became everyone's hero!",
+    "The things that make us different are treasures that can help others. Let's not laugh at people for being different!"
+   ],
+   "q_en": "How did Rudolph's nose help?",
+   "choices_en": [
+    "It lit the way on a foggy night",
+    "It baked a cake",
+    "It sang a song"
    ]
   },
   {
@@ -279,6 +424,18 @@
     "ホー・ホー・ホー",
     "ワン・ツー・スリー",
     "ハッピー・ハッピー"
+   ],
+   "text_en": [
+    "Children write letters to Santa about what they'd like, and things they worked hard at this year.",
+    "In the UK, children used to burn their letters in the fireplace. People said the smoke would carry them to the North Pole.",
+    "Santa's postcode in Canada is \"H0H 0H0\". Read it out loud: \"Ho ho ho\"!",
+    "Santa Claus Village in Finland gets lots of letters from all over the world every year."
+   ],
+   "q_en": "How do you read Santa's Canadian postcode?",
+   "choices_en": [
+    "Ho ho ho",
+    "One two three",
+    "Happy happy"
    ]
   },
   {
@@ -298,6 +455,18 @@
     "エルフ",
     "にんじゃ",
     "ロボット"
+   ],
+   "text_en": [
+    "Santa is said to live at the North Pole.",
+    "In his workshop, elves make toys all year round, together with Mrs Claus.",
+    "Actually, the North Pole has no land. It's thick ice floating on the sea!",
+    "In Rovaniemi, Finland, there's a Santa Claus Village where you can really meet Santa."
+   ],
+   "q_en": "Who are the little helpers who make the toys?",
+   "choices_en": [
+    "Elves",
+    "Ninjas",
+    "Robots"
    ]
   },
   {
@@ -317,6 +486,18 @@
     "ほうき",
     "自転車《じてんしゃ》",
     "くじら"
+   ],
+   "text_en": [
+    "Italy's Befana is a kind old woman who rides a broomstick. On the night of 5 January she brings sweets to good children, and black \"coal\" candy to naughty ones.",
+    "Russia's Ded Moroz means \"Grandfather Frost\". With his granddaughter Snegurochka, he brings presents at New Year.",
+    "Iceland has thirteen Yule Lads: one licks spoons, one slams doors... They're cheeky, but they put little presents in children's shoes left on the windowsill.",
+    "Germany has the Christkind, an angel-like child. In Spain, the Three Kings come on 6 January."
+   ],
+   "q_en": "What does Befana ride?",
+   "choices_en": [
+    "A broomstick",
+    "A bicycle",
+    "A whale"
    ]
   },
   {
@@ -336,6 +517,18 @@
     "星《ほし》",
     "くつ",
     "かさ"
+   ],
+   "text_en": [
+    "The Christmas tree tradition spread from Germany. Trees that stay green in winter are a sign of life.",
+    "On top goes a star or an angel. Round baubles, shiny tinsel and lights decorate the branches.",
+    "Long ago people used real candles! In 1882 electric lights were put on a Christmas tree for the first time, in America.",
+    "Every year Norway gives London a big Christmas tree as a present."
+   ],
+   "q_en": "What goes on top of the tree?",
+   "choices_en": [
+    "A star",
+    "A shoe",
+    "An umbrella"
    ]
   },
   {
@@ -355,6 +548,18 @@
     "みかん",
     "すいか",
     "バナナ"
+   ],
+   "text_en": [
+    "On Christmas Eve, children hang a stocking by the fireplace or on their bed.",
+    "In the morning, the stocking is full of little presents and sweets!",
+    "In the UK there's often a tangerine at the very bottom. People say this comes from the story of St Nicholas's gold coins.",
+    "Some children might choose a really big stocking..."
+   ],
+   "q_en": "What fruit is often at the bottom of the stocking?",
+   "choices_en": [
+    "A tangerine",
+    "A watermelon",
+    "A banana"
    ]
   },
   {
@@ -374,6 +579,18 @@
     "イルミネーション",
     "カーニバル",
     "ピクニック"
+   ],
+   "text_en": [
+    "At Christmas, towns sparkle with lights. In Japan they're called \"illuminations\".",
+    "The lights on London's big shopping streets and the giant tree in New York are famous all over the world.",
+    "In America, some people cover their whole house in lights, and neighbours sometimes compete!",
+    "Huis Ten Bosch in Nagasaki Prefecture turns into a town of light too. Have you been?"
+   ],
+   "q_en": "What are Christmas lights called in Japan?",
+   "choices_en": [
+    "Illuminations",
+    "Carnival",
+    "Picnic"
    ]
   },
   {
@@ -393,6 +610,18 @@
     "にんじん",
     "バナナ",
     "きゅうり"
+   ],
+   "text_en": [
+    "People build snowmen all over the world, but their shapes are different!",
+    "A Japanese yukidaruma has two balls, shaped like a daruma doll.",
+    "A British or American snowman has three balls, a carrot nose, eyes made of stones or coal, a hat and a scarf.",
+    "In the UK, lots of people watch the animated film The Snowman, based on the picture book, every Christmas."
+   ],
+   "q_en": "What's a British snowman's nose made of?",
+   "choices_en": [
+    "A carrot",
+    "A banana",
+    "A cucumber"
    ]
   },
   {
@@ -412,6 +641,18 @@
     "12月1日",
     "12月25日",
     "1月1日"
+   ],
+   "text_en": [
+    "An advent calendar lets you open one little door every day until Christmas, from 1 to 24 December.",
+    "Behind the doors are chocolates, little toys or pictures.",
+    "It started in Germany, and the first printed ones appeared about 100 years ago.",
+    "This board has an advent calendar too! Open it every day to collect decorations for your tree."
+   ],
+   "q_en": "What day do you start opening an advent calendar?",
+   "choices_en": [
+    "1 December",
+    "25 December",
+    "1 January"
    ]
   },
   {
@@ -431,6 +672,18 @@
     "紙《かみ》の 王冠《おうかん》",
     "ヘルメット",
     "むぎわらぼうし"
+   ],
+   "text_en": [
+    "Christmas crackers are a must at a British Christmas: paper tubes shaped like a big sweet.",
+    "Two people each hold one end and pull... BANG! Whoever gets the bigger piece wins!",
+    "Inside are a paper crown, a little toy and a joke. Everyone wears their crown during dinner.",
+    "They were invented around 1847 by Tom Smith, a London sweet maker. The jokes are always terrible on purpose!"
+   ],
+   "q_en": "What kind of hat is inside a cracker?",
+   "choices_en": [
+    "A paper crown",
+    "A helmet",
+    "A straw hat"
    ]
   },
   {
@@ -450,6 +703,18 @@
     "イギリス",
     "ブラジル",
     "中国《ちゅうごく》"
+   ],
+   "text_en": [
+    "Like nengajo New Year cards in Japan, people around the world send Christmas cards in December.",
+    "The first Christmas card was made in 1843 by Henry Cole in England, because he was too busy to write letters!",
+    "Cards people receive are put on shelves or hung on string to brighten up the room.",
+    "Try writing \"Merry Christmas!\" in English and sending a card to someone!"
+   ],
+   "q_en": "Which country made the first Christmas card?",
+   "choices_en": [
+    "The UK",
+    "Brazil",
+    "China"
    ]
   },
   {
@@ -469,6 +734,18 @@
     "はこ",
     "たたかい",
     "いぬ"
+   ],
+   "text_en": [
+    "26 December is a holiday in the UK and some other countries, called Boxing Day. But it's not a day for boxing!",
+    "The name comes from the old custom of giving presents in boxes to people who worked for you.",
+    "Today it's a big sale day, and the shops are really busy.",
+    "People watch football or go for family walks, taking it easy the day after the big Christmas feast."
+   ],
+   "q_en": "What does the \"box\" in Boxing Day mean?",
+   "choices_en": [
+    "A box",
+    "A fight",
+    "A dog"
    ]
   },
   {
@@ -488,6 +765,18 @@
     "だれが あげたか",
     "プレゼントの いろ",
     "クリスマスの 日"
+   ],
+   "text_en": [
+    "Secret Santa is a present swap done in classes or at work.",
+    "First everyone draws a name. Then you secretly choose a present for the person you drew.",
+    "Nobody knows who gave which present! Guessing \"who could it be?\" is the fun part.",
+    "There's usually a price limit. It's like a Japanese \"present koukan\" swap."
+   ],
+   "q_en": "In Secret Santa, what is kept secret?",
+   "choices_en": [
+    "Who gave the present",
+    "The colour of the present",
+    "The date of Christmas"
    ]
   },
   {
@@ -507,6 +796,18 @@
     "He’s behind you!",
     "Good night!",
     "I’m hungry!"
+   ],
+   "text_en": [
+    "A favourite British winter treat is the pantomime (\"panto\"): a funny play families go to see together.",
+    "Stories like Cinderella or Aladdin are told with songs, dancing and jokes.",
+    "The \"Dame\", a silly old lady character, is played by a man in a flashy dress.",
+    "The audience shouts too! \"He's behind you!\" \"Oh no it isn't!\" \"Oh yes it is!\""
+   ],
+   "q_en": "What does the panto audience shout?",
+   "choices_en": [
+    "He's behind you!",
+    "Good night!",
+    "I'm hungry!"
    ]
   },
   {
@@ -526,6 +827,18 @@
     "グリンチ",
     "ルドルフ",
     "スノーマン"
+   ],
+   "text_en": [
+    "Christmas is also the season for watching films with the family.",
+    "Home Alone is about a boy left home alone who stops two burglars.",
+    "The Polar Express is about a magical train to the North Pole. The Grinch is about a green creature who hates Christmas.",
+    "Britain's A Christmas Carol is an old story about mean old Scrooge learning to be kind."
+   ],
+   "q_en": "Which green character hates Christmas?",
+   "choices_en": [
+    "The Grinch",
+    "Rudolph",
+    "The Snowman"
    ]
   },
   {
@@ -545,6 +858,18 @@
     "家族《かぞく》",
     "せんせい",
     "だれとも すごさない"
+   ],
+   "text_en": [
+    "In the UK and America, Christmas is a family day. Everyone gathers at grandma and grandpa's house for a big meal. Just like Japanese New Year!",
+    "New Year's Eve is a party with friends, with a countdown and fireworks. Just like Christmas in Japan!",
+    "So Japan and the West are the opposite way round.",
+    "In many countries, school and work start again on 2 January."
+   ],
+   "q_en": "Who do British people spend Christmas with?",
+   "choices_en": [
+    "Family",
+    "Teachers",
+    "Nobody"
    ]
   },
   {
@@ -564,6 +889,18 @@
     "夏《なつ》",
     "冬《ふゆ》",
     "つゆ"
+   ],
+   "text_en": [
+    "In Australia, New Zealand and Brazil, Christmas is in summer! In the southern half of the world, the seasons are the other way round.",
+    "Santa goes surfing, and people have barbecues on the beach.",
+    "Dessert is pavlova, a cold meringue cake topped with fruit.",
+    "Would you like a hot Christmas with no snow?"
+   ],
+   "q_en": "What season is Christmas in Australia?",
+   "choices_en": [
+    "Summer",
+    "Winter",
+    "The rainy season"
    ]
   },
   {
@@ -583,6 +920,18 @@
     "ドイツ",
     "エジプト",
     "インドネシア"
+   ],
+   "text_en": [
+    "From the end of November, German towns have Christmas markets.",
+    "Rows of little wooden huts sell decorations, toys and gingerbread.",
+    "Warm drinks and big sausages are delicious too!",
+    "Dresden's market has been going for more than 500 years. Japan has Christmas markets too, in places like Tokyo and Yokohama."
+   ],
+   "q_en": "Which country is famous for Christmas markets?",
+   "choices_en": [
+    "Germany",
+    "Egypt",
+    "Indonesia"
    ]
   },
   {
@@ -602,6 +951,18 @@
     "9月",
     "12月25日",
     "3月"
+   ],
+   "text_en": [
+    "The Philippines has the longest Christmas in the world! It starts in September.",
+    "Towns are decorated with lots of star-shaped lanterns called parol.",
+    "From 16 to 24 December, many people go to church early in the morning.",
+    "On Christmas Eve families share a big feast called Noche Buena."
+   ],
+   "q_en": "When does Christmas start in the Philippines?",
+   "choices_en": [
+    "September",
+    "25 December",
+    "March"
    ]
   },
   {
@@ -621,6 +982,18 @@
     "1月7日",
     "7月1日",
     "12月1日"
+   ],
+   "text_en": [
+    "In Ethiopia, Russia and some other countries, Christmas is on 7 January!",
+    "Their churches use an old calendar, so the date is different.",
+    "In Ethiopia it's called Genna. People wear white and go to church, and play a game a bit like hockey.",
+    "In Russia, presents come at New Year. Ded Moroz brings them, and the tree is a New Year tree."
+   ],
+   "q_en": "When is Christmas in Ethiopia and Russia?",
+   "choices_en": [
+    "7 January",
+    "1 July",
+    "1 December"
    ]
   },
   {
@@ -640,6 +1013,18 @@
     "ろうそくの かんむり",
     "みかん",
     "ねこ"
+   ],
+   "text_en": [
+    "In Sweden, 13 December is St Lucia Day.",
+    "A girl in a white dress walks in a procession, singing, with a crown of candles on her head.",
+    "Swedish winter nights are very long. Lucia is the one who brings light.",
+    "People eat yellow saffron buns called lussekatter."
+   ],
+   "q_en": "What does Lucia wear on her head?",
+   "choices_en": [
+    "A crown of candles",
+    "A tangerine",
+    "A cat"
    ]
   },
   {
@@ -659,6 +1044,18 @@
     "日本で いちばん 古《ふる》い",
     "日本で いちばん 新《あたら》しい",
     "海《うみ》の 中に ある"
+   ],
+   "text_en": [
+    "Nagasaki has been connected to other countries for a long time, so it has lots of churches.",
+    "Oura Church, built in 1864, is the oldest church in Japan. It's the only church that's a National Treasure, and it's a World Heritage Site too.",
+    "At Christmas, Nagasaki's churches are beautifully decorated.",
+    "Nagasaki Prefecture also has the Huis Ten Bosch illuminations. Nagasaki is a perfect city for Christmas!"
+   ],
+   "q_en": "What kind of church is Oura Church?",
+   "choices_en": [
+    "The oldest in Japan",
+    "The newest in Japan",
+    "One under the sea"
    ]
   },
   {
@@ -678,6 +1075,18 @@
     "明《あか》るい 星《ほし》",
     "トナカイ",
     "でんしゃ"
+   ],
+   "text_en": [
+    "Christmas is the day Christians celebrate the birth of Jesus.",
+    "In the story, Mary and Joseph travelled to the town of Bethlehem. There was no room for them to stay, so the baby was born in a stable.",
+    "Angels told the shepherds, and three wise men followed a bright star in the sky to visit him with gifts.",
+    "In British schools, children act out this story in a nativity play. The star on top of the Christmas tree is this star."
+   ],
+   "q_en": "What guided the three wise men?",
+   "choices_en": [
+    "A bright star",
+    "A reindeer",
+    "A train"
    ]
   },
   {
@@ -697,6 +1106,18 @@
     "ゆずゆ",
     "ミルクぶろ",
     "コーラぶろ"
+   ],
+   "text_en": [
+    "Around 21 December is the winter solstice, the shortest day of the year. In Japan people take a yuzu bath and eat pumpkin.",
+    "Long ago in Europe there was a festival called Yule at the solstice. People burned a big log and waited for the bright spring.",
+    "Hanukkah is a Jewish festival of light lasting eight days. One more candle is lit each night.",
+    "Christmas decorations and the log cake are connected to these old festivals too."
+   ],
+   "q_en": "What bath do people in Japan take at the winter solstice?",
+   "choices_en": [
+    "A yuzu bath",
+    "A milk bath",
+    "A cola bath"
    ]
   }
  ]
