@@ -8,6 +8,11 @@ from PIL import Image, ImageEnhance, ImageFilter
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'learn', 'christmas')
 MAX_W, MAX_H = 760, 640
+# pictures that need a gentler edge (e.g. words near the edge) or a bigger size: name -> settings
+SPECIAL = {
+    'cakes': {'band': 0.045, 'amp': 0.22, 'cut': 0.05},
+    'world': {'band': 0.07, 'amp': 0.35, 'max': (1600, 1120)},   # the double-page picture inside the cover
+}
 
 
 def noise(w, h, rng, octaves=((4, 1.0), (9, 0.5), (22, 0.25), (50, 0.12))):
@@ -19,15 +24,15 @@ def noise(w, h, rng, octaves=((4, 1.0), (9, 0.5), (22, 0.25), (50, 0.12))):
     return total / sum(a for _, a in octaves)
 
 
-def ragged_mask(w, h, seed):
+def ragged_mask(w, h, seed, band=0.16, amp=0.55, cut=0.2):
     rng = np.random.default_rng(seed)
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
-    band = 0.16 * min(w, h)
+    band = band * min(w, h)
     edge = np.minimum.reduce([x, w - 1 - x, y, h - 1 - y]) / band       # 0 at the edge, 1 a band inside
     # round the corners a little more
     cx, cy = np.abs(x - w / 2) / (w / 2), np.abs(y - h / 2) / (h / 2)
     edge -= np.clip((cx ** 4 + cy ** 4) - 0.75, 0, None) * 0.9
-    m = edge + noise(w, h, rng) * 0.55 - 0.2
+    m = edge + noise(w, h, rng) * amp - cut
     m = np.clip((m - 0.05) / 0.5, 0, 1)
     m = m * m * (3 - 2 * m)                                              # smoothstep
     # a few soft "splashes" near the edge, like paint
@@ -35,9 +40,9 @@ def ragged_mask(w, h, seed):
     return img
 
 
-def illustrate(src, dst, seed):
+def illustrate(src, dst, seed, band=0.16, amp=0.55, cut=0.2, max=(MAX_W, MAX_H)):
     im = Image.open(src).convert('RGB')
-    im.thumbnail((MAX_W, MAX_H), Image.LANCZOS)
+    im.thumbnail(max, Image.LANCZOS)
     # storybook colour: a little softer and warmer
     im = im.filter(ImageFilter.SMOOTH_MORE)
     im = ImageEnhance.Color(im).enhance(0.88)
@@ -45,7 +50,7 @@ def illustrate(src, dst, seed):
     warm = Image.new('RGB', im.size, (255, 236, 205))
     im = Image.blend(im, warm, 0.10)
     im = im.convert('RGBA')
-    im.putalpha(ragged_mask(*im.size, seed))
+    im.putalpha(ragged_mask(*im.size, seed, band, amp, cut))
     im.save(dst, 'WEBP', quality=84, method=6)
 
 
@@ -59,5 +64,5 @@ if __name__ == '__main__':
     for i, (name, f) in enumerate(sorted(files.items())):
         if name in rename.values() or len(name) > 30:
             continue
-        illustrate(f, os.path.join(OUT, name + '.webp'), seed=sum(map(ord, name)))
+        illustrate(f, os.path.join(OUT, name + '.webp'), seed=sum(map(ord, name)), **SPECIAL.get(name, {}))
         print(name)

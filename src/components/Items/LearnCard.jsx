@@ -18,6 +18,7 @@ import { awardSticker } from '../../utils/stickers';
 */
 const DATA_URL = 'data/learn/christmas.json';
 const COVER = 'learn/christmas/cover.webp';
+const WORLD = 'learn/christmas/world.webp'; // the double-page picture inside the cover
 const FLIP_MS = 750;
 const INK = '#4a2c1a';
 const RED = '#8f2330';
@@ -101,7 +102,8 @@ const LearnCard = ({ item, isEditing }) => {
     try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; }
   });
   const [open, setOpen] = useState(false);
-  const [stage, setStage] = useState('closed'); // closed → opening → open
+  const [stage, setStage] = useState('closed'); // closed → opening → world → zoom → open
+  const stageTimers = useRef([]);
   const [spread, setSpread] = useState(0);
   const [flip, setFlip] = useState(null); // { to, dir }
   const [picked, setPicked] = useState({}); // topic id → wrong choices tried
@@ -151,18 +153,30 @@ const LearnCard = ({ item, isEditing }) => {
     setStage('closed');
     setRankUp(null);
   };
+  // the cover swings open onto a big picture of a Christmas town; we zoom into it, everything goes
+  // white, and the book itself appears
+  const later = (fn, ms) => stageTimers.current.push(setTimeout(fn, ms));
+  const clearStageTimers = () => { stageTimers.current.forEach(clearTimeout); stageTimers.current = []; };
+  const zoomIn = () => {
+    clearStageTimers();
+    setStage('zoom');
+    later(() => setStage('open'), 1500);
+  };
   const startReading = () => {
     if (stage !== 'closed') return;
     setStage('opening');
-    setTimeout(() => setStage('open'), 900);
+    later(() => setStage('world'), 900);
+    later(zoomIn, 900 + 2200);
   };
-  const close = () => { setOpen(false); setStage('closed'); setFlip(null); };
+  const close = () => { clearStageTimers(); setOpen(false); setStage('closed'); setFlip(null); };
+  useEffect(() => clearStageTimers, []);
 
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => {
       if (e.key === 'Escape') close();
       else if (stage === 'closed' && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight')) startReading();
+      else if (stage === 'world' && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight')) zoomIn();
       else if (e.key === 'ArrowRight') turnTo(spread + 1);
       else if (e.key === 'ArrowLeft') turnTo(spread - 1);
     };
@@ -378,8 +392,37 @@ const LearnCard = ({ item, isEditing }) => {
             </button>
           </div>
 
+          {/* inside the cover: a double-page picture of a Christmas town, which we zoom into */}
+          {(stage === 'opening' || stage === 'world' || stage === 'zoom') && (
+            <div
+              className="absolute inset-0 flex items-center justify-center"
+              style={{ paddingTop: 34, animation: stage === 'opening' ? 'deb-world-in .9s ease-out both' : 'none' }}
+              onClick={() => stage === 'world' && zoomIn()}
+            >
+              <div
+                className="relative"
+                style={{
+                  width: pageW * 2, height: pageH,
+                  transformOrigin: '50% 66%',
+                  animation: stage === 'zoom' ? 'deb-zoom-in 1.5s cubic-bezier(.55,0,.75,.2) forwards' : 'none',
+                }}
+              >
+                <div className="absolute rounded-lg" style={{ inset: '-10px -12px', background: 'linear-gradient(90deg,#7d1414,#a51d1d 48%,#6b1010 50%,#a51d1d 52%,#7d1414)', boxShadow: '0 22px 40px rgba(0,0,0,.55), inset 0 0 0 3px #d8b35a' }} />
+                <div className="absolute inset-0 rounded-md" style={{ background: '#fbf4e3' }} />
+                <div className="absolute inset-0 flex flex-col items-center justify-center px-6 pt-3 pb-2">
+                  <img src={WORLD} alt="" draggable={false} className="min-h-0 max-w-full object-contain" style={{ maxHeight: '88%' }} />
+                  <div className="mt-1 font-bold" style={{ color: RED, fontSize: Math.max(16, pageH / 26), opacity: stage === 'zoom' ? 0 : 1, transition: 'opacity .4s' }}>
+                    ✨ クリスマスの せかいへ ようこそ！ ✨
+                  </div>
+                </div>
+                <div className="absolute top-0 bottom-0 pointer-events-none" style={{ left: pageW - 18, width: 36, background: 'linear-gradient(90deg, rgba(0,0,0,0), rgba(60,30,10,.22) 50%, rgba(0,0,0,0))' }} />
+              </div>
+            </div>
+          )}
+          {stage === 'zoom' && <div className="absolute inset-0 z-10 bg-white pointer-events-none" style={{ animation: 'deb-white-in 1.5s ease-in forwards' }} />}
+
           {/* the closed book */}
-          {stage !== 'open' && (
+          {(stage === 'closed' || stage === 'opening') && (
             <div className="absolute inset-0 flex items-center justify-center" style={{ perspective: 2200, paddingTop: 30 }}>
               <button
                 onClick={startReading}
@@ -402,11 +445,8 @@ const LearnCard = ({ item, isEditing }) => {
           )}
 
           {/* the open book */}
-          {stage !== 'closed' && (
-            <div
-              className="absolute inset-0 flex items-center justify-center"
-              style={{ paddingTop: 34, opacity: stage === 'opening' ? 0 : 1, transition: 'opacity .35s', animation: stage === 'opening' ? 'none' : 'deb-book-in .45s ease-out' }}
-            >
+          {stage === 'open' && (
+            <div className="absolute inset-0 flex items-center justify-center" style={{ paddingTop: 34 }}>
               <button
                 onClick={() => turnTo(spread - 1)}
                 disabled={!!flip || spread === 0}
@@ -461,6 +501,8 @@ const LearnCard = ({ item, isEditing }) => {
               </button>
             </div>
           )}
+
+          {stage === 'open' && <div className="absolute inset-0 z-10 bg-white pointer-events-none" style={{ animation: 'deb-white-out .9s ease-out forwards' }} />}
 
           {rankUp && (
             <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/50" onClick={() => setRankUp(null)}>
