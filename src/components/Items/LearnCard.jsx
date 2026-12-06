@@ -108,6 +108,14 @@ const LearnCard = ({ item, isEditing }) => {
   const [flip, setFlip] = useState(null); // { to, dir }
   const [picked, setPicked] = useState({}); // topic id → wrong choices tried
   const [rankUp, setRankUp] = useState(null);
+  // English text, for the teacher (remembered in this browser)
+  const [lang, setLang] = useState(() => { try { return localStorage.getItem('deb-learn-lang') || 'ja'; } catch { return 'ja'; } });
+  const toggleLang = () => {
+    const l = lang === 'en' ? 'ja' : 'en';
+    setLang(l);
+    try { localStorage.setItem('deb-learn-lang', l); } catch { /* ignore */ }
+  };
+  const en = lang === 'en';
   const vp = useViewport();
   const flipTimer = useRef(null);
 
@@ -200,7 +208,7 @@ const LearnCard = ({ item, isEditing }) => {
           >
             <span className="w-5 text-right text-[11px] opacity-50 shrink-0">{i + 1}</span>
             <span className="shrink-0">{t.emoji}</span>
-            <span className="flex-1 truncate"><TextWithTranslation text={t.title} /></span>
+            <span className="flex-1 truncate">{en ? t.en : <TextWithTranslation text={t.title} />}</span>
             <span className="shrink-0" style={{ filter: ok ? 'none' : 'grayscale(1) opacity(.3)', fontSize: 13 }}>⭐</span>
           </button>
         );
@@ -286,17 +294,18 @@ const LearnCard = ({ item, isEditing }) => {
     if (!t) return <Paper side="right" />;
     const solved = done.includes(t.id);
     const tried = picked[t.id] || [];
-    const choices = shuffle(t.choices, t.id.length * 31 + s * 7 + 3);
+    const choices = shuffle(en && t.choices_en ? t.choices_en : t.choices, t.id.length * 31 + s * 7 + 3);
+    const paras = en && t.text_en ? t.text_en : t.text;
     const fs = Math.max(13.5, Math.min(16.5, pageH / 34));
     return (
       <Paper side="right" num={(s - 1) * 2 + 2}>
         <div className="absolute inset-0 flex flex-col px-8 pt-4 pb-6">
           <div className="flex-1 min-h-0 overflow-y-auto pr-1">
             <h2 className="font-bold mb-1 flex items-center gap-2" style={{ color: RED, fontSize: fs * 1.35, lineHeight: 1.7 }}>
-              <span>{t.emoji}</span><TextWithTranslation text={t.title} />
+              <span>{t.emoji}</span>{en ? t.en : <TextWithTranslation text={t.title} />}
               {solved && <span className="ml-auto text-base">⭐</span>}
             </h2>
-            {t.text.map((p, i) => (
+            {paras.map((p, i) => (
               <p key={i} className="mb-1.5" style={{ fontSize: fs, lineHeight: 1.9 }}>
                 <TextWithTranslation text={p} />
               </p>
@@ -304,7 +313,7 @@ const LearnCard = ({ item, isEditing }) => {
           </div>
           <div className="mt-1 pt-2" style={{ borderTop: '2px dashed rgba(143,35,48,.3)' }}>
             <div className="font-bold mb-1.5" style={{ color: RED, fontSize: fs, lineHeight: 1.8 }}>
-              ❓ <TextWithTranslation text={t.q} />
+              ❓ <TextWithTranslation text={en && t.q_en ? t.q_en : t.q} />
             </div>
             <div className="flex gap-2 flex-wrap items-center">
               {choices.map(([c, orig]) => {
@@ -387,7 +396,15 @@ const LearnCard = ({ item, isEditing }) => {
                 <BookOpen size={16} /> もくじ
               </button>
             )}
-            <button onClick={close} className="ml-auto w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:scale-105 transition-transform" title="とじる">
+            <button
+              onClick={toggleLang}
+              className="ml-auto rounded-full bg-white/90 px-3 py-1 shadow text-sm font-bold"
+              style={{ color: RED }}
+              title={en ? '日本語に もどす' : 'Show the English text'}
+            >
+              {en ? '🇯🇵 日本語' : '🇬🇧 English'}
+            </button>
+            <button onClick={close} className="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:scale-105 transition-transform" title="とじる">
               <X size={24} strokeWidth={3} />
             </button>
           </div>
