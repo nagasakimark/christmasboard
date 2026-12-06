@@ -103,3 +103,14 @@ body {
   paint-order: stroke fill;
 }
 .xmas-letters { font-family: 'topmarksbold', 'Fredoka', sans-serif; }
+
+/* Christmas book (LearnCard): page turns and the cover opening */
+@keyframes deb-flip-fwd { from { transform: rotateY(0deg); } to { transform: rotateY(-180deg); } }
+@keyframes deb-flip-back { from { transform: rotateY(-180deg); } to { transform: rotateY(0deg); } }
+@keyframes deb-shade { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes deb-cover-open {
+  0% { transform: rotateY(0deg); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: rotateY(-115deg) translateX(-10%); opacity: 0; }
+}
+@keyframes deb-book-in { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }

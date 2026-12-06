@@ -6,7 +6,7 @@ const BOARD_WIDTH = 1366;
 const MAP_W = 64;
 
 const approxSize = (item) => {
-  const w = parseInt(item.width, 10) || ({ calendar: 420, advent: 380, sweater: 620, learn: 280, quiz: 260, crossword: 260, wordsearch: 260 }[item.type] || 250);
+  const w = parseInt(item.width, 10) || ({ calendar: 420, advent: 380, sweater: 620, learn: 200, quiz: 260, crossword: 260, wordsearch: 260 }[item.type] || 250);
   const h = item.size?.height || ({ calendar: 420, advent: 420, sweater: 360, learn: 330, 'local-video': w * 0.75 + 60, image: w * 0.9 } [item.type] || 220);
   return { w, h };
 };

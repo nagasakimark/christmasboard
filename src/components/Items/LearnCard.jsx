@@ -1,16 +1,27 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, LayoutGrid } from 'lucide-react';
-import XmasScene, { XmasPanel } from './XmasScene';
-import TextWithTranslation, { stripMarkup } from '../TextWithTranslation';
+import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { ChevronLeft, ChevronRight, X, BookOpen } from 'lucide-react';
+import TextWithTranslation from '../TextWithTranslation';
+import { SnowCanvas } from '../SeasonEffects';
 import { awardSticker } from '../../utils/stickers';
 
 /*
-  "クリスマス はかせ": short topics about Christmas in simple Japanese (data in
-  public/data/learn/christmas.json, made by scripts/learn-christmas.py). Each topic has a photo,
-  a few short paragraphs and one question. A right answer earns the topic's star; stars raise
-  the student's rank (みならい エルフ → … → でんせつの クリスマス マスター). Saved in this browser.
+  "The Story of Christmas" - a picture book about Christmas around the world.
+  Data: public/data/learn/christmas.json (scripts/learn-christmas.py); pictures: public/learn/christmas/
+  (scripts/storybook-photos.py gives them their ragged storybook edges).
+
+  On the board: the book's cover. Opened: the cover swings open, then each topic is a two-page spread
+  (picture on the left, text and a question on the right) and pages turn with a real 3D fold.
+  A right answer earns the topic's star; stars raise the student's rank. Saved in this browser.
+
+  Spreads: 0 = title page + contents (1), 1 = contents (2) + how to read, 2.. = one per topic.
 */
 const DATA_URL = 'data/learn/christmas.json';
+const COVER = 'learn/christmas/cover.webp';
+const FLIP_MS = 750;
+const INK = '#4a2c1a';
+const RED = '#8f2330';
+
 let cache = null;
 const useLearnData = (src) => {
   const [data, setData] = useState(cache);
@@ -35,22 +46,53 @@ const shuffle = (arr, seed) => {
   return a;
 };
 
-const Photo = ({ topic, className = '', big = false }) => {
-  const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [topic.img]);
-  if (failed || !topic.img) {
-    return (
-      <div className={`flex items-center justify-center bg-gradient-to-br from-red-100 via-amber-50 to-green-100 ${className}`}>
-        <span style={{ fontSize: big ? 96 : 34 }}>{topic.emoji}</span>
-      </div>
-    );
-  }
-  return <img src={topic.img} alt="" className={`object-cover ${className}`} onError={() => setFailed(true)} draggable={false} />;
+const useViewport = () => {
+  const [vp, setVp] = useState({ w: window.innerWidth, h: window.innerHeight });
+  useEffect(() => {
+    const on = () => setVp({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener('resize', on);
+    return () => window.removeEventListener('resize', on);
+  }, []);
+  return vp;
 };
 
-const Star = ({ on, size = 22 }) => (
-  <span style={{ fontSize: size, filter: on ? 'none' : 'grayscale(1) opacity(.35)' }}>⭐</span>
+// ------------------------------------------------------------------ page pieces
+const Paper = ({ side, children, num }) => (
+  <div
+    className="absolute inset-0 overflow-hidden"
+    style={{
+      background: '#fbf4e3',
+      backgroundImage: side === 'left'
+        ? 'linear-gradient(to left, rgba(120,80,30,.22), rgba(120,80,30,0) 7%), radial-gradient(circle at 30% 20%, rgba(255,255,255,.6), rgba(0,0,0,0) 60%)'
+        : 'linear-gradient(to right, rgba(120,80,30,.22), rgba(120,80,30,0) 7%), radial-gradient(circle at 70% 20%, rgba(255,255,255,.6), rgba(0,0,0,0) 60%)',
+      borderRadius: side === 'left' ? '6px 0 0 6px' : '0 6px 6px 0',
+      color: INK,
+    }}
+  >
+    <div className="absolute pointer-events-none" style={{ inset: 10, border: '1.5px solid rgba(143,35,48,.25)', borderRadius: 3 }} />
+    {children}
+    {num != null && (
+      <div className="absolute bottom-1.5 text-[11px] opacity-50" style={{ [side === 'left' ? 'left' : 'right']: 22 }}>{num}</div>
+    )}
+  </div>
 );
+
+const Illustration = ({ topic }) => {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [topic.img]);
+  return (
+    <div className="absolute inset-0 flex flex-col items-center justify-center px-7 pt-6 pb-9">
+      {failed ? (
+        <div style={{ fontSize: 120 }}>{topic.emoji}</div>
+      ) : (
+        <img src={topic.img} alt="" draggable={false} onError={() => setFailed(true)} className="max-w-full min-h-0 object-contain" style={{ maxHeight: '86%' }} />
+      )}
+      <div className="mt-2 italic text-[15px]" style={{ fontFamily: 'Georgia, "Times New Roman", serif', color: RED }}>
+        {topic.en}
+      </div>
+    </div>
+  );
+};
 
 const LearnCard = ({ item, isEditing }) => {
   const data = useLearnData(item.content?.src);
@@ -59,222 +101,382 @@ const LearnCard = ({ item, isEditing }) => {
     try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; }
   });
   const [open, setOpen] = useState(false);
-  const [idx, setIdx] = useState(null); // topic being read, or null for the grid
-  const [picked, setPicked] = useState([]); // wrong choices tried on this topic
+  const [stage, setStage] = useState('closed'); // closed → opening → open
+  const [spread, setSpread] = useState(0);
+  const [flip, setFlip] = useState(null); // { to, dir }
+  const [picked, setPicked] = useState({}); // topic id → wrong choices tried
   const [rankUp, setRankUp] = useState(null);
+  const vp = useViewport();
+  const flipTimer = useRef(null);
 
   const topics = data?.topics || [];
   const ranks = data?.ranks || [{ at: 0, name: 'みならい エルフ', icon: '🧝' }];
   const count = done.filter((id) => topics.some((t) => t.id === id)).length;
   const rank = rankFor(ranks, count);
   const next = nextRank(ranks, count);
+  const lastSpread = topics.length + 1;
+
+  // book size: two pages side by side, as big as the screen allows
+  const pageH = Math.min(vp.h - 70, 640);
+  const pageW = Math.min((vp.w - 150) / 2, pageH * 1.08);
+  const coverH = pageH + 12;
+  const coverW = coverH * (700 / 1044);
 
   const save = (list) => {
     setDone(list);
     try { localStorage.setItem(key, JSON.stringify(list)); } catch { /* ignore */ }
   };
 
-  const topic = idx !== null ? topics[idx] : null;
-  const choices = useMemo(
-    () => (topic ? shuffle(topic.choices, topic.id.length * 31 + idx * 7 + 3) : []),
-    [topic, idx]
-  );
-  const solved = topic && done.includes(topic.id);
-
-  const goTo = (i) => { setIdx(i); setPicked([]); };
-
-  const answer = (orig) => {
-    if (!topic || solved) return;
-    if (orig !== 0) { setPicked((p) => [...p, orig]); return; }
+  const answer = (topic, orig) => {
+    if (done.includes(topic.id)) return;
+    if (orig !== 0) { setPicked((p) => ({ ...p, [topic.id]: [...(p[topic.id] || []), orig] })); return; }
     const list = [...done, topic.id];
     save(list);
     const n = list.filter((id) => topics.some((t) => t.id === id)).length;
     const r = rankFor(ranks, n);
-    if (r.name !== rank.name) setRankUp(r);
+    if (r.name !== rank.name) setTimeout(() => setRankUp(r), 600);
     if (n >= 5) awardSticker(item);
   };
 
-  const onKeyDown = (e) => {
-    if (idx === null) return;
-    if (e.key === 'ArrowRight' && idx < topics.length - 1) goTo(idx + 1);
-    if (e.key === 'ArrowLeft' && idx > 0) goTo(idx - 1);
+  const turnTo = (to) => {
+    if (flip || stage !== 'open' || to === spread || to < 0 || to > lastSpread) return;
+    setFlip({ to, dir: to > spread ? 1 : -1 });
+    clearTimeout(flipTimer.current);
+    flipTimer.current = setTimeout(() => { setSpread(to); setFlip(null); }, FLIP_MS);
+  };
+  useEffect(() => () => clearTimeout(flipTimer.current), []);
+
+  const openBook = () => {
+    setOpen(true);
+    setStage('closed');
+    setRankUp(null);
+  };
+  const startReading = () => {
+    if (stage !== 'closed') return;
+    setStage('opening');
+    setTimeout(() => setStage('open'), 900);
+  };
+  const close = () => { setOpen(false); setStage('closed'); setFlip(null); };
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') close();
+      else if (stage === 'closed' && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight')) startReading();
+      else if (e.key === 'ArrowRight') turnTo(spread + 1);
+      else if (e.key === 'ArrowLeft') turnTo(spread - 1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  // ------------------------------------------------------------------ page contents
+  const half = Math.ceil(topics.length / 2);
+  const contentsList = (from, to) => (
+    <div className="flex flex-col gap-0.5">
+      {topics.slice(from, to).map((t, k) => {
+        const i = from + k;
+        const ok = done.includes(t.id);
+        return (
+          <button
+            key={t.id}
+            onClick={() => turnTo(i + 2)}
+            className="flex items-baseline gap-1.5 text-left rounded px-1 hover:bg-amber-100/70"
+            style={{ lineHeight: 1.75, fontSize: Math.max(12.5, Math.min(15, pageH / 40)) }}
+          >
+            <span className="w-5 text-right text-[11px] opacity-50 shrink-0">{i + 1}</span>
+            <span className="shrink-0">{t.emoji}</span>
+            <span className="flex-1 truncate"><TextWithTranslation text={t.title} /></span>
+            <span className="shrink-0" style={{ filter: ok ? 'none' : 'grayscale(1) opacity(.3)', fontSize: 13 }}>⭐</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  const progressBar = (
+    <div className="w-full">
+      <div className="h-3 rounded-full overflow-hidden" style={{ background: 'rgba(143,35,48,.12)' }}>
+        <div className="h-full transition-all" style={{ width: `${topics.length ? (count / topics.length) * 100 : 0}%`, background: '#e0a526' }} />
+      </div>
+      <div className="text-[13px] mt-1 text-center">⭐ {count} / {topics.length}</div>
+    </div>
+  );
+
+  const left = (s) => {
+    if (s === 0) {
+      return (
+        <Paper side="left">
+          <div className="absolute inset-0 flex flex-col items-center justify-center px-10 text-center gap-2">
+            <div className="text-[13px] tracking-widest opacity-60">クリスマスの ものがたり</div>
+            <div className="text-4xl" style={{ fontFamily: 'Georgia, "Times New Roman", serif', color: RED, fontWeight: 700 }}>The Story of Christmas</div>
+            <div className="my-2 opacity-60">❦</div>
+            <div className="text-[13px] opacity-70">いまの ランク</div>
+            <div style={{ fontSize: 64, lineHeight: 1.1 }}>{rank.icon}</div>
+            <div className="text-2xl font-bold" style={{ color: RED }}>{rank.name}</div>
+            <div className="w-3/4 mt-1">{progressBar}</div>
+            <div className="text-[13px] mt-1">
+              {next ? <>あと <b>{next.at - count}</b>こ で 「{next.name}」！</> : 'ぜんぶ クリア！ すごい！'}
+            </div>
+          </div>
+        </Paper>
+      );
+    }
+    if (s === 1) {
+      return (
+        <Paper side="left" num={2}>
+          <div className="absolute inset-0 px-8 py-6 overflow-hidden">{contentsList(half, topics.length)}</div>
+        </Paper>
+      );
+    }
+    const t = topics[s - 2];
+    return t ? <Paper side="left" num={(s - 1) * 2 + 1}><Illustration topic={t} /></Paper> : <Paper side="left" />;
   };
 
-  // ---------------------------------------------------------------- board card
+  const right = (s) => {
+    if (s === 0) {
+      return (
+        <Paper side="right" num={1}>
+          <div className="absolute inset-0 px-8 py-5 overflow-hidden">
+            <div className="text-xl font-bold mb-1 text-center" style={{ color: RED }}>もくじ</div>
+            {contentsList(0, half)}
+          </div>
+        </Paper>
+      );
+    }
+    if (s === 1) {
+      return (
+        <Paper side="right" num={3}>
+          <div className="absolute inset-0 px-9 py-6 flex flex-col gap-3 overflow-hidden" style={{ lineHeight: 1.8 }}>
+            <div className="text-xl font-bold text-center" style={{ color: RED }}>この 本の よみかた</div>
+            <div className="text-[15px]">
+              📖 ページを めくって、クリスマスの おはなしを よもう。<br />
+              🔤 <span className="underline decoration-dotted decoration-sky-500">せんの ある ことば</span>を タッチすると、えいごが 出るよ。<br />
+              ❓ さいごの クイズに こたえると ⭐が もらえるよ。<br />
+              ⭐を あつめて、ランクを 上げよう！
+            </div>
+            <div className="grid gap-1 mt-1">
+              {ranks.map((r) => (
+                <div key={r.name} className={`flex items-center gap-2 rounded-lg px-2 ${r.name === rank.name ? 'bg-amber-100' : ''}`}>
+                  <span style={{ fontSize: 22 }}>{r.icon}</span>
+                  <span className="font-bold flex-1">{r.name}</span>
+                  <span className="text-[12px] opacity-60">⭐ {r.at}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Paper>
+      );
+    }
+    const t = topics[s - 2];
+    if (!t) return <Paper side="right" />;
+    const solved = done.includes(t.id);
+    const tried = picked[t.id] || [];
+    const choices = shuffle(t.choices, t.id.length * 31 + s * 7 + 3);
+    const fs = Math.max(13.5, Math.min(16.5, pageH / 34));
+    return (
+      <Paper side="right" num={(s - 1) * 2 + 2}>
+        <div className="absolute inset-0 flex flex-col px-8 pt-4 pb-6">
+          <div className="flex-1 min-h-0 overflow-y-auto pr-1">
+            <h2 className="font-bold mb-1 flex items-center gap-2" style={{ color: RED, fontSize: fs * 1.35, lineHeight: 1.7 }}>
+              <span>{t.emoji}</span><TextWithTranslation text={t.title} />
+              {solved && <span className="ml-auto text-base">⭐</span>}
+            </h2>
+            {t.text.map((p, i) => (
+              <p key={i} className="mb-1.5" style={{ fontSize: fs, lineHeight: 1.9 }}>
+                <TextWithTranslation text={p} />
+              </p>
+            ))}
+          </div>
+          <div className="mt-1 pt-2" style={{ borderTop: '2px dashed rgba(143,35,48,.3)' }}>
+            <div className="font-bold mb-1.5" style={{ color: RED, fontSize: fs, lineHeight: 1.8 }}>
+              ❓ <TextWithTranslation text={t.q} />
+            </div>
+            <div className="flex gap-2 flex-wrap items-center">
+              {choices.map(([c, orig]) => {
+                const wrong = tried.includes(orig);
+                const right = solved && orig === 0;
+                return (
+                  <button
+                    key={orig}
+                    onClick={() => answer(t, orig)}
+                    disabled={wrong || solved}
+                    className={`px-3 py-0.5 rounded-lg border-2 font-bold transition-transform ${
+                      right ? 'bg-green-600 border-green-700 text-white scale-105'
+                        : wrong ? 'border-gray-300 text-gray-400 line-through'
+                          : 'bg-white/80 hover:scale-105'
+                    }`}
+                    style={{ lineHeight: 1.85, fontSize: fs * 0.95, ...(right || wrong ? {} : { borderColor: RED, color: RED }) }}
+                  >
+                    <TextWithTranslation text={c} />
+                  </button>
+                );
+              })}
+              {solved ? <span className="ml-auto font-bold text-green-700">⭐ せいかい！</span>
+                : tried.length ? <span className="ml-auto text-[13px] opacity-70">もう いちど よんで みよう！</span> : null}
+            </div>
+          </div>
+        </div>
+      </Paper>
+    );
+  };
+
+  // ------------------------------------------------------------------ board card: the cover
   const preview = (
-    <div
-      className="rounded-2xl shadow-xl overflow-hidden bg-white"
-      style={{ width: item.width || 280, border: '6px solid #d72e3b' }}
-    >
-      <div className="grid grid-cols-3 gap-[2px] bg-[#d72e3b]">
-        {topics.slice(0, 6).map((t) => (
-          <Photo key={t.id} topic={t} className="w-full h-16" />
-        ))}
-        {!topics.length && <div className="col-span-3 h-32 bg-red-50" />}
-      </div>
-      <div className="px-3 pt-2 pb-3 text-center">
-        <h3 className="xmas-title leading-tight whitespace-nowrap" style={{ WebkitTextStroke: '5px #fff', fontSize: 26 }}>
-          {item.content?.title ? stripMarkup(item.content.title) : 'クリスマス はかせ'}
-        </h3>
-        <p className="text-xs text-gray-600 mt-1 leading-snug">
-          <TextWithTranslation text={item.content?.text || 'クリスマスの ひみつを 読《よ》んで、クイズに こたえよう！'} />
-        </p>
-        <div className="mt-2 flex items-center justify-center gap-2 text-sm font-bold text-[#8f2330]">
-          <span style={{ fontSize: 22 }}>{rank.icon}</span>
-          <span>{rank.name}</span>
+    <div className="flex flex-col items-center" style={{ width: item.width || 230 }}>
+      <button
+        onClick={() => !isEditing && openBook()}
+        className="relative block hover:-translate-y-1 transition-transform"
+        style={{ filter: 'drop-shadow(0 10px 14px rgba(0,0,0,.45))' }}
+        title="ひらく"
+      >
+        <img src={COVER} alt="The Story of Christmas" draggable={false} style={{ width: (item.width || 230) - 20 }} />
+      </button>
+      <div className="mt-2 w-full rounded-xl bg-white/95 shadow-md px-3 py-1.5 text-center">
+        <div className="text-sm font-bold flex items-center justify-center gap-1.5" style={{ color: RED }}>
+          <span style={{ fontSize: 18 }}>{rank.icon}</span>{rank.name}
+          <span className="text-[11px] font-normal text-gray-500">⭐ {count}/{topics.length || '…'}</span>
         </div>
-        <div className="mt-1 h-2.5 rounded-full bg-gray-100 overflow-hidden">
-          <div className="h-full bg-amber-400 transition-all" style={{ width: `${topics.length ? (count / topics.length) * 100 : 0}%` }} />
-        </div>
-        <div className="text-[11px] text-gray-500 mt-0.5">⭐ {count} / {topics.length || '…'}</div>
-        <button
-          onClick={() => { if (!isEditing) { setOpen(true); setIdx(null); } }}
-          className="mt-2 px-6 py-1.5 rounded-full bg-[#d72e3b] text-white font-bold shadow hover:scale-105 transition-transform"
-        >
-          まなぼう！
-        </button>
       </div>
     </div>
   );
 
   if (!open) return preview;
 
-  // ---------------------------------------------------------------- full screen
+  // ------------------------------------------------------------------ full screen book
+  const bookW = pageW * 2;
+  const leafFront = flip ? (flip.dir > 0 ? right(spread) : right(flip.to)) : null;
+  const leafBack = flip ? (flip.dir > 0 ? left(flip.to) : left(spread)) : null;
+  const under = flip
+    ? (flip.dir > 0 ? { l: left(spread), r: right(flip.to) } : { l: left(flip.to), r: right(spread) })
+    : { l: left(spread), r: right(spread) };
+
   return (
     <>
       {preview}
-      <XmasScene title={data?.title || 'クリスマス はかせ'} onClose={() => { setOpen(false); setRankUp(null); }} onKeyDown={onKeyDown}>
-        {topic ? (
-          // ---------- one topic
-          <div className="relative flex items-stretch gap-3 w-full max-w-[1100px] h-full">
-            <button
-              onClick={() => idx > 0 && goTo(idx - 1)}
-              disabled={idx === 0}
-              className="self-center w-11 h-11 shrink-0 rounded-full bg-white shadow-md flex items-center justify-center disabled:opacity-30"
-              title="まえ"
-            >
-              <ChevronLeft size={28} strokeWidth={3} />
+      {createPortal(
+        <div
+          className="fixed inset-0 z-[9999] overflow-hidden select-none"
+          style={{ background: 'radial-gradient(ellipse at 50% 40%, #5a2a1e 0%, #2b120c 70%, #1a0906 100%)' }}
+        >
+          <SnowCanvas amount="light" className="absolute inset-0 pointer-events-none opacity-60" />
+
+          {/* top bar */}
+          <div className="absolute top-2 left-3 right-3 flex items-center gap-2 z-20">
+            <div className="flex items-center gap-2 rounded-full bg-white/90 px-3 py-1 shadow" style={{ color: RED }}>
+              <span style={{ fontSize: 20 }}>{rank.icon}</span>
+              <b className="text-sm">{rank.name}</b>
+              <span className="text-xs text-gray-500">⭐ {count}/{topics.length}</span>
+            </div>
+            {stage === 'open' && spread > 1 && (
+              <button onClick={() => turnTo(0)} className="flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 shadow text-sm font-bold" style={{ color: RED }}>
+                <BookOpen size={16} /> もくじ
+              </button>
+            )}
+            <button onClick={close} className="ml-auto w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center hover:scale-105 transition-transform" title="とじる">
+              <X size={24} strokeWidth={3} />
             </button>
-            <XmasPanel className="flex-1 flex overflow-hidden min-h-0">
-              <div className="w-[38%] shrink-0 flex flex-col bg-[#fff8ec]">
-                <Photo topic={topic} big className="w-full flex-1 min-h-0" />
-                <div className="px-3 py-2 text-center">
-                  <div className="text-xs text-gray-500">{topic.en}</div>
-                  <div className="text-xs text-gray-400">{idx + 1} / {topics.length}</div>
-                </div>
-              </div>
-              <div className="flex-1 flex flex-col min-w-0">
-                <div className="flex-1 overflow-y-auto px-5 pt-3 pb-2">
-                  <h2 className="text-2xl font-bold text-[#8f2330] mb-2 flex items-center gap-2" style={{ lineHeight: 1.6 }}>
-                    <span>{topic.emoji}</span>
-                    <TextWithTranslation text={topic.title} />
-                    {solved && <span className="ml-auto text-base">⭐</span>}
-                  </h2>
-                  {topic.text.map((p, i) => (
-                    <p key={i} className="text-[17px] text-gray-800 mb-2" style={{ lineHeight: 1.95 }}>
-                      <TextWithTranslation text={p} />
-                    </p>
-                  ))}
-                </div>
-                <div className="border-t-4 border-dashed border-red-200 bg-[#fff8ec] px-5 py-3">
-                  <div className="font-bold text-[#8f2330] mb-2" style={{ lineHeight: 1.8 }}>
-                    ❓ <TextWithTranslation text={topic.q} />
-                  </div>
-                  <div className="flex gap-2 flex-wrap">
-                    {choices.map(([c, orig]) => {
-                      const wrong = picked.includes(orig);
-                      const right = solved && orig === 0;
-                      return (
-                        <button
-                          key={orig}
-                          onClick={() => answer(orig)}
-                          disabled={wrong || solved}
-                          className={`px-4 py-1.5 rounded-xl border-2 font-bold transition-transform ${
-                            right ? 'bg-green-500 border-green-600 text-white scale-105'
-                              : wrong ? 'bg-gray-100 border-gray-200 text-gray-400 line-through animate-[shake_.3s]'
-                                : 'bg-white border-[#d72e3b] text-[#8f2330] hover:scale-105'
-                          }`}
-                          style={{ lineHeight: 1.9 }}
-                        >
-                          <TextWithTranslation text={c} />
-                        </button>
-                      );
-                    })}
-                    {solved ? (
-                      <span className="self-center ml-auto font-bold text-green-700">⭐ せいかい！</span>
-                    ) : picked.length ? (
-                      <span className="self-center ml-auto text-sm text-gray-600">もう いちど よんで みよう！</span>
-                    ) : null}
-                  </div>
-                </div>
-              </div>
-            </XmasPanel>
-            <div className="self-center flex flex-col gap-2 shrink-0">
+          </div>
+
+          {/* the closed book */}
+          {stage !== 'open' && (
+            <div className="absolute inset-0 flex items-center justify-center" style={{ perspective: 2200, paddingTop: 30 }}>
               <button
-                onClick={() => idx < topics.length - 1 && goTo(idx + 1)}
-                disabled={idx === topics.length - 1}
-                className="w-11 h-11 rounded-full bg-white shadow-md flex items-center justify-center disabled:opacity-30"
+                onClick={startReading}
+                className="relative"
+                style={{
+                  width: coverW, height: coverH,
+                  transformOrigin: `${coverW * 0.06}px 50%`,
+                  animation: stage === 'opening' ? 'deb-cover-open .9s ease-in forwards' : 'none',
+                  filter: 'drop-shadow(0 18px 26px rgba(0,0,0,.6))',
+                }}
+              >
+                <img src={COVER} alt="The Story of Christmas" draggable={false} className="w-full h-full" />
+                {stage === 'closed' && (
+                  <span className="absolute left-1/2 -translate-x-1/2 -bottom-11 whitespace-nowrap rounded-full bg-white/90 px-4 py-1 text-sm font-bold shadow animate-pulse" style={{ color: RED }}>
+                    📖 タッチして ひらこう
+                  </span>
+                )}
+              </button>
+            </div>
+          )}
+
+          {/* the open book */}
+          {stage !== 'closed' && (
+            <div
+              className="absolute inset-0 flex items-center justify-center"
+              style={{ paddingTop: 34, opacity: stage === 'opening' ? 0 : 1, transition: 'opacity .35s', animation: stage === 'opening' ? 'none' : 'deb-book-in .45s ease-out' }}
+            >
+              <button
+                onClick={() => turnTo(spread - 1)}
+                disabled={!!flip || spread === 0}
+                className="w-12 h-12 mr-4 rounded-full bg-white/90 shadow-md flex items-center justify-center disabled:opacity-20 shrink-0"
+                title="まえ"
+              >
+                <ChevronLeft size={30} strokeWidth={3} />
+              </button>
+
+              <div className="relative" style={{ width: bookW, height: pageH, perspective: 2600 }}>
+                {/* cover boards behind the pages */}
+                <div className="absolute rounded-lg" style={{ inset: '-10px -12px', background: 'linear-gradient(90deg,#7d1414,#a51d1d 48%,#6b1010 50%,#a51d1d 52%,#7d1414)', boxShadow: '0 22px 40px rgba(0,0,0,.55), inset 0 0 0 3px #d8b35a' }} />
+                {/* page edges */}
+                <div className="absolute" style={{ inset: '-3px -4px', background: 'repeating-linear-gradient(90deg,#e9dfc6 0 1px,#f6efdd 1px 3px)', borderRadius: 6 }} />
+
+                <div className="absolute top-0 bottom-0 left-0" style={{ width: pageW }}>{under.l}</div>
+                <div className="absolute top-0 bottom-0" style={{ left: pageW, width: pageW }}>{under.r}</div>
+                {/* spine shadow */}
+                <div className="absolute top-0 bottom-0 pointer-events-none" style={{ left: pageW - 18, width: 36, background: 'linear-gradient(90deg, rgba(0,0,0,0), rgba(60,30,10,.28) 50%, rgba(0,0,0,0))' }} />
+
+                {flip && (
+                  <div
+                    key={`${spread}-${flip.to}`}
+                    className="absolute top-0 bottom-0"
+                    style={{
+                      left: pageW, width: pageW,
+                      transformOrigin: 'left center',
+                      transformStyle: 'preserve-3d',
+                      animation: `${flip.dir > 0 ? 'deb-flip-fwd' : 'deb-flip-back'} ${FLIP_MS}ms cubic-bezier(.45,.05,.35,1) forwards`,
+                      zIndex: 10,
+                    }}
+                  >
+                    <div className="absolute inset-0" style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}>
+                      {leafFront}
+                      <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to left, rgba(0,0,0,.25), rgba(0,0,0,0) 60%)', animation: `deb-shade ${FLIP_MS}ms forwards` }} />
+                    </div>
+                    <div className="absolute inset-0" style={{ transform: 'rotateY(180deg)', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}>
+                      {leafBack}
+                      <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to right, rgba(0,0,0,.25), rgba(0,0,0,0) 60%)', animation: `deb-shade ${FLIP_MS}ms forwards` }} />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <button
+                onClick={() => turnTo(spread + 1)}
+                disabled={!!flip || spread === lastSpread}
+                className="w-12 h-12 ml-4 rounded-full bg-white/90 shadow-md flex items-center justify-center disabled:opacity-20 shrink-0"
                 title="つぎ"
               >
-                <ChevronRight size={28} strokeWidth={3} />
-              </button>
-              <button onClick={() => setIdx(null)} className="w-11 h-11 rounded-full bg-white shadow-md flex items-center justify-center" title="いちらん">
-                <LayoutGrid size={22} strokeWidth={2.5} />
+                <ChevronRight size={30} strokeWidth={3} />
               </button>
             </div>
-          </div>
-        ) : (
-          // ---------- all topics
-          <XmasPanel className="w-full max-w-[1100px] h-full flex flex-col overflow-hidden">
-            <div className="flex items-center gap-3 px-4 py-2 border-b-4 border-dashed border-red-200 bg-[#fff8ec]">
-              <span style={{ fontSize: 34 }}>{rank.icon}</span>
-              <div>
-                <div className="text-xs text-gray-500">いまの ランク</div>
-                <div className="text-xl font-bold text-[#8f2330] leading-tight">{rank.name}</div>
-              </div>
-              <div className="flex-1 mx-3">
-                <div className="h-3 rounded-full bg-gray-200 overflow-hidden">
-                  <div className="h-full bg-amber-400 transition-all" style={{ width: `${topics.length ? (count / topics.length) * 100 : 0}%` }} />
-                </div>
-                <div className="text-xs text-gray-600 mt-0.5">
-                  ⭐ {count} / {topics.length}
-                  {next ? `　あと ${next.at - count}こで 「${next.name}」！` : '　ぜんぶ クリア！ すごい！'}
-                </div>
+          )}
+
+          {rankUp && (
+            <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/50" onClick={() => setRankUp(null)}>
+              <div className="bg-[#fbf4e3] rounded-3xl border-8 border-amber-400 shadow-2xl px-10 py-6 text-center animate-[deb-pop_.4s_ease-out]" style={{ color: INK }}>
+                <div className="text-lg font-bold text-amber-600">ランクアップ！</div>
+                <div style={{ fontSize: 80, lineHeight: 1.1 }}>{rankUp.icon}</div>
+                <div className="text-3xl font-bold mt-1" style={{ color: RED }}>{rankUp.name}</div>
+                <div className="text-sm opacity-60">{rankUp.en}</div>
+                <div className="mt-2">に なったよ！</div>
+                <button className="mt-3 px-6 py-1.5 rounded-full text-white font-bold" style={{ background: RED }}>やったー！</button>
               </div>
             </div>
-            <div className="flex-1 overflow-y-auto p-3 grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gridAutoRows: 'max-content', alignContent: 'start' }}>
-              {topics.map((t, i) => {
-                const ok = done.includes(t.id);
-                return (
-                  <button
-                    key={t.id}
-                    onClick={() => goTo(i)}
-                    className={`relative rounded-xl overflow-hidden bg-white shadow text-left hover:scale-[1.04] transition-transform border-4 ${ok ? 'border-amber-400' : 'border-white'}`}
-                  >
-                    <Photo topic={t} className="w-full h-20" />
-                    <div className="px-2 py-1 text-[13px] font-bold text-gray-800 leading-snug min-h-[2.6em]" style={{ lineHeight: 1.7 }}>
-                      {t.emoji} <TextWithTranslation text={t.title} />
-                    </div>
-                    <span className="absolute top-1 right-1"><Star on={ok} size={20} /></span>
-                  </button>
-                );
-              })}
-            </div>
-          </XmasPanel>
-        )}
-        {rankUp && (
-          <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/40" onClick={() => setRankUp(null)}>
-            <div className="bg-white rounded-3xl border-8 border-amber-400 shadow-2xl px-10 py-6 text-center animate-[deb-pop_.4s_ease-out]">
-              <div className="text-lg font-bold text-amber-600">ランクアップ！</div>
-              <div style={{ fontSize: 80, lineHeight: 1.1 }}>{rankUp.icon}</div>
-              <div className="text-3xl font-bold text-[#8f2330] mt-1">{rankUp.name}</div>
-              <div className="text-sm text-gray-500">{rankUp.en}</div>
-              <div className="mt-2 text-gray-700">に なったよ！</div>
-              <button className="mt-3 px-6 py-1.5 rounded-full bg-[#d72e3b] text-white font-bold">やったー！</button>
-            </div>
-          </div>
-        )}
-      </XmasScene>
+          )}
+        </div>,
+        document.body
+      )}
     </>
   );
 };
