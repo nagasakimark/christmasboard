@@ -118,3 +118,13 @@ body {
 @keyframes deb-zoom-in { from { transform: scale(1); } to { transform: scale(6); } }
 @keyframes deb-white-in { 0% { opacity: 0; } 45% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes deb-white-out { from { opacity: 1; } to { opacity: 0; } }
+/* the "NEW!" Christmas book on the board: hop, wobble, rest */
+@keyframes deb-new-bounce {
+  0%, 55%, 100% { transform: translateY(0) rotate(0deg); }
+  8% { transform: translateY(-16px) rotate(-4deg); }
+  16% { transform: translateY(0) rotate(3deg); }
+  22% { transform: translateY(-8px) rotate(-2deg); }
+  30% { transform: translateY(0) rotate(1.5deg); }
+  38% { transform: rotate(-1deg); }
+}
+@keyframes deb-new-badge { 0%, 100% { transform: rotate(14deg) scale(1); } 50% { transform: rotate(4deg) scale(1.12); } }

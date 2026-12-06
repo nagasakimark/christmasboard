@@ -102,6 +102,9 @@ const LearnCard = ({ item, isEditing }) => {
     try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; }
   });
   const [open, setOpen] = useState(false);
+  // "NEW!" sticker and a bounce until this student has opened the book once
+  const seenKey = `deb-learn-seen-${item.id}`;
+  const [isNew, setIsNew] = useState(() => { try { return !localStorage.getItem(seenKey); } catch { return false; } });
   const [stage, setStage] = useState('closed'); // closed → opening → world → zoom → open
   const stageTimers = useRef([]);
   const [spread, setSpread] = useState(0);
@@ -157,6 +160,7 @@ const LearnCard = ({ item, isEditing }) => {
   useEffect(() => () => clearTimeout(flipTimer.current), []);
 
   const openBook = () => {
+    if (isNew) { setIsNew(false); try { localStorage.setItem(seenKey, '1'); } catch { /* ignore */ } }
     setOpen(true);
     setStage('closed');
     setRankUp(null);
@@ -350,16 +354,36 @@ const LearnCard = ({ item, isEditing }) => {
       <button
         onClick={() => !isEditing && openBook()}
         className="relative block hover:-translate-y-1 transition-transform"
-        style={{ filter: 'drop-shadow(0 10px 14px rgba(0,0,0,.45))' }}
+        style={{
+          filter: 'drop-shadow(0 10px 14px rgba(0,0,0,.45))',
+          animation: isNew && !isEditing ? 'deb-new-bounce 2.4s ease-in-out infinite' : 'none',
+          transformOrigin: '50% 100%',
+        }}
         title="ひらく"
       >
         <img src={COVER} alt="The Story of Christmas" draggable={false} style={{ width: (item.width || 230) - 20 }} />
+        {isNew && (
+          <span
+            className="absolute -top-4 -right-6 flex flex-col items-center justify-center rounded-full font-black text-white leading-none"
+            style={{
+              width: 78, height: 78,
+              background: 'radial-gradient(circle at 35% 30%, #ffe066, #f59f00 70%)',
+              boxShadow: '0 3px 8px rgba(0,0,0,.35), inset 0 0 0 3px #fff',
+              transform: 'rotate(14deg)',
+              animation: 'deb-new-badge 1.2s ease-in-out infinite',
+              textShadow: '0 1px 0 #b3541e, 0 0 4px #b3541e',
+            }}
+          >
+            <span style={{ fontSize: 14 }}>NEW!</span>
+            <span className="whitespace-nowrap" style={{ fontSize: 12.5, marginTop: 3, letterSpacing: '-.5px' }}>あたらしい</span>
+          </span>
+        )}
       </button>
-      <div className="mt-2 w-full rounded-xl bg-white/95 shadow-md px-3 py-1.5 text-center">
-        <div className="text-sm font-bold flex items-center justify-center gap-1.5" style={{ color: RED }}>
-          <span style={{ fontSize: 18 }}>{rank.icon}</span>{rank.name}
-          <span className="text-[11px] font-normal text-gray-500">⭐ {count}/{topics.length || '…'}</span>
+      <div className="mt-2 rounded-xl bg-white/95 shadow-md px-3 py-1 text-center whitespace-nowrap" style={{ color: RED }}>
+        <div className="text-[13px] font-bold flex items-center justify-center gap-1">
+          <span style={{ fontSize: 16 }}>{rank.icon}</span>{rank.name}
         </div>
+        <div className="text-[11px] text-gray-500 leading-tight">⭐ {count} / {topics.length || '…'}</div>
       </div>
     </div>
   );
