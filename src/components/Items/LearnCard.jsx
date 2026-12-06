@@ -315,10 +315,26 @@ const LearnCard = ({ item, isEditing }) => {
       );
     }
     if (ending && s === endSpread) {
-      const fs2 = Math.max(13, Math.min(15.5, pageH / 36)) * (en ? 1.32 : 1.02);
+      const fs2 = Math.max(13, Math.min(15.5, pageH / 36)) * 1.32;
       const paras = en ? ending.text_en : ending.text;
       // a handwritten letter
-      const hand = { fontFamily: en ? "'Caveat', cursive" : "'Klee One', serif", fontWeight: 600 };
+      const hand = { fontFamily: "'Caveat', cursive", fontWeight: 600 };
+      if (!en) {
+        // the Japanese letter is a picture, written in the Umeboshi Zatsumemo handwriting font
+        // (scripts/letter-image.py; the font's licence doesn't allow putting the font file online)
+        return (
+          <Paper side="right">
+            <div className="absolute inset-0 flex items-center justify-center px-8 py-5">
+              <img
+                src="learn/christmas/letter-ja.webp"
+                alt={ending.text.join(' ').replace(/《[^》]*》/g, '')}
+                draggable={false}
+                className="max-w-full max-h-full object-contain"
+              />
+            </div>
+          </Paper>
+        );
+      }
       return (
         <Paper side="right">
           <div className="absolute inset-0 overflow-y-auto px-9 py-6" style={hand}>
