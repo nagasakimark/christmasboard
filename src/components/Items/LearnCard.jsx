@@ -18,6 +18,7 @@ import { awardSticker } from '../../utils/stickers';
 */
 const DATA_URL = 'data/learn/christmas.json';
 const COVER = 'learn/christmas/cover.webp';
+const COVER_FRONT = 'learn/christmas/cover-front.webp'; // the cover without its spine, for the book's front board
 const WORLD = 'learn/christmas/world.webp'; // the double-page picture inside the cover
 const FLIP_MS = 750;
 const INK = '#4a2c1a';
@@ -127,7 +128,9 @@ const LearnCard = ({ item, isEditing }) => {
   const count = done.filter((id) => topics.some((t) => t.id === id)).length;
   const rank = rankFor(ranks, count);
   const next = nextRank(ranks, count);
-  const lastSpread = topics.length + 1;
+  const ending = data?.ending;
+  const endSpread = topics.length + 2; // the teacher's message
+  const lastSpread = ending ? endSpread : topics.length + 1;
 
   // book size: two pages side by side, as big as the screen allows
   const pageH = Math.min(vp.h - 70, 640);
@@ -177,8 +180,8 @@ const LearnCard = ({ item, isEditing }) => {
   const startReading = () => {
     if (stage !== 'closed') return;
     setStage('opening');
-    later(() => setStage('world'), 900);
-    later(zoomIn, 900 + 2200);
+    later(() => setStage('world'), 1200);
+    later(zoomIn, 1200 + 2200);
   };
   const close = () => { clearStageTimers(); setOpen(false); setStage('closed'); setFlip(null); };
   useEffect(() => clearStageTimers, []);
@@ -255,6 +258,22 @@ const LearnCard = ({ item, isEditing }) => {
         </Paper>
       );
     }
+    if (ending && s === endSpread) {
+      return (
+        <Paper side="left">
+          <div className="absolute inset-0 flex flex-col items-center justify-center px-10 text-center gap-1.5">
+            <div style={{ fontSize: 46 }}>🎄</div>
+            <div className="text-5xl" style={{ fontFamily: 'Georgia, "Times New Roman", serif', color: RED, fontWeight: 700 }}>Merry Christmas!</div>
+            <div className="text-lg tracking-widest opacity-70">メリー・クリスマス</div>
+            <div className="my-2 opacity-60">❦</div>
+            <div className="text-[13px] opacity-70">あなたの ランク</div>
+            <div style={{ fontSize: 52, lineHeight: 1.1 }}>{rank.icon}</div>
+            <div className="text-xl font-bold" style={{ color: RED }}>{rank.name}</div>
+            <div className="text-[13px]">⭐ {count} / {topics.length}</div>
+          </div>
+        </Paper>
+      );
+    }
     const t = topics[s - 2];
     return t ? <Paper side="left" num={(s - 1) * 2 + 1}><Illustration topic={t} /></Paper> : <Paper side="left" />;
   };
@@ -290,6 +309,25 @@ const LearnCard = ({ item, isEditing }) => {
                 </div>
               ))}
             </div>
+          </div>
+        </Paper>
+      );
+    }
+    if (ending && s === endSpread) {
+      const fs2 = Math.max(13, Math.min(15.5, pageH / 36));
+      const paras = en ? ending.text_en : ending.text;
+      return (
+        <Paper side="right">
+          <div className="absolute inset-0 overflow-y-auto px-9 py-6">
+            {paras.map((p, i) => (
+              <p key={i} className={i === 0 ? 'font-bold mb-2' : 'mb-2'} style={{ fontSize: fs2, lineHeight: 1.95, color: i === 0 ? RED : INK }}>
+                <TextWithTranslation text={p} />
+              </p>
+            ))}
+            <p className="text-right font-bold mt-1" style={{ color: RED, fontSize: fs2 * 1.15, fontFamily: en ? 'Georgia, serif' : undefined }}>
+              {en ? 'Merry Christmas!' : 'メリー・クリスマス！'}
+            </p>
+            <p className="text-right" style={{ fontSize: fs2 }}>{en ? ending.sign_en : ending.sign}</p>
           </div>
         </Paper>
       );
@@ -392,6 +430,27 @@ const LearnCard = ({ item, isEditing }) => {
 
   // ------------------------------------------------------------------ full screen book
   const bookW = pageW * 2;
+  const boardBg = 'linear-gradient(90deg,#7d1414,#a51d1d 48%,#6b1010 50%,#a51d1d 52%,#7d1414)';
+  // the double-page picture inside the cover (paper, picture, caption, spine shadow), bookW wide
+  const worldSpread = (caption = true) => (
+    <div className="absolute top-0 left-0" style={{ width: bookW, height: pageH }}>
+      <div className="absolute inset-0 rounded-md" style={{ background: '#fbf4e3' }} />
+      <div className="absolute inset-0 flex flex-col items-center justify-center px-6 pt-3 pb-2">
+        <img src={WORLD} alt="" draggable={false} className="min-h-0 max-w-full object-contain" style={{ maxHeight: '88%' }} />
+        <div className="mt-1 font-bold" style={{ color: RED, fontSize: Math.max(16, pageH / 26), opacity: caption ? 1 : 0, transition: 'opacity .4s' }}>
+          ✨ クリスマスの せかいへ ようこそ！ ✨
+        </div>
+      </div>
+      <div className="absolute top-0 bottom-0 pointer-events-none" style={{ left: pageW - 18, width: 36, background: 'linear-gradient(90deg, rgba(0,0,0,0), rgba(60,30,10,.22) 50%, rgba(0,0,0,0))' }} />
+    </div>
+  );
+  const worldHalf = (side) => (
+    <div className="absolute inset-0 overflow-hidden" style={{ borderRadius: side === 'left' ? '6px 0 0 6px' : '0 6px 6px 0' }}>
+      <div className="absolute top-0" style={{ left: side === 'left' ? 0 : -pageW, width: bookW, height: pageH }}>{worldSpread()}</div>
+    </div>
+  );
+  const OPEN_MS = 1200;
+  const coverMoving = stage === 'opening';
   const leafFront = flip ? (flip.dir > 0 ? right(spread) : right(flip.to)) : null;
   const leafBack = flip ? (flip.dir > 0 ? left(flip.to) : left(spread)) : null;
   const under = flip
@@ -434,10 +493,10 @@ const LearnCard = ({ item, isEditing }) => {
           </div>
 
           {/* inside the cover: a double-page picture of a Christmas town, which we zoom into */}
-          {(stage === 'opening' || stage === 'world' || stage === 'zoom') && (
+          {(stage === 'world' || stage === 'zoom') && (
             <div
               className="absolute inset-0 flex items-center justify-center"
-              style={{ paddingTop: 34, animation: stage === 'opening' ? 'deb-world-in .9s ease-out both' : 'none' }}
+              style={{ paddingTop: 34 }}
               onClick={() => stage === 'world' && zoomIn()}
             >
               <div
@@ -448,40 +507,62 @@ const LearnCard = ({ item, isEditing }) => {
                   animation: stage === 'zoom' ? 'deb-zoom-in 1.5s cubic-bezier(.55,0,.75,.2) forwards' : 'none',
                 }}
               >
-                <div className="absolute rounded-lg" style={{ inset: '-10px -12px', background: 'linear-gradient(90deg,#7d1414,#a51d1d 48%,#6b1010 50%,#a51d1d 52%,#7d1414)', boxShadow: '0 22px 40px rgba(0,0,0,.55), inset 0 0 0 3px #d8b35a' }} />
-                <div className="absolute inset-0 rounded-md" style={{ background: '#fbf4e3' }} />
-                <div className="absolute inset-0 flex flex-col items-center justify-center px-6 pt-3 pb-2">
-                  <img src={WORLD} alt="" draggable={false} className="min-h-0 max-w-full object-contain" style={{ maxHeight: '88%' }} />
-                  <div className="mt-1 font-bold" style={{ color: RED, fontSize: Math.max(16, pageH / 26), opacity: stage === 'zoom' ? 0 : 1, transition: 'opacity .4s' }}>
-                    ✨ クリスマスの せかいへ ようこそ！ ✨
-                  </div>
-                </div>
-                <div className="absolute top-0 bottom-0 pointer-events-none" style={{ left: pageW - 18, width: 36, background: 'linear-gradient(90deg, rgba(0,0,0,0), rgba(60,30,10,.22) 50%, rgba(0,0,0,0))' }} />
+                <div className="absolute rounded-lg" style={{ inset: '-10px -12px', background: boardBg, boxShadow: '0 22px 40px rgba(0,0,0,.55), inset 0 0 0 3px #d8b35a' }} />
+                {worldSpread(stage !== 'zoom')}
               </div>
             </div>
           )}
           {stage === 'zoom' && <div className="absolute inset-0 z-10 bg-white pointer-events-none" style={{ animation: 'deb-white-in 1.5s ease-in forwards' }} />}
 
-          {/* the closed book */}
+          {/* the closed book: the real book folded shut. Its front board is a page hinged on the spine;
+              opening it swings the board over to the left, where its inside is the left half of the
+              Christmas town picture, while the book slides to the middle */}
           {(stage === 'closed' || stage === 'opening') && (
-            <div className="absolute inset-0 flex items-center justify-center" style={{ perspective: 2200, paddingTop: 30 }}>
-              <button
-                onClick={startReading}
+            <div className="absolute inset-0 flex items-center justify-center" style={{ paddingTop: 34 }}>
+              <div
                 className="relative"
                 style={{
-                  width: coverW, height: coverH,
-                  transformOrigin: `${coverW * 0.06}px 50%`,
-                  animation: stage === 'opening' ? 'deb-cover-open .9s ease-in forwards' : 'none',
-                  filter: 'drop-shadow(0 18px 26px rgba(0,0,0,.6))',
+                  width: bookW, height: pageH, perspective: 2600,
+                  transform: `translateX(${stage === 'closed' ? -pageW / 2 : 0}px)`,
+                  transition: `transform ${OPEN_MS}ms cubic-bezier(.45,.05,.3,1)`,
                 }}
               >
-                <img src={COVER} alt="The Story of Christmas" draggable={false} className="w-full h-full" />
+                {/* back board, page block and the right half of the picture */}
+                <div className="absolute" style={{ left: pageW, top: -10, bottom: -10, width: pageW + 12, background: boardBg, backgroundSize: `${bookW + 24}px 100%`, backgroundPosition: 'right', borderRadius: '0 8px 8px 0', boxShadow: '0 22px 40px rgba(0,0,0,.55), inset 0 0 0 3px #d8b35a' }} />
+                <div className="absolute" style={{ left: pageW, top: -3, bottom: -3, width: pageW + 4, background: 'repeating-linear-gradient(90deg,#e9dfc6 0 1px,#f6efdd 1px 3px)', borderRadius: '0 6px 6px 0' }} />
+                <div className="absolute top-0 bottom-0" style={{ left: pageW, width: pageW }}>{worldHalf('right')}</div>
+
+                {/* the front cover */}
+                <div
+                  onClick={startReading}
+                  className="absolute top-0 cursor-pointer"
+                  style={{
+                    left: pageW, width: pageW, height: pageH, zIndex: 5,
+                    transformOrigin: 'left center', transformStyle: 'preserve-3d',
+                    transform: `rotateY(${stage === 'closed' ? 0 : -180}deg)`,
+                    transition: `transform ${OPEN_MS}ms cubic-bezier(.45,.05,.3,1)`,
+                  }}
+                >
+                  <div className="absolute overflow-hidden" style={{ inset: '-10px -12px -10px 0', borderRadius: '0 8px 8px 0', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden',
+                    background: 'radial-gradient(ellipse at 45% 35%, #b51f17, #8d120e 75%)',
+                    boxShadow: 'inset 0 0 0 7px #8d120e, inset 0 0 0 9px #d8b35a, inset 0 0 0 15px #8d120e, inset 0 0 0 16px #d8b35a, 0 22px 40px rgba(0,0,0,.55)' }}>
+                    <img src={COVER_FRONT} alt="The Story of Christmas" draggable={false} className="absolute top-0 h-full left-1/2 -translate-x-1/2" />
+                    {/* the hinge */}
+                    <div className="absolute top-0 bottom-0 left-0" style={{ width: 22, background: 'linear-gradient(90deg, rgba(0,0,0,.45), rgba(0,0,0,0))' }} />
+                    <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(90deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.35))', opacity: coverMoving ? 1 : 0, transition: `opacity ${OPEN_MS / 2}ms` }} />
+                  </div>
+                  <div className="absolute inset-0" style={{ transform: 'rotateY(180deg)', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}>
+                    <div className="absolute" style={{ inset: '-10px 0 -10px -12px', background: boardBg, backgroundSize: `${bookW + 24}px 100%`, backgroundPosition: 'left', borderRadius: '8px 0 0 8px', boxShadow: 'inset 0 0 0 3px #d8b35a' }} />
+                    {worldHalf('left')}
+                  </div>
+                </div>
+
                 {stage === 'closed' && (
-                  <span className="absolute left-1/2 -translate-x-1/2 -bottom-11 whitespace-nowrap rounded-full bg-white/90 px-4 py-1 text-sm font-bold shadow animate-pulse" style={{ color: RED }}>
+                  <span className="absolute -bottom-12 whitespace-nowrap rounded-full bg-white/90 px-4 py-1 text-sm font-bold shadow animate-pulse" style={{ color: RED, left: pageW * 1.5, transform: 'translateX(-50%)' }}>
                     📖 タッチして ひらこう
                   </span>
                 )}
-              </button>
+              </div>
             </div>
           )}
 

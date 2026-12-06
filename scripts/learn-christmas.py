@@ -170,6 +170,17 @@ topic('cards', '💌', 'クリスマスカード', 'Christmas cards', [
     '英語《えいご》で 「Merry Christmas!」と 書《か》いて、だれかに おくって みよう！',
 ], 'はじめての クリスマスカードは どこの 国《くに》？', ['イギリス', 'ブラジル', '中国《ちゅうごく》'])
 
+topic('christmas-day', '🕰️', 'クリスマスの 一日', 'Christmas Day', [
+    'イギリスの ある 家族《かぞく》の [クリスマスの 日|Christmas Day]を のぞいて みよう！',
+    '6:30　子どもたちが 早おき！ ベッドの [くつした|stocking]の 中を チェック。',
+    '8:00　ツリーの 下の [プレゼント|presents]を あける。',
+    '11:00　おじいちゃんと おばあちゃんが 来《く》る。',
+    '13:00　クリスマス・[ディナー|dinner]！ クラッカーを パン！ 紙《かみ》の 王冠《おうかん》を かぶって 食《た》べる。',
+    '15:00　テレビで 王さまの クリスマスの [スピーチ|speech]を 見る。',
+    '16:00　家族《かぞく》で ボードゲーム。外《そと》に さんぽに 行《い》く 家族《かぞく》も。',
+    '19:00　ソファで チョコと クリスマスえいが。おなか いっぱい… おやすみなさい！',
+], '15:00に テレビで 見るのは？', ['王さまの スピーチ', 'サッカーの しあい', 'アニメ'])
+
 topic('boxing-day', '📦', 'ボクシング・デー', 'Boxing Day', [
     '12月26日は イギリスなどの おやすみ、[ボクシング・デー|Boxing Day]。でも ボクシングの 日では ありません！',
     'むかし、はたらいて くれた 人に プレゼントを [はこ|box]に 入れて わたした ことから、この 名前《なまえ》に なりました。',
@@ -398,6 +409,16 @@ EN = {
   "Cards people receive are put on shelves or hung on string to brighten up the room.",
   "Try writing \"Merry Christmas!\" in English and sending a card to someone!",
 ], 'Which country made the first Christmas card?', ['The UK', 'Brazil', 'China']),
+'christmas-day': ([
+  "Let's take a peek at Christmas Day with a family in the UK!",
+  "6:30  The children are up early! They check their stockings at the end of the bed.",
+  "8:00  Opening the presents under the tree.",
+  "11:00  Grandma and Grandpa arrive.",
+  "13:00  Christmas dinner! Crackers go BANG, and everyone eats wearing paper crowns.",
+  "15:00  Watching the King's Christmas speech on TV.",
+  "16:00  Board games with the family. Some families go out for a walk.",
+  "19:00  Chocolates and a Christmas movie on the sofa. So full... good night!",
+], 'What do people watch on TV at 3pm?', ["The King's speech", 'A football match', 'Anime']),
 'boxing-day': ([
   "26 December is a holiday in the UK and some other countries, called Boxing Day. But it's not a day for boxing!",
   "The name comes from the old custom of giving presents in boxes to people who worked for you.",
@@ -491,5 +512,24 @@ ranks = [
     {'at': 24, 'name': 'クリスマス マスター', 'en': 'Christmas Master', 'icon': '👑'},
     {'at': len(T), 'name': 'でんせつの クリスマス マスター', 'en': 'Legendary Christmas Master', 'icon': '🌟'},
 ]
-json.dump({'title': 'クリスマス はかせ', 'ranks': ranks, 'topics': T}, open(out, 'w'), ensure_ascii=False, indent=1)
+ending = {
+    'title': 'メリー・クリスマス！',
+    'text': [
+        'みなさんへ',
+        'この 本で、世界《せかい》の いろいろな クリスマスを 知《し》りましたね。',
+        '先生に とって クリスマスは、1年の いやな ことを わすれて、みんなに やさしく する 時間《じかん》です。まわりの 人を 大切《たいせつ》に して、えがおを とどける。さむさなんて へっちゃら！ 自分《じぶん》の ことより、だれかを よろこばせる ことに ちょうせんする チャンスです。',
+        'では、あなたに とって クリスマスは なんですか？ 家族《かぞく》と すごす 日？ だれかに やさしく する 日？ それとも、プレゼントと ホットチョコと クリスマスえいがの 日？ こたえに まちがいは ありません。',
+        'クリスマスを おいわいする 人も、しない 人も、みんなが すてきな ふゆやすみを すごせますように。',
+    ],
+    'text_en': [
+        'To all of you,',
+        'In this book, you have discovered what Christmas means to people all around the world.',
+        "To me, Christmas is a time to forget the troubles of the year and be friendly to everyone: to love the people around you, spread some joy, and not worry about the cold! It's a chance to really put yourself out there, think of others before yourself, and make someone else happy.",
+        "So now that you know what Christmas means around the world, and to me, what does it mean to you? A day with your family? A day for being kind? Or a day for presents, hot chocolate and Christmas movies? There's no wrong answer.",
+        'Whether you celebrate Christmas or not, I hope you all have a wonderful winter vacation.',
+    ],
+    'sign': '先生より',
+    'sign_en': 'From your teacher',
+}
+json.dump({'title': 'クリスマス はかせ', 'ranks': ranks, 'topics': T, 'ending': ending}, open(out, 'w'), ensure_ascii=False, indent=1)
 print(len(T), 'topics ->', os.path.normpath(out))
