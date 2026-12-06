@@ -528,8 +528,8 @@ ending = {
         "So now that you know what Christmas means around the world, and to me, what does it mean to you? A day with your family? A day for being kind? Or a day for presents, hot chocolate and Christmas movies? There's no wrong answer.",
         'Whether you celebrate Christmas or not, I hope you all have a wonderful winter vacation.',
     ],
-    'sign': '先生より',
-    'sign_en': 'From your teacher',
+    'sign': 'マーク先生より',
+    'sign_en': 'From Mark-sensei',
 }
 json.dump({'title': 'クリスマス はかせ', 'ranks': ranks, 'topics': T, 'ending': ending}, open(out, 'w'), ensure_ascii=False, indent=1)
 print(len(T), 'topics ->', os.path.normpath(out))
