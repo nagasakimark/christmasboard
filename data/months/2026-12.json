@@ -1586,15 +1586,16 @@
       "type": "learn",
       "month": "2026-12",
       "position": {
-        "x": 800,
-        "y": 195
+        "x": 835,
+        "y": 190
       },
       "rotation": 1.2,
       "zIndex": 5,
       "content": {
         "title": "クリスマス はかせ",
         "text": "よんで、クイズに こたえて ⭐を あつめよう！"
-      }
+      },
+      "width": 200
     }
   ],
   "decorations": [
